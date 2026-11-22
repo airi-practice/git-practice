@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="464" viewBox="0 0 900 464" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
-  <title>04章の流れ。03章の取り消す方法の次に、取り消す前に別の場所で試す考え方を学び、最後にブランチを作って切り替える図</title>
-  <desc>上の段は章の流れ。03章で記録した変更を取り消す方法を学び、この章では取り消す前に別の場所で試す考え方を学び、最後にブランチを作って切り替えて memo.txt の中身の変化を確かめる。下の段は、記録の流れ（履歴）が main の途中から別のブランチに枝分かれする様子で、枝分かれすると作業を別々に進められる。</desc>
+  <title>04章の流れ。03章の取り消す方法の次に、取り消すより先に別の場所で試す考え方を学び、最後にブランチを作って切り替える図</title>
+  <desc>上の段は章の流れ。03章で記録した変更を取り消す方法を学び、この章では取り消すより先に別の場所で試す考え方を学び、最後にブランチを作って切り替えて memo.txt の中身の変化を確かめる。下の段は、記録の流れ（履歴）が main の途中から別のブランチに枝分かれする様子で、枝分かれすると作業を別々に進められる。</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
     <linearGradient id="headBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e7ad6"/><stop offset="1" stop-color="#1257a8"/></linearGradient>
@@ -37,7 +37,7 @@
   <g filter="url(#shadow)"><rect x="330" y="62" width="240" height="120" rx="16" fill="#ffffff" stroke="#f9a825" stroke-width="2"/></g>
   <path d="M330 108 v-30 a16 16 0 0 1 16 -16 h208 a16 16 0 0 1 16 16 v30 z" fill="url(#headYellow)"/>
   <text x="450" y="93" font-size="18" font-weight="bold" fill="#5c3d00" text-anchor="middle">この章</text>
-  <text x="450" y="140" font-size="15" fill="#8a5a00" text-anchor="middle">取り消す前に、</text>
+  <text x="450" y="140" font-size="15" fill="#8a5a00" text-anchor="middle">取り消すより先に、</text>
   <text x="450" y="162" font-size="15" fill="#8a5a00" text-anchor="middle">別の場所で試す</text>
   <line x1="574" y1="117" x2="616" y2="117" stroke="#555555" stroke-width="4" stroke-linecap="round" marker-end="url(#arK)"/>
 

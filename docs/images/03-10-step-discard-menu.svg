@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="348" viewBox="0 0 640 348" font-family="Meiryo, 'Yu Gothic', sans-serif">
+  <title>memo.txt を右クリックしたメニュー（Revert...）</title>
+  <desc>エクスプローラーで memo.txt を右クリックし、メニューの「TortoiseGit」の中にある「Revert...」(変更を捨てる)を選ぶ。</desc>
+  <defs>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e53e3e"/></marker>
+  </defs>
+  <rect width="640" height="348" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="639" height="299" fill="#fff" stroke="#707070"/>
+  <rect x="1" y="1" width="638" height="34" fill="#f3f3f3"/>
+  <g transform="translate(12,9) scale(0.38)"><path d="M0,6 h14 l4,5 h26 v30 h-44z" fill="#f2c14e"/><rect x="0" y="16" width="44" height="25" fill="#ffd966"/></g><text x="40" y="24" font-size="14" fill="#1a1a1a">sample-project</text>
+  <path d="M613,12 L623,22 M623,12 L613,22" stroke="#222" stroke-width="1.2"/>
+  <rect x="1" y="35" width="638" height="38" fill="#fff"/>
+  <rect x="14" y="42" width="612" height="24" rx="3" fill="#fff" stroke="#8a8a8a"/><text x="24" y="59" font-size="13" fill="#1a1a1a">ドキュメント > sample-project</text>
+  <rect x="28" y="92" width="90" height="100" fill="#e5f3ff" stroke="#99c9ef"/><g transform="translate(47,100)"><path d="M0,0 h26 l12,12 v38 h-38z" fill="#fff" stroke="#8a8a8a"/><path d="M26,0 v12 h12" fill="#e6e6e6" stroke="#8a8a8a"/><path d="M7,24 h24 M7,31 h24 M7,38 h24" stroke="#9ab" stroke-width="2"/></g><text x="73" y="176" font-size="14" fill="#1a1a1a" text-anchor="middle">memo.txt</text>
+  <circle cx="122" cy="70" r="6" fill="#e53e3e" opacity="0.85"/>
+  <g transform="translate(130,60)">
+  <rect x="0.5" y="0.5" width="239" height="173" rx="8" fill="#f9f9f9" stroke="#b8b8b8"/>
+  <text x="18" y="23" font-size="14" fill="#1a1a1a">開く(O)</text>
+  <text x="18" y="47" font-size="14" fill="#1a1a1a">プログラムから開く(H)</text>
+  <path d="M220,38 l5,4 l-5,4" stroke="#444" stroke-width="1.4" fill="none"/>
+  <path d="M12,58.5 H228" stroke="#d8d8d8"/>
+  <rect x="14" y="67" width="15" height="15" rx="3" fill="#3a9a4a"/>
+  <text x="42" y="80" font-size="14" fill="#1a1a1a">Git コミット(C) -> "main"...</text>
+  <rect x="14" y="91" width="15" height="15" rx="3" fill="#6c8bb8"/>
+  <text x="42" y="104" font-size="14" fill="#1a1a1a">TortoiseGit</text>
+  <path d="M220,95 l5,4 l-5,4" stroke="#444" stroke-width="1.4" fill="none"/>
+  <path d="M12,115.5 H228" stroke="#d8d8d8"/>
+  <text x="18" y="137" font-size="14" fill="#1a1a1a">コピー(C)</text>
+  <text x="18" y="161" font-size="14" fill="#1a1a1a">削除(D)</text>
+  </g>
+  <g transform="translate(362,147)">
+  <rect x="0.5" y="0.5" width="219" height="140" rx="8" fill="#f9f9f9" stroke="#b8b8b8"/>
+  <text x="18" y="23" font-size="14" fill="#1a1a1a">Show log</text>
+  <text x="18" y="47" font-size="14" fill="#1a1a1a">Diff</text>
+  <text x="18" y="71" font-size="14" fill="#1a1a1a">Blame</text>
+  <path d="M12,82.5 H208" stroke="#d8d8d8"/>
+  <text x="18" y="104" font-size="14" fill="#1a1a1a">Revert...</text>
+  <text x="18" y="128" font-size="14" fill="#1a1a1a">Delete</text>
+  </g>
+  <rect x="134" y="147" width="232" height="24" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="352" cy="159" r="11" fill="#e53e3e"/><text x="352" y="164" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+  <rect x="366" y="234" width="212" height="24" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="564" cy="246" r="11" fill="#e53e3e"/><text x="564" y="251" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+  <rect x="0.5" y="300" width="639" height="48" fill="#fff5f5" stroke="#e5b5b5"/>
+  <text x="14" y="330" font-size="15" font-weight="bold" fill="#c53030">3. memo.txt を右クリックして、「TortoiseGit」の中の「Revert...」(変更を捨てる)を選ぶ</text>
+</svg>

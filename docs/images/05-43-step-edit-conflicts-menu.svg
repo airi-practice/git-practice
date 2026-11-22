@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="328" viewBox="0 0 580 328" font-family="Meiryo, 'Yu Gothic', sans-serif">
+  <title>memo.txt を右クリックしたメニュー（Edit conflicts）</title>
+  <desc>memo.txt を右クリックし、メニューの「TortoiseGit」の中にある「Edit conflicts」(競合を編集)を選ぶ。</desc>
+  <defs>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e53e3e"/></marker>
+  </defs>
+  <rect width="580" height="328" fill="#ffffff"/>
+  <g transform="translate(0,0)">
+  <rect x="0.5" y="0.5" width="299" height="263" rx="8" fill="#f9f9f9" stroke="#b8b8b8"/>
+  <text x="18" y="23" font-size="14" fill="#1a1a1a">開く(O)</text>
+  <text x="18" y="47" font-size="14" fill="#1a1a1a">印刷(P)</text>
+  <path d="M12,58.5 H288" stroke="#d8d8d8"/>
+  <rect x="14" y="67" width="15" height="15" rx="3" fill="#3a9a4a"/>
+  <text x="42" y="80" font-size="14" fill="#1a1a1a">Git コミット(C) -> "main"...</text>
+  <rect x="14" y="91" width="15" height="15" rx="3" fill="#6c8bb8"/>
+  <text x="42" y="104" font-size="14" fill="#1a1a1a">TortoiseGit</text>
+  <path d="M280,95 l5,4 l-5,4" stroke="#444" stroke-width="1.4" fill="none"/>
+  <path d="M12,115.5 H288" stroke="#d8d8d8"/>
+  <text x="18" y="137" font-size="14" fill="#1a1a1a">切り取り(T)</text>
+  <text x="18" y="161" font-size="14" fill="#1a1a1a">コピー(C)</text>
+  <path d="M12,172.5 H288" stroke="#d8d8d8"/>
+  <text x="18" y="194" font-size="14" fill="#1a1a1a">削除(D)</text>
+  <text x="18" y="218" font-size="14" fill="#1a1a1a">名前の変更(M)</text>
+  <path d="M12,229.5 H288" stroke="#d8d8d8"/>
+  <text x="18" y="251" font-size="14" fill="#1a1a1a">プロパティ(R)</text>
+  </g>
+  <g transform="translate(302,87)">
+  <rect x="0.5" y="0.5" width="259" height="107" rx="8" fill="#f9f9f9" stroke="#b8b8b8"/>
+  <text x="18" y="23" font-size="14" fill="#1a1a1a">Show log</text>
+  <text x="18" y="47" font-size="14" fill="#1a1a1a">Edit conflicts</text>
+  <text x="18" y="71" font-size="14" fill="#1a1a1a">Resolve...</text>
+  <text x="18" y="95" font-size="14" fill="#1a1a1a">Diff</text>
+  </g>
+  <rect x="4" y="87" width="292" height="24" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="282" cy="99" r="11" fill="#e53e3e"/><text x="282" y="104" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+  <rect x="306" y="117" width="252" height="24" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="544" cy="129" r="11" fill="#e53e3e"/><text x="544" y="134" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+  <rect x="0.5" y="264" width="579" height="64" fill="#fff5f5" stroke="#e5b5b5"/>
+  <text x="14" y="290" font-size="15" font-weight="bold" fill="#c53030">1. memo.txt を右クリックして、「TortoiseGit」</text>
+  <text x="14" y="314" font-size="15" font-weight="bold" fill="#c53030">   の中の「Edit conflicts」(競合を編集)を選ぶ</text>
+</svg>

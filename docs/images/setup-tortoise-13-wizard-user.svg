@@ -19,7 +19,7 @@
   <path d="M11 254h618" stroke="#c8c8c8"/>
   <text x="34" y="146" font-size="14" fill="#1a1a1a" font-family="'Segoe UI', Tahoma, Meiryo, sans-serif">Name</text>
   <rect x="134" y="126" width="270" height="28" fill="#fff" stroke="#7a7a7a" stroke-width="1"/>
-  <text x="142" y="145" font-size="14" fill="#1a1a1a" font-family="'Segoe UI', Tahoma, Meiryo, sans-serif">あなたの名前</text>
+  <text x="142" y="145" font-size="14" fill="#1a1a1a" font-family="'Segoe UI', Tahoma, Meiryo, sans-serif">GitHubのアカウント名</text>
   <rect x="130" y="122" width="278" height="36" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/>
   <text x="34" y="188" font-size="14" fill="#1a1a1a" font-family="'Segoe UI', Tahoma, Meiryo, sans-serif">Email</text>
   <rect x="134" y="168" width="270" height="28" fill="#fff" stroke="#7a7a7a" stroke-width="1"/>

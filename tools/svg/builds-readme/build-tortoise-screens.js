@@ -73,6 +73,7 @@ const outA = (name, W, H, title, desc, body, items) => {
   const W2 = Math.max(W, 480);
   let b = body;
   items.forEach((it) => {
+    if (!it.w) return;
     b += `\n  ${S.hl(it)}<circle cx="${it.bx ?? it.x}" cy="${it.by ?? it.y}" r="11" fill="${S.RED}"/>${t(it.bx ?? it.x, (it.by ?? it.y) + 5, String(it.n), { size: 13, bold: true, fill: '#fff', anchor: 'middle' })}`;
   });
   const LH = items.length * 26 + 22;
@@ -83,7 +84,7 @@ const outA = (name, W, H, title, desc, body, items) => {
 // marks: [{ s: 強調するメニュー項目の文字, text }]
 const wrapMenu = (name, W, items, title, desc, opts = {}) => {
   const m = menu(W, items, opts);
-  const marks = (opts.marks ?? []).map((k, i) => ({ n: i + 1, x: 4, y: m.pos[k.s], bx: W + 18, by: m.pos[k.s] + (opts.rh ?? 24) / 2, w: W - 8, h: opts.rh ?? 24, text: k.text }));
+  const marks = (opts.marks ?? []).map((k, i) => ({ n: k.n ?? i + 1, x: 4, y: m.pos[k.s], bx: W + 18, by: m.pos[k.s] + (opts.rh ?? 24) / 2, w: W - 8, h: opts.rh ?? 24, text: k.text }));
   outA(name, W, m.H, title, desc, m.body, marks);
 };
 
@@ -95,11 +96,9 @@ wrapMenu('tortoise-01-menu-folder-background', 265, [
   { s: 'Git クローン(複製)...', ic: '#d9a21b' }, { s: 'Git ここにリポジトリを作成(Y)...', ic: '#e0a33a' }, { s: 'TortoiseGit', ic: '#6c8bb8', sub: 1 }, '-',
   { s: '新規作成(W)', sub: 1 }, '-', { s: 'ディスプレイ設定(D)', ic: '#3a8ad6' }, { s: '個人用設定(R)', ic: '#3a8ad6' },
 ], 'フォルダーの空白部分を右クリックしたメニュー',
- 'エクスプローラーでフォルダーの何もない所を右クリックしたときのメニュー。「Git クローン(複製)...」「Git ここにリポジトリを作成(Y)...」「TortoiseGit」が並ぶ。',
+ 'エクスプローラーでフォルダーの何もない所を右クリックしたときのメニュー。「Git ここにリポジトリを作成(Y)...」を選ぶと、リポジトリを作れる。',
  { marks: [
-   { s: 'Git クローン(複製)...', text: '複製する(Clone)。06章で使う' },
-   { s: 'Git ここにリポジトリを作成(Y)...', text: 'リポジトリを作る(Create repository here)' },
-   { s: 'TortoiseGit', text: 'Push・Log などは、この中' },
+   { n: 1, s: 'Git ここにリポジトリを作成(Y)...', text: '右クリックして、「Git ここにリポジトリを作成」を選ぶ' },
  ] });
 
 wrapMenu('tortoise-02-menu-folder', 300, [
@@ -134,13 +133,8 @@ wrapMenu('tortoise-03-menu-tortoisegit', 250, [
   { s: 'パッチを作成...', ic: '#6ac96a' }, { s: 'パッチを適用...', ic: '#8a9ad6' }, '-',
   { s: '設定(S)', ic: '#c9822b' }, { s: 'ヘルプ(H)', ic: '#555' }, { s: 'TortoiseGit について(B)', ic: '#2a6ad6' },
 ], 'TortoiseGit のサブメニュー',
- '右クリックメニューの「TortoiseGit」の中。プル、フェッチ、プッシュ、ログを表示、変更の取り消し、切り替え/チェックアウト、ブランチを作成などが並ぶ。', { tx: 38, marks: [
-  { s: 'ログを表示(L)', text: 'ログを表示(Show log)' },
-  { s: '変更の取り消し(V)...', text: '変更を捨てる(Revert...)' },
-  { s: 'ブランチを作成(B)...', text: 'ブランチを作成(Create Branch...)' },
-  { s: '切り替え/チェックアウト(W)...', text: 'ブランチを切り替え(Switch/Checkout...)' },
-  { s: 'プッシュ(H)...', text: 'プッシュ(Push...)' },
-  { s: 'プル(P)...', text: 'プル(Pull...)' },
+ '右クリックメニューの「TortoiseGit」の中。「ログを表示」を選ぶと、記録の履歴を見られる。', { tx: 38, marks: [
+  { n: 2, s: 'ログを表示(L)', text: '開いたメニューから、「ログを表示」を選ぶ' },
 ] });
 
 // ---- コミット画面 ----

@@ -32,11 +32,14 @@ body += `\n  ${t(620, 192, 'まとめる', { size: SIZE.note, fill: C.gray.dark 
 body += `\n${L.card({ x: 670, y: 130, w: 190, h: 110, color: 'red', title: '競合' })}`;
 body += `\n  ${t(765, 200, 'どちらの文を残すか', { fill: C.red.dark })}\n  ${t(765, 222, '決められない', { fill: C.red.dark, bold: true })}`;
 
+[[40, 134, 1], [330, 70, 2], [330, 200, 2], [670, 130, 3]].forEach(([x, y, n]) => { body += `
+  ${L.badge({ cx: x, cy: y, n, color: 'gray' })}`; });
+
 const y0 = 330;
 L.write('05-06-conflict-essay', L.svg({
   y0,
   title: '作文のコピーAとコピーBで同じ段落を違う文に書き換えると、まとめるときに競合になる図',
   desc: '元の作文(分ける前の記録)を、コピーAとコピーBの2枚に分ける。コピーAはmain、コピーBはfeature-bに当たる。コピーAでは同じ段落をある文に、コピーBでは同じ段落を別の文に書き換える。2枚を1枚にまとめるとき、どちらの文を残すか決められない。この状態が競合である。',
   body,
-  footer: L.foot({ W: 900, y0, pose: 'think', lines: ['同じ段落を2人が違う文にしたら、', 'どちらを残すかは、', '作文を書いた人が決めるしかないよね'] }),
+  footer: L.foot({ W: 900, y0, pose: 'think', lines: ['同じ段落を2人が違う文にしたら、', 'まとめるとき何が困るかな。', 'Git の立場になって考えてみよう。'] }),
 }));

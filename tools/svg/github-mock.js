@@ -64,10 +64,10 @@ const appHeader = (crumb) => {
 };
 
 // ---- リポジトリのページの部品 ----
-const repoTitle = (y) => {
+const repoTitle = (y, owner = 'airi-practice') => {
   const bx = 40 + 24;
-  let s = `${icon.repo(40, y - 16)}${gt(bx, y, 'your-org', { size: 20, fill: G.link })}${gt(bx + tw('your-org', 20) + 8, y, '/', { size: 20, fill: G.sub })}${gt(bx + tw('your-org', 20) + 26, y, 'git-practice-exercise', { size: 20, bold: true, fill: G.link })}`;
-  const px = bx + tw('your-org', 20) + 26 + tw('git-practice-exercise', 20) + 14;
+  let s = `${icon.repo(40, y - 16)}${gt(bx, y, owner, { size: 20, fill: G.link })}${gt(bx + tw(owner, 20) + 8, y, '/', { size: 20, fill: G.sub })}${gt(bx + tw(owner, 20) + 26, y, 'git-practice-exercise', { size: 20, bold: true, fill: G.link })}`;
+  const px = bx + tw(owner, 20) + 26 + tw('git-practice-exercise', 20) + 14;
   s += `<rect x="${px}" y="${y - 19}" width="52" height="24" rx="12" fill="#fff" stroke="${G.line}"/>${gt(px + 26, y - 2, 'Public', { size: 13, fill: G.sub, anchor: 'middle' })}`;
   // 右の Watch / Fork / Star
   s += `${bar(588, y - 22, 92, 30, G.head)}${icon.eye(596, y - 14)}${gt(618, y - 2, 'Watch', { size: 13, bold: true })}${caret(660, y - 10)}`;
@@ -87,13 +87,14 @@ const tabsRow = (y, items) => {
 const repoTabs = (y, active) => tabsRow(y, [['Code', 40, 52, active === 'code'], ['Issues', 112, 60, false], ['Pull requests', 192, 112, active === 'pulls'], ['Actions', 324, 64, false], ['Projects', 408, 70, false], ['Wiki', 498, 44, false], ['Security', 562, 66, false], ['Insights', 648, 62, false], ['Settings', 730, 70, false]]);
 
 // ---- PR のページの部品 ----
-const prHead = (y, title, num, state, base, compare) => {
+const prHead = (y, title, num, state, base, compare, commits = 1) => {
   const col = state === 'Merged' ? G.merged : G.open;
   let s = `${gt(40, y, title, { size: 24 })}${gt(40 + tw(title, 24) + 14, y, '#' + num, { size: 24, fill: G.sub })}`;
   const bwid = state === 'Merged' ? 84 : 70;
   s += `<rect x="40" y="${y + 18}" width="${bwid}" height="30" rx="15" fill="${col}"/>${gt(40 + bwid / 2, y + 38, state, { bold: true, fill: '#fff', anchor: 'middle' })}`;
   const x0 = 40 + bwid + 14;
-  const sent = state === 'Merged' ? 'ks merged 1 commit into' : 'ks wants to merge 1 commit into';
+  const unit = commits === 1 ? 'commit' : 'commits';
+  const sent = state === 'Merged' ? `ks merged ${commits} ${unit} into` : `ks wants to merge ${commits} ${unit} into`;
   const bx = x0 + Math.round(tw(sent, 14)) + 8, cx0 = bx + cw(base) + 12 + 44;
   s += gt(x0, y + 38, sent) + chip(bx, y + 22, base) + gt(bx + cw(base) + 8, y + 38, 'from') + chip(cx0, y + 22, compare);
   return { svg: s, base: { x: bx, y: y + 22, w: cw(base), h: 26 }, compare: { x: cx0, y: y + 22, w: cw(compare), h: 26 }, badge: { x: 40, y: y + 18, w: bwid, h: 30 } };
@@ -123,12 +124,16 @@ const sidebar = (x, y) => {
 // 本文の手順と同じ番号の赤い枠を重ね、画面の下に番号付きの説明を並べる
 const outA = (name, H, title, desc, body, items) => {
   let b = body;
+  // info: true の項目は、手順ではなく画面の部位の説明。手順の赤い枠・数字と区別して、青い枠と英字(A, B)で示す
+  const INFO = '#1565c0';
   items.forEach((it) => {
-    b += `\n  ${S.hl(it)}<circle cx="${it.bx ?? it.x}" cy="${it.by ?? it.y}" r="11" fill="${S.RED}"/>${t(it.bx ?? it.x, (it.by ?? it.y) + 5, String(it.n), { size: 13, bold: true, fill: '#fff', anchor: 'middle' })}`;
+    const c = it.info ? INFO : S.RED;
+    const frameEl = it.info ? `<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="4" fill="none" stroke="${c}" stroke-width="2"/>` : S.hl(it);
+    b += `\n  ${frameEl}<circle cx="${it.bx ?? it.x}" cy="${it.by ?? it.y}" r="11" fill="${c}"/>${t(it.bx ?? it.x, (it.by ?? it.y) + 5, String(it.n), { size: 13, bold: true, fill: '#fff', anchor: 'middle' })}`;
   });
   const LH = items.length * 26 + 22;
   b += `\n  <rect x="0.5" y="${H}" width="${W - 1}" height="${LH}" fill="#fff5f5" stroke="#e5b5b5"/>`;
-  items.forEach((it, i) => { b += `\n  ${S.note({ x: 14, y: H + 30 + i * 26, n: it.n, text: it.text })}`; });
+  items.forEach((it, i) => { b += `\n  ${it.info ? t(14, H + 30 + i * 26, `${it.n}. ${it.text}`, { size: 15, bold: true, fill: INFO }) : S.note({ x: 14, y: H + 30 + i * 26, n: it.n, text: it.text })}`; });
   write(name, svg({ W, H: H + LH, title, desc, body: `  ${b}` }));
 };
 

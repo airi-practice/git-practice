@@ -36,5 +36,5 @@ L.write('01-05-git-vs-tortoisegit', L.svg({
   title: 'Git は文字を打ち込んで操作する道具、TortoiseGit は右クリックのメニューやボタンで操作できる道具という対比図',
   desc: '左は Git そのもの。文字を打ち込んで操作する道具。右は TortoiseGit。右クリックのメニューやボタンで操作できる、Git を操作しやすくするための画面付きの道具で、この教材ではこちらを使う。',
   body,
-  footer: L.foot({ W: 900, y0, pose: 'wave', lines: ['この教材では、右クリックで操作できる', 'TortoiseGit を使っていくよ。'] }),
+  footer: L.foot({ W: 900, y0, pose: 'wave', lines: ['この教材で使うのは、', '右側の道具だよ。'] }),
 }));

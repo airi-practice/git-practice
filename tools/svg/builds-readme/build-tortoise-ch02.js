@@ -91,7 +91,7 @@ const click = (x, y) => `<circle cx="${x}" cy="${y}" r="6" fill="${S.RED}" opaci
 
 // ---- 1. 新しいフォルダー・テキスト ドキュメントを作る ----
 // part: 'menu'（新規作成 → 種類を選ぶ）か 'name'（名前を入れる）
-const newItem = ({ part, kind, n, label, file, path, title, desc, text }) => {
+const newItem = ({ part, kind, n, label, file, path, title, stitle, desc, text }) => {
   const W = 640, H = 360;
   let b = explorer(W, H, title, path);
   const nx = 400, ny = 100;
@@ -106,35 +106,35 @@ const newItem = ({ part, kind, n, label, file, path, title, desc, text }) => {
     const sx = mx + 252, sy = my + main.pos['新規作成(W)'];
     b += `\n  ${place(sub, sx, sy)}`;
     const k = kind === 'folder' ? 'フォルダー(F)' : 'テキスト ドキュメント';
-    outA(file, W, H, title, desc, b, [
+    outA(file, W, H, stitle || title, desc, b, [
       { n, x: mx + 4, y: my + main.pos['新規作成(W)'], bx: mx + 232, by: my + main.pos['新規作成(W)'] + RH / 2, w: 242, h: RH, text },
       { n, x: sx + 4, y: sy + sub.pos[k], bx: sx + 242, by: sy + sub.pos[k] + RH / 2, w: 252, h: RH },
     ]);
   } else {
     b += `\n  ${kind === 'folder' ? folderIcon(nx + 20, ny, 1) : fileIcon(nx + 26, ny - 2)}`;
     b += `\n  ${field(nx, ny + 58, 130, 26)}${tx(nx + 8, ny + 76, label, { size: 14 })}<path d="M${nx + 8 + label.length * 7.6},${ny + 62} v18" stroke="#222"/>`;
-    outA(file, W, H, title, desc, b, [
+    outA(file, W, H, stitle || title, desc, b, [
       { n, x: nx - 4, y: ny + 54, w: 138, h: 34, bx: nx + 134, by: ny + 54, text },
     ]);
   }
 };
 newItem({
-  part: 'menu', kind: 'folder', n: 1, file: '02-06-step-new-folder', path: 'ドキュメント', title: 'ドキュメント',
+  part: 'menu', kind: 'folder', n: 1, file: '02-06-step-new-folder', path: 'ドキュメント', title: 'ドキュメント', stitle: 'エクスプローラーでフォルダーを新規作成するメニュー',
   desc: 'エクスプローラーで、フォルダーの何もない所を右クリックし、「新規作成」から「フォルダー」を選ぶ。',
   text: '何もない所で右クリックして、「新規作成」から「フォルダー」を選ぶ',
 });
 newItem({
-  part: 'name', kind: 'folder', n: 2, label: 'sample-project', file: '02-06-step-folder-name', path: 'ドキュメント', title: 'ドキュメント',
+  part: 'name', kind: 'folder', n: 2, label: 'sample-project', file: '02-06-step-folder-name', path: 'ドキュメント', title: 'ドキュメント', stitle: 'エクスプローラーで新しいフォルダーに名前を付ける画面',
   desc: 'できたフォルダーの名前の入力欄に、sample-project と入れる。',
   text: 'フォルダの名前を sample-project にする',
 });
 newItem({
-  part: 'menu', kind: 'file', n: 1, file: '02-08-step-new-textdoc', path: 'ドキュメント > sample-project', title: 'sample-project',
+  part: 'menu', kind: 'file', n: 1, file: '02-08-step-new-textdoc', path: 'ドキュメント > sample-project', title: 'sample-project', stitle: 'エクスプローラーでテキスト ドキュメントを新規作成するメニュー',
   desc: 'エクスプローラーで、sample-project フォルダーの何もない所を右クリックし、「新規作成」から「テキスト ドキュメント」を選ぶ。',
   text: '何もない所で右クリックして、「新規作成」から「テキスト ドキュメント」を選ぶ',
 });
 newItem({
-  part: 'name', kind: 'file', n: 2, label: 'memo.txt', file: '02-08-step-file-name', path: 'ドキュメント > sample-project', title: 'sample-project',
+  part: 'name', kind: 'file', n: 2, label: 'memo.txt', file: '02-08-step-file-name', path: 'ドキュメント > sample-project', title: 'sample-project', stitle: 'エクスプローラーで新しいファイルに名前を付ける画面',
   desc: 'できたファイルの名前の入力欄に、memo.txt と入れる。',
   text: 'ファイルの名前を memo.txt にする',
 });
@@ -169,7 +169,7 @@ const notepad = (file, lines, n, line, text, desc) => {
   b += `\n  ${tx(14, H - 10, '1 行、1 列', { size: 12 })}`;
   outA(file, W, H, 'メモ帳で memo.txt に書いて保存する画面', desc, b, [
     { n, x: 14, y: 70 + line * 24, w: W - 28, h: 24, bx: W - 22, by: 82 + line * 24, text },
-    { n, x: 6, y: 36, w: 84, h: 24, bx: 88, by: 38 },
+    { n, x: 6, y: 36, w: 84, h: 24, bx: 48, by: 26 },
   ]);
 };
 notepad('02-09-step-notepad-first', ['はじめてのメモ'], 3, 0,
@@ -204,7 +204,7 @@ repoMenu('02-17-step-menu-tortoisegit', 1, 'TortoiseGit', '何もない所で右
 {
   const W = 420, H = 190;
   let b = dlg(W, H, 'Create Repository - TortoiseGit');
-  b += `\n  ${chk(24, 82, 'Make it Bare')}${tx(150, 82, '(記録だけの置き場所にする)')}`;
+  b += `\n  ${chk(24, 82, 'Make it Bare')}`;
   b += `\n  ${btn(138, 140, 88, 'OK', { def: 1 })}${btn(236, 140, 88, 'Cancel')}${btn(334, 140, 78, 'Help')}`;
   outA('02-11-step-create-repo-dialog', W, H, 'TortoiseGit のリポジトリ作成の設定画面',
     'TortoiseGit の「ここにリポジトリを作成」で出る設定画面。チェックは入れずに、OK を押す。', b, [
@@ -224,7 +224,7 @@ const commitDialog = ({ file, mode, msg, rowOn, items, title, desc }) => {
   b += `\n  <rect x="212" y="289" width="420" height="24" fill="#f4f4f4" stroke="#ddd"/>${btn(663, 289, 150, 'Signed-off-by を追加 (S)')}`;
   b += `\n  ${group(8, 342, 814, 396, 'Changes made (F5: refresh, double-click on file for diff):')}`;
   const unv = mode === 'first';
-  b += `\n  ${tx(20, 365, 'チェック:', { size: 12 })}${tx(75, 365, 'すべて(A)', { bold: 1 })}${tx(134, 365, '無し(N)', { bold: 1 })}${tx(184, 365, 'バージョン管理外', unv ? { bold: 1 } : { fill: '#aaa' })}${tx(290, 365, 'バージョン管理下', unv ? { fill: '#aaa' } : { bold: 1 })}${tx(396, 365, '追加', { fill: '#aaa' })}${tx(433, 365, '削除', { fill: '#aaa' })}${tx(470, 365, '変更', unv ? { fill: '#aaa' } : { bold: 1 })}${tx(507, 365, 'ファイル', { bold: 1 })}${tx(556, 365, 'サブモジュール', { fill: '#aaa' })}`;
+  b += `\n  ${S.flowText(20, 365, [{ s: 'チェック:', o: { size: 12, ...({ size: 12 }) } }, { s: 'すべて(A)', o: { size: 13, ...({ bold: 1 }) } }, { s: '無し(N)', o: { size: 13, ...({ bold: 1 }) } }, { s: 'バージョン管理外', o: { size: 13, ...(unv ? { bold: 1 } : { fill: '#aaa' }) } }, { s: 'バージョン管理下', o: { size: 13, ...(unv ? { fill: '#aaa' } : { bold: 1 }) } }, { s: '追加', o: { size: 13, ...({ fill: '#aaa' }) } }, { s: '削除', o: { size: 13, ...({ fill: '#aaa' }) } }, { s: '変更', o: { size: 13, ...(unv ? { fill: '#aaa' } : { bold: 1 }) } }, { s: 'ファイル', o: { size: 13, ...({ bold: 1 }) } }, { s: 'サブモジュール', o: { size: 13, ...({ fill: '#aaa' }) } }].map((p) => ({ ...p, o: { fill: TXT, ...p.o } })))}`;
   b += `\n  <rect x="22" y="376" width="790" height="284" fill="#fff" stroke="#999"/>`;
   b += `\n  ${tx(28, 394, 'パス', { size: 14 })}${unv ? '' : tx(560, 394, '状態', { size: 14 })}<path d="M24,404 H810" stroke="#e5e5e5"/>`;
   if (unv) b += `\n  ${tx(34, 420, 'バージョン管理下のファイルではありません', { size: 12, fill: BLUE })}<path d="M250,416 H800" stroke="#c9d6f0"/>`;
@@ -232,10 +232,10 @@ const commitDialog = ({ file, mode, msg, rowOn, items, title, desc }) => {
   b += `\n  <rect x="24" y="${ry}" width="778" height="20" fill="#d9d9d9"/>${chk(26, ry + 14, '', { on: rowOn })}<rect x="43" y="${ry + 2}" width="14" height="16" fill="#fff" stroke="#888"/><path d="M46,${ry + 8} h8 M46,${ry + 12} h8" stroke="#c0c" stroke-width="1.5"/>${tx(60, ry + 14, 'memo.txt')}${unv ? '' : tx(560, ry + 14, '変更')}`;
   b += `\n  <path d="M44,650 H606" stroke="#999" stroke-width="3"/>`;
   b += `\n  ${chk(20, 688, 'ステージングを使用（実験的)(O)')}${chk(20, 710, 'バージョン管理外のファイルを表示(U)', { on: 1 })}${chk(20, 730, 'サブモジュールを自動的に選択しない')}`;
-  b += `\n  ${tx(812, 676, '選択ファイル数 1、全体ファイル数 1', { size: 12, anchor: 'end' })}`;
+  b += `\n  ${tx(812, 676, `選択ファイル数 ${rowOn ? 1 : 0}、全体ファイル数 1`, { size: 12, anchor: 'end' })}`;
   b += `\n  ${chk(20, 758, 'プロジェクト全体を表示(W)', { dis: 1 })}${chk(20, 778, 'メッセージのみ (Y)')}`;
   b += `\n  ${btn(511, 758, 98, 'コミット(O)', { def: 1 })}<rect x="609" y="758" width="20" height="26" fill="#fdfdfd" stroke="#adadad"/><path d="M614,769 l5,5 l5,-5" stroke="#555" fill="none"/>${btn(644, 758, 84, 'キャンセル')}${btn(741, 758, 82, 'ヘルプ')}`;
-  const boxes = { msg: { x: 18, y: 90, w: 794, h: 137 }, row: { x: 24, y: ry, w: 778, h: 20 }, btn: { x: 511, y: 758, w: 98, h: 26 } };
+  const boxes = { msg: { x: 18, y: 90, w: 794, h: 137 }, row: { x: 24, y: ry, w: 778, h: 20, bx: 814, by: ry + 10 }, btn: { x: 511, y: 758, w: 98, h: 26 } };
   outA(file, W, H, title, desc, b, items.map((it, i) => ({ n: it.n, ...boxes[it.box], text: it.text })));
 };
 const T1 = 'TortoiseGit のコミット画面（1回目のコミット）', T2 = 'TortoiseGit のコミット画面（2回目のコミット）';

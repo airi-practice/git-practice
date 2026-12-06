@@ -74,11 +74,12 @@ const outA = (name, W, H, title, desc, body, items) => {
   let b = body;
   items.forEach((it) => {
     if (!it.w) return;
-    b += `\n  ${S.hl(it)}<circle cx="${it.bx ?? it.x}" cy="${it.by ?? it.y}" r="11" fill="${S.RED}"/>${t(it.bx ?? it.x, (it.by ?? it.y) + 5, String(it.n), { size: 13, bold: true, fill: '#fff', anchor: 'middle' })}`;
+    const c = it.info ? '#1565c0' : S.RED; // info: 手順ではなく画面の部位の説明。青い枠と英字で示す
+    b += `\n  ${it.info ? `<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="4" fill="none" stroke="${c}" stroke-width="2"/>` : S.hl(it)}<circle cx="${it.bx ?? it.x}" cy="${it.by ?? it.y}" r="11" fill="${c}"/>${t(it.bx ?? it.x, (it.by ?? it.y) + 5, String(it.n), { size: 13, bold: true, fill: '#fff', anchor: 'middle' })}`;
   });
   const LH = items.length * 26 + 22;
   b += `\n  <rect x="0.5" y="${H}" width="${W2 - 1}" height="${LH}" fill="#fff5f5" stroke="#e5b5b5"/>`;
-  items.forEach((it, i) => { b += `\n  ${S.note({ x: 14, y: H + 30 + i * 26, n: it.n, text: it.text })}`; });
+  items.forEach((it, i) => { b += `\n  ${it.info ? t(14, H + 30 + i * 26, `${it.n}. ${it.text}`, { size: 15, bold: true, fill: '#1565c0' }) : S.note({ x: 14, y: H + 30 + i * 26, n: it.n, text: it.text })}`; });
   out(name, W2, H + LH, title, desc, b);
 };
 // marks: [{ s: 強調するメニュー項目の文字, text }]
@@ -147,7 +148,7 @@ wrapMenu('tortoise-03-menu-tortoisegit', 250, [
   b += `\n  ${chk(20, 253, '最後のコミットをやり直し(L)')}${chk(20, 279, '著述日時を設定する(D)')}${chk(20, 305, '作者を設定(T)')}`;
   b += `\n  <rect x="212" y="289" width="420" height="24" fill="#f4f4f4" stroke="#ddd"/>${btn(663, 289, 150, 'Signed-off-by を追加 (S)')}`;
   b += `\n  ${group(8, 342, 814, 396, 'Changes made (F5: refresh, double-click on file for diff):')}`;
-  b += `\n  ${tx(20, 365, 'チェック:', { size: 12 })}${tx(75, 365, 'すべて(A)', { bold: 1 })}${tx(134, 365, '無し(N)', { bold: 1 })}${tx(184, 365, 'バージョン管理外', { bold: 1 })}${tx(290, 365, 'バージョン管理下', { fill: '#aaa' })}${tx(396, 365, '追加', { fill: '#aaa' })}${tx(433, 365, '削除', { fill: '#aaa' })}${tx(470, 365, '変更', { fill: '#aaa' })}${tx(507, 365, 'ファイル', { bold: 1 })}${tx(556, 365, 'サブモジュール', { fill: '#aaa' })}`;
+  b += `\n  ${S.flowText(20, 365, [{ s: 'チェック:', o: { size: 12 } }, { s: 'すべて(A)', o: { bold: 1 } }, { s: '無し(N)', o: { bold: 1 } }, { s: 'バージョン管理外', o: { bold: 1 } }, { s: 'バージョン管理下', o: { fill: '#aaa' } }, { s: '追加', o: { fill: '#aaa' } }, { s: '削除', o: { fill: '#aaa' } }, { s: '変更', o: { fill: '#aaa' } }, { s: 'ファイル', o: { bold: 1 } }, { s: 'サブモジュール', o: { fill: '#aaa' } }].map((p) => ({ ...p, o: { size: 13, fill: TXT, ...p.o } })))}`;
   b += `\n  <rect x="22" y="376" width="790" height="284" fill="#fff" stroke="#999"/>`;
   b += `\n  ${tx(28, 394, 'パス', { size: 14 })}<path d="M24,404 H810" stroke="#e5e5e5"/>`;
   b += `\n  ${tx(34, 420, 'バージョン管理下のファイルではありません', { size: 12, fill: BLUE })}<path d="M250,416 H800" stroke="#c9d6f0"/>`;
@@ -176,10 +177,10 @@ wrapMenu('tortoise-03-menu-tortoisegit', 250, [
   b += `\n  ${group(8, 190, 518, 84, '宛先')}${radio(20, 222, 'リモート(M):', { on: 1 })}${combo(129, 205, 292, 'origin')}${btn(436, 203, 73, '管理(G)')}`;
   b += `\n  ${radio(20, 256, '任意のURL:')}${combo(129, 240, 380, '', { dis: 1 })}`;
   b += `\n  ${group(8, 296, 518, 190, 'オプション')}`;
-  b += `\n  ${chk(20, 326, '占有ブランチに強制(W) (fo')}${chk(215, 326, '強制(F) (force)')}`;
+  b += `\n  ${chk(20, 326, '占有ブランチに強制(W)')}${chk(215, 326, '強制(F) (force)')}`;
   b += `\n  ${chk(20, 346, 'タグを含める(T)')}${chk(20, 367, 'Putty 鍵の自動ロード(A)', { dis: 1 })}${chk(20, 388, '上流/追跡対象のリモートブランチに設定(S)')}`;
-  b += `\n  ${chk(20, 409, 'このローカルブランチでのpushを常に指定のリモートアーカイブへのプッシュとする')}${chk(20, 430, 'このローカルブランチでのpushを常に指定のリモートブランチへのプッシュとする')}`;
-  b += `\n  ${tx(20, 449, 'サブモジュールを再帰的にチェック')}${combo(215, 436, 175, '無し')}`;
+  b += `\n  ${chk(20, 409, '')}${tx(42, 409, 'このローカルブランチでのpushを常に指定のリモートアーカイブへのプッシュとする', { size: 12 })}${chk(20, 430, '')}${tx(42, 430, 'このローカルブランチでのpushを常に指定のリモートブランチへのプッシュとする', { size: 12 })}`;
+  b += `\n  ${tx(20, 454, 'サブモジュールを再帰的にチェック')}${combo(250, 436, 140, '無し')}`;
   b += `\n  ${tx(20, 484, 'プッシュオプション(o):')}${combo(215, 466, 295, '')}`;
   b += `\n  ${btn(237, 507, 88, 'OK', { def: 1 })}${btn(340, 507, 82, 'キャンセル')}${btn(437, 507, 82, 'ヘルプ')}`;
   outA('tortoise-05-push-dialog', W, H, 'TortoiseGit のプッシュ画面',
@@ -231,9 +232,9 @@ wrapMenu('tortoise-03-menu-tortoisegit', 250, [
   b += `\n  ${tx(10, 316, '2 件のリビジョンを表示中', { size: 12 })}${tx(220, 316, '1 件のリビジョンを選択、0 件のファイルを選択しています。', { size: 12 })}`;
   b += `\n  ${chk(10, 342, 'すべてのブランチ(A)')}${btn(9, 360, 110, '更新')}${btn(665, 360, 86, 'OK')}`;
   outA('tortoise-07-log-dialog', W, H, 'TortoiseGit のコミットログ画面',
-    'TortoiseGit の「ログメッセージ」ダイアログ。上側の一覧に「2行目を追加」と「memo.txt を作成」の2つの記録が新しい順に並び、先頭に main の札が付く。下側には、選んだ記録で変わったファイル memo.txt が出る。', b, [
+    'TortoiseGit の「ログメッセージ」ダイアログ。上側の一覧に「2行目を追加」と「memo.txt を作成」の2つの記録が新しい順に並び、先頭に main のラベルが付く。下側には、選んだ記録で変わったファイル memo.txt が出る。', b, [
       { n: 1, x: 10, y: 102, w: 740, h: 48, text: '上側が記録の一覧。新しい順に並ぶ' },
-      { n: 2, x: 171, y: 104, bx: 211, w: 40, h: 18, text: '先頭の main の札 = いま切り替えているブランチ' },
+      { n: 2, x: 171, y: 104, bx: 211, w: 40, h: 18, text: '先頭の main のラベル = いま切り替えているブランチ' },
       { n: 3, x: 9, y: 204, w: 742, h: 94, text: '下側は、選んだ記録で変わったファイル' },
     ]);
 }
@@ -355,7 +356,7 @@ const commitBlock = (name, branch, msg, filePath, title, desc, items, mod = fals
   b += `\n  ${chk(20, 253, '最後のコミットをやり直し(L)')}${chk(20, 279, '著述日時を設定する(D)')}${chk(20, 305, '作者を設定(T)')}`;
   b += `\n  <rect x="212" y="289" width="420" height="24" fill="#f4f4f4" stroke="#ddd"/>${btn(663, 289, 150, 'Signed-off-by を追加 (S)')}`;
   b += `\n  ${group(8, 342, 814, 396, 'Changes made (F5: refresh, double-click on file for diff):')}`;
-  b += `\n  ${tx(20, 365, 'チェック:', { size: 12 })}${tx(75, 365, 'すべて(A)', { bold: 1 })}${tx(134, 365, '無し(N)', { bold: 1 })}${tx(184, 365, 'バージョン管理外', { bold: 1 })}${tx(290, 365, 'バージョン管理下', { fill: '#aaa' })}${tx(396, 365, '追加', { fill: '#aaa' })}${tx(433, 365, '削除', { fill: '#aaa' })}${tx(470, 365, '変更', { fill: '#aaa' })}${tx(507, 365, 'ファイル', { bold: 1 })}${tx(556, 365, 'サブモジュール', { fill: '#aaa' })}`;
+  b += `\n  ${S.flowText(20, 365, [{ s: 'チェック:', o: { size: 12, ...({ size: 12 }) } }, { s: 'すべて(A)', o: { size: 13, ...({ bold: 1 }) } }, { s: '無し(N)', o: { size: 13, ...({ bold: 1 }) } }, { s: 'バージョン管理外', o: { size: 13, ...({ bold: 1 }) } }, { s: 'バージョン管理下', o: { size: 13, ...({ fill: '#aaa' }) } }, { s: '追加', o: { size: 13, ...({ fill: '#aaa' }) } }, { s: '削除', o: { size: 13, ...({ fill: '#aaa' }) } }, { s: '変更', o: { size: 13, ...({ fill: '#aaa' }) } }, { s: 'ファイル', o: { size: 13, ...({ bold: 1 }) } }, { s: 'サブモジュール', o: { size: 13, ...({ fill: '#aaa' }) } }].map((p) => ({ ...p, o: { fill: TXT, ...p.o } })))}`;
   b += `\n  <rect x="22" y="376" width="790" height="284" fill="#fff" stroke="#999"/>`;
   b += `\n  ${tx(28, 394, 'パス', { size: 14 })}<path d="M24,404 H810" stroke="#e5e5e5"/>`;
   if (!mod) b += `
@@ -365,7 +366,7 @@ const commitBlock = (name, branch, msg, filePath, title, desc, items, mod = fals
   <rect x="24" y="${ry}" width="778" height="20" fill="#d9d9d9"/>${chk(26, ry + 14, '', { on: 1 })}<rect x="43" y="${ry + 2}" width="14" height="16" fill="#fff" stroke="#888"/><path d="M46,${ry + 8} h8 M46,${ry + 12} h8" stroke="#c0c" stroke-width="1.5"/>${tx(60, ry + 14, filePath)}${mod ? tx(560, ry + 14, '変更') : ''}`;
   b += `\n  <path d="M44,650 H606" stroke="#999" stroke-width="3"/>`;
   b += `\n  ${chk(20, 688, 'ステージングを使用（実験的)(O)')}${chk(20, 710, 'バージョン管理外のファイルを表示(U)', { on: 1 })}${chk(20, 730, 'サブモジュールを自動的に選択しない')}`;
-  b += `\n  ${tx(630, 676, '選択ファイル数 1、全体ファイル数 1', { size: 12 })}`;
+  b += `\n  ${tx(812, 676, '選択ファイル数 1、全体ファイル数 1', { size: 12, anchor: 'end' })}`;
   b += `\n  ${chk(20, 758, 'プロジェクト全体を表示(W)', { dis: 1 })}${chk(20, 778, 'メッセージのみ (Y)')}`;
   b += `\n  ${btn(511, 758, 98, 'コミット(O)', { def: 1 })}<rect x="609" y="758" width="20" height="26" fill="#fdfdfd" stroke="#adadad"/><path d="M614,769 l5,5 l5,-5" stroke="#555" fill="none"/>${btn(644, 758, 84, 'キャンセル')}${btn(741, 758, 82, 'ヘルプ')}`;
   outA(name, W, H, title, desc, b, items);
@@ -404,8 +405,8 @@ commitBlock('tortoise-15-commit-edit-file', 'ks/banana-2', 'sample-menu.txt の2
   const b = panel(10, 'コミットする前', warn, ques) + panel(410, 'コミットした後', ok, ok);
   outA('tortoise-16-overlay-icons', W, H, 'TortoiseGit のアイコンの変化',
     'エクスプローラーの practice フォルダーと wishlist-ks.txt。コミットする前は、フォルダーに赤い「!」、新しいファイルに青い「?」が付く。コミットした後は、どちらにも緑のチェックが付く。', b, [
-      { n: 1, x: 40, y: 60, w: 76, h: 56, text: 'フォルダー: 赤い「!」(記録していない変更がある)が、緑のチェックになる' },
-      { n: 2, x: 230, y: 56, w: 50, h: 58, text: 'ファイル: 青い「?」(Git が知らない新しいファイル)が、緑のチェックになる' },
+      { n: 'A', info: true, x: 40, y: 60, w: 76, h: 56, text: 'フォルダー: 赤い「!」(記録していない変更がある)が、緑のチェックになる' },
+      { n: 'B', info: true, x: 230, y: 56, w: 50, h: 58, text: 'ファイル: 青い「?」(Git が知らない新しいファイル)が、緑のチェックになる' },
     ]);
 }
 
@@ -450,8 +451,8 @@ commitBlock('tortoise-15-commit-edit-file', 'ks/banana-2', 'sample-menu.txt の2
   });
   outA('tortoise-18-diff-window', W, H, 'TortoiseGit の差分の画面（新しいファイル）',
     'TortoiseGitMerge の差分の画面。左の「変更前」には何もなく、右の「変更後」に書いた5行が緑色で並ぶ。新しいファイルなので、全部の行が追加された行として緑で示される。', b, [
-      { n: 1, x: 10, y: 70, w: 360, h: 240, text: '左は変更前。新しいファイルなので、何もない' },
-      { n: 2, x: 380, y: 70, w: 370, h: 150, text: '右は変更後。追加した行が、緑色で示される' },
+      { n: 'A', info: true, x: 10, y: 70, w: 360, h: 240, text: '左は変更前。新しいファイルなので、何もない' },
+      { n: 'B', info: true, x: 380, y: 70, w: 370, h: 150, text: '右は変更後。追加した行が、緑色で示される' },
     ]);
 }
 
@@ -465,10 +466,10 @@ commitBlock('tortoise-15-commit-edit-file', 'ks/banana-2', 'sample-menu.txt の2
   b += `\n  ${group(8, 190, 518, 84, '宛先')}${radio(20, 222, 'リモート(M):', { on: 1 })}${combo(129, 205, 292, 'origin')}${btn(436, 203, 73, '管理(G)')}`;
   b += `\n  ${radio(20, 256, '任意のURL:')}${combo(129, 240, 380, '', { dis: 1 })}`;
   b += `\n  ${group(8, 296, 518, 190, 'オプション')}`;
-  b += `\n  ${chk(20, 326, '占有ブランチに強制(W) (fo')}${chk(215, 326, '強制(F) (force)')}`;
+  b += `\n  ${chk(20, 326, '占有ブランチに強制(W)')}${chk(215, 326, '強制(F) (force)')}`;
   b += `\n  ${chk(20, 346, 'タグを含める(T)')}${chk(20, 367, 'Putty 鍵の自動ロード(A)', { dis: 1 })}${chk(20, 388, '上流/追跡対象のリモートブランチに設定(S)')}`;
-  b += `\n  ${chk(20, 409, 'このローカルブランチでのpushを常に指定のリモートアーカイブへのプッシュとする')}${chk(20, 430, 'このローカルブランチでのpushを常に指定のリモートブランチへのプッシュとする')}`;
-  b += `\n  ${tx(20, 449, 'サブモジュールを再帰的にチェック')}${combo(215, 436, 175, '無し')}`;
+  b += `\n  ${chk(20, 409, '')}${tx(42, 409, 'このローカルブランチでのpushを常に指定のリモートアーカイブへのプッシュとする', { size: 12 })}${chk(20, 430, '')}${tx(42, 430, 'このローカルブランチでのpushを常に指定のリモートブランチへのプッシュとする', { size: 12 })}`;
+  b += `\n  ${tx(20, 454, 'サブモジュールを再帰的にチェック')}${combo(250, 436, 140, '無し')}`;
   b += `\n  ${tx(20, 484, 'プッシュオプション(o):')}${combo(215, 466, 295, '')}`;
   b += `\n  ${btn(237, 507, 88, 'OK', { def: 1 })}${btn(340, 507, 82, 'キャンセル')}${btn(437, 507, 82, 'ヘルプ')}`;
   outA('tortoise-19-push-own-branch', W, H, 'TortoiseGit のプッシュ画面（自分のブランチを送る）',

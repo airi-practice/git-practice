@@ -178,9 +178,9 @@ const branchDialog = ({ file, n, boxes, text, title, desc }) => {
   outA(file, W, H, title, desc, b, boxes.map((k, i) => ({ n, ...B[k], text: i === 0 ? text : undefined })));
 };
 branchDialog({ file: '04-08-step-branch-name', n: 2, boxes: ['name'],
-  text: '名前の欄(Branch)に add-line と入力する',
+  text: '名前の欄に add-line と入力する',
   title: 'TortoiseGit のブランチを作成する画面（名前の入力）',
-  desc: '「ブランチを作成」の画面で、名前の欄(Branch)に add-line と入力する。' });
+  desc: '「ブランチを作成」の画面で、名前の欄に add-line と入力する。' });
 branchDialog({ file: '04-09-step-branch-switch-ok', n: 3, boxes: ['chk', 'ok'],
   text: '「新しいブランチに切り替える」(Switch to new branch)にチェックを入れて、「OK」を押す',
   title: 'TortoiseGit のブランチを作成する画面（切り替えのチェックと OK）',
@@ -201,7 +201,7 @@ const notepad = ({ file, lines, n, target, span = 1, save, text, title, desc }) 
 const BASE = ['はじめてのメモ', '2行目を書き足した'];
 const ADDED = 'ブランチで追加した行';
 notepad({ file: '04-10-step-memo-add-line', lines: [...BASE, ADDED], n: 2, target: 2, save: true,
-  text: '末尾に新しい1行を付け足して、保存する。たとえば「ブランチで追加した行」と書く',
+  text: '末尾に新しい1行を付け足して、「ファイル」→「保存」で保存する',
   title: 'メモ帳で memo.txt の末尾に1行付け足した画面',
   desc: 'メモ帳で memo.txt の末尾に新しい1行「ブランチで追加した行」を付け足し、「ファイル」の「保存」で保存する。' });
 notepad({ file: '04-17-step-memo-no-added-line', lines: BASE, n: 3, target: 0, span: 2,
@@ -223,7 +223,7 @@ notepad({ file: '04-20-step-memo-has-added-line', lines: [...BASE, ADDED], n: 3,
   b += `\n  ${chk(20, 253, '最後のコミットをやり直し(L)')}${chk(20, 279, '著述日時を設定する(D)')}${chk(20, 305, '作者を設定(T)')}`;
   b += `\n  <rect x="212" y="289" width="420" height="24" fill="#f4f4f4" stroke="#ddd"/>${btn(663, 289, 150, 'Signed-off-by を追加 (S)')}`;
   b += `\n  ${group(8, 342, 814, 396, 'Changes made (F5: refresh, double-click on file for diff):')}`;
-  b += `\n  ${tx(20, 365, 'チェック:', { size: 12 })}${tx(75, 365, 'すべて(A)', { bold: 1 })}${tx(134, 365, '無し(N)', { bold: 1 })}${tx(184, 365, 'バージョン管理外', { fill: '#aaa' })}${tx(290, 365, 'バージョン管理下', { bold: 1 })}${tx(396, 365, '追加', { fill: '#aaa' })}${tx(433, 365, '削除', { fill: '#aaa' })}${tx(470, 365, '変更', { bold: 1 })}${tx(507, 365, 'ファイル', { bold: 1 })}${tx(556, 365, 'サブモジュール', { fill: '#aaa' })}`;
+  b += `\n  ${S.flowText(20, 365, [{ s: 'チェック:', o: { size: 12 } }, { s: 'すべて(A)', o: { bold: 1 } }, { s: '無し(N)', o: { bold: 1 } }, { s: 'バージョン管理外', o: { fill: '#aaa' } }, { s: 'バージョン管理下', o: { bold: 1 } }, { s: '追加', o: { fill: '#aaa' } }, { s: '削除', o: { fill: '#aaa' } }, { s: '変更', o: { bold: 1 } }, { s: 'ファイル', o: { bold: 1 } }, { s: 'サブモジュール', o: { fill: '#aaa' } }].map((p) => ({ ...p, o: { size: 13, fill: TXT, ...p.o } })))}`;
   b += `\n  <rect x="22" y="376" width="790" height="284" fill="#fff" stroke="#999"/>`;
   b += `\n  ${tx(28, 394, 'パス', { size: 14 })}${tx(560, 394, '状態', { size: 14 })}<path d="M24,404 H810" stroke="#e5e5e5"/>`;
   b += `\n  <rect x="24" y="410" width="778" height="20" fill="#d9d9d9"/>${chk(26, 424, '', { on: 1 })}<rect x="43" y="412" width="14" height="16" fill="#fff" stroke="#888"/><path d="M46,418 h8 M46,422 h8" stroke="#c0c" stroke-width="1.5"/>${tx(60, 424, 'memo.txt')}${tx(560, 424, '変更')}`;
@@ -267,8 +267,8 @@ notepad({ file: '04-20-step-memo-has-added-line', lines: [...BASE, ADDED], n: 3,
   b += `\n  ${tx(10, 316 + dy, `${n} 件のリビジョンを表示中`, { size: 12 })}${tx(220, 316 + dy, '1 件のリビジョンを選択、0 件のファイルを選択しています。', { size: 12 })}`;
   b += `\n  ${chk(10, 342 + dy, 'すべてのブランチ(A)')}${btn(9, 360 + dy, 110, '更新')}${btn(665, 360 + dy, 86, 'OK')}`;
   outA('04-14-step-log-check', W, H, 'TortoiseGit のログ画面（add-line と main のラベル）',
-    'TortoiseGit の「ログメッセージ」ダイアログ。一番上の記録に add-line の札が付き、その1つ前の記録に main の札が付いている。add-line のほうが、記録が1つ多い。', b, [
-      { n: 2, x: 10, y: 102, w: 740, h: 24, bx: 744, by: 108, text: '一番上の記録に add-line、その1つ前の記録に main の札が付いている。add-line のほうが、記録が1つ多い' },
+    'TortoiseGit の「ログメッセージ」ダイアログ。一番上の記録に add-line のラベルが付き、その1つ前の記録に main のラベルが付いている。', b, [
+      { n: 2, x: 10, y: 102, w: 740, h: 24, bx: 744, by: 108, text: '一番上の記録に add-line、その1つ前の記録に main のラベルが付いていることを確かめる' },
       { n: 2, x: 10, y: 126, w: 740, h: 24, bx: 744, by: 132 },
     ]);
 }
@@ -289,10 +289,10 @@ const switchDialog = ({ file, to, text, title, desc }) => {
   ]);
 };
 switchDialog({ file: '04-16-step-switch-main-dialog', to: 'main',
-  text: 'ブランチ(Branch)の欄で main を選んで、「OK」を押す',
-  title: 'TortoiseGit のブランチ切り替え画面（main を選ぶ）',
-  desc: '「切り替え/チェックアウト」の画面で、ブランチ(Branch)の欄で main を選び、OK を押す。' });
+  text: 'ブランチ(B)の欄で main を選んで、「OK」を押す',
+  title: 'TortoiseGit の切り替え/チェックアウト画面（main を選ぶ）',
+  desc: '「切り替え/チェックアウト」の画面で、ブランチ(B)の欄で main を選び、OK を押す。' });
 switchDialog({ file: '04-19-step-switch-addline-dialog', to: 'add-line',
-  text: 'ブランチ(Branch)の欄で add-line を選んで、「OK」を押す',
-  title: 'TortoiseGit のブランチ切り替え画面（add-line を選ぶ）',
-  desc: '「切り替え/チェックアウト」の画面で、ブランチ(Branch)の欄で add-line を選び、OK を押す。' });
+  text: 'ブランチ(B)の欄で add-line を選んで、「OK」を押す',
+  title: 'TortoiseGit の切り替え/チェックアウト画面（add-line を選ぶ）',
+  desc: '「切り替え/チェックアウト」の画面で、ブランチ(B)の欄で add-line を選び、OK を押す。' });

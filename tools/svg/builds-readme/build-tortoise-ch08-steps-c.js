@@ -69,7 +69,7 @@ const outA = (name, W, H, title, desc, body, items) => {
     }
   };
   const lines = [];
-  notes.forEach((it) => wrap(`${it.n}. ${it.text}`).forEach((l, i) => lines.push(i === 0 ? l : '   ' + l)));
+  notes.forEach((it) => wrap(`${it.n}. ${it.text}`).forEach((l, i) => lines.push(i === 0 ? l : '   ' + l)));
   const LH = lines.length * 24 + 16;
   b += `\n  <rect x="0.5" y="${H}" width="${W2 - 1}" height="${LH}" fill="#fff5f5" stroke="#e5b5b5"/>`;
   lines.forEach((l, i) => { b += `\n  ${S.note({ x: 14, y: H + 26 + i * 24, n: '', text: l })}`; });
@@ -96,23 +96,6 @@ const menu = (W, items) => {
 };
 const place = (m, x, y) => `<g transform="translate(${x},${y})">\n  ${m.body}\n  </g>`;
 
-{
-  const branch = 'ks/banana-3', W = 540;
-  const commitLabel = `Git Commit -> "${branch}"...`;
-  const main = menu(340, [
-    { s: '表示(V)', sub: 1 }, { s: '並べ替え(O)', sub: 1 }, { s: '最新の情報に更新(E)' }, '-',
-    { s: '貼り付け(P)', dis: 1 }, { s: 'ターミナルで開く(T)', ic: '#444' },
-    { s: 'Open Git GUI here', ic: '#e8793a' }, { s: 'Open Git Bash here', ic: '#e8793a' }, '-',
-    { s: 'Git 同期(N)...', ic: '#d9a21b' }, { s: commitLabel, ic: '#3a9a4a' }, { s: 'TortoiseGit', ic: '#6c8bb8', sub: 1 }, '-',
-    { s: '新規作成(W)', sub: 1 }, '-', { s: 'ディスプレイ設定(D)', ic: '#3a8ad6' }, { s: '個人用設定(R)', ic: '#3a8ad6' },
-  ]);
-  const cy = main.pos[commitLabel];
-  outA('08-45-step-commit-menu-3', W, main.H, 'フォルダーを右クリックしたメニュー（Git Commit）',
-    'git-practice-exercise フォルダーの何もない所を右クリックし、メニューの Git Commit -> "ks/banana-3"... を選ぶ。メニューには、いま切り替えているブランチ ks/banana-3 の名前が付いている。',
-    place(main, 0, 0), [
-      { n: 1, x: 4, y: cy, bx: 322, by: cy + RH / 2, w: 332, h: RH, text: '右クリックして、Git Commit -> "ks/banana-3"... を選ぶ' },
-    ]);
-}
 
 // ---- ブランチを作成の画面 ----
 const branchDialog = ({ file, n, name, boxes, text, title, desc, extra = '' }) => {
@@ -130,31 +113,8 @@ const branchDialog = ({ file, n, name, boxes, text, title, desc, extra = '' }) =
   const B = { name: { x: 143, y: 58, w: 300, h: 26 }, base: { x: 14, y: 142, w: 190, h: 26 } };
   outA(file, W, H, title, desc, b, boxes.map((k, i) => ({ n, ...B[k], text: i === 0 ? text : undefined })));
 };
-branchDialog({ file: '08-42-step-branch-name-3', n: 2, name: 'ks/banana-3', boxes: ['name'],
-  text: '名前の欄(Branch)に ks/banana-3 と入力する',
-  title: 'TortoiseGit のブランチを作成する画面（名前の入力）',
-  desc: '「ブランチを作成」の画面で、名前の欄(Branch)に ks/banana-3 と入力する。基点は HEAD (ks/banana-2) になっている。' });
-branchDialog({ file: '08-43-step-branch-base-2', n: 3, name: 'ks/banana-3', boxes: ['base'],
-  text: '基点(Base)が HEAD (ks/banana-2) になっていることを確かめる。HEAD (main) ではない',
-  extra: `\n  ${redNote(212, 160, '← HEAD (main) ではない')}`,
-  title: 'TortoiseGit のブランチを作成する画面（基点の確認）',
-  desc: '「ブランチを作成」の画面で、基点(Base)が HEAD (ks/banana-2) になっていることを確かめる。HEAD (main) ではない。' });
 
 // ---- メモ帳 ----
-{
-  const W = 560, H = 250;
-  const lines = ['ランチのメニュー', 'ラーメン', 'うどん', 'デザート: プリン'];
-  let b = dlg(W, H, 'sample-menu.txt - メモ帳');
-  b += `\n  ${tx(12, 52, 'ファイル(F)', { size: 14 })}${tx(104, 52, '編集(E)', { size: 14 })}${tx(168, 52, '表示(V)', { size: 14 })}`;
-  b += `\n  <rect x="8" y="62" width="${W - 16}" height="${H - 62 - 30}" fill="#fff" stroke="#999"/>`;
-  lines.forEach((l, i) => { b += `\n  ${tx(18, 88 + i * 24, l, { size: 14 })}`; });
-  b += `\n  ${tx(14, H - 10, '4 行、10 列', { size: 12 })}`;
-  outA('08-44-step-add-line4', W, H, 'メモ帳で sample-menu.txt に4行目を付け足した画面',
-    'メモ帳で sample-menu.txt の末尾に4行目「デザート: プリン」を付け足し、「ファイル」の「上書き保存」で保存する。', b, [
-      { n: 2, x: 14, y: 142, w: W - 28, h: 24, bx: W - 22, by: 154, text: '4行目に「デザート: プリン」と書き足して、「ファイル」→「上書き保存」で保存する' },
-      { n: 2, x: 6, y: 36, w: 84, h: 24, bx: 96, by: 33 },
-    ]);
-}
 
 // ---- コミット画面 ----
 const commitDialog = ({ file, n, msg, boxes, text, title, desc }) => {
@@ -166,7 +126,7 @@ const commitDialog = ({ file, n, msg, boxes, text, title, desc }) => {
   b += `\n  ${chk(20, 253, '最後のコミットをやり直し(L)')}${chk(20, 279, '著述日時を設定する(D)')}${chk(20, 305, '作者を設定(T)')}`;
   b += `\n  <rect x="212" y="289" width="420" height="24" fill="#f4f4f4" stroke="#ddd"/>${btn(663, 289, 150, 'Signed-off-by を追加 (S)')}`;
   b += `\n  ${group(8, 342, 814, 396, 'Changes made (F5: refresh, double-click on file for diff):')}`;
-  b += `\n  ${tx(20, 365, 'チェック:', { size: 12 })}${tx(75, 365, 'すべて(A)', { bold: 1 })}${tx(134, 365, '無し(N)', { bold: 1 })}${tx(184, 365, 'バージョン管理外', { fill: '#aaa' })}${tx(290, 365, 'バージョン管理下', { bold: 1 })}${tx(396, 365, '追加', { fill: '#aaa' })}${tx(433, 365, '削除', { fill: '#aaa' })}${tx(470, 365, '変更', { bold: 1 })}${tx(507, 365, 'ファイル', { bold: 1 })}${tx(556, 365, 'サブモジュール', { fill: '#aaa' })}`;
+  b += `\n  ${S.flowText(20, 365, [{ s: 'チェック:', o: { size: 12 } }, { s: 'すべて(A)', o: { bold: 1 } }, { s: '無し(N)', o: { bold: 1 } }, { s: 'バージョン管理外', o: { fill: '#aaa' } }, { s: 'バージョン管理下', o: { bold: 1 } }, { s: '追加', o: { fill: '#aaa' } }, { s: '削除', o: { fill: '#aaa' } }, { s: '変更', o: { bold: 1 } }, { s: 'ファイル', o: { bold: 1 } }, { s: 'サブモジュール', o: { fill: '#aaa' } }].map((p) => ({ ...p, o: { size: 13, fill: TXT, ...p.o } })))}`;
   b += `\n  <rect x="22" y="376" width="790" height="284" fill="#fff" stroke="#999"/>`;
   b += `\n  ${tx(28, 394, 'パス', { size: 14 })}${tx(560, 394, '状態', { size: 14 })}<path d="M24,404 H810" stroke="#e5e5e5"/>`;
   b += `\n  <rect x="24" y="410" width="778" height="20" fill="#d9d9d9"/>${chk(26, 424, '', { on: 1 })}<rect x="43" y="412" width="14" height="16" fill="#fff" stroke="#888"/><path d="M46,418 h8 M46,422 h8" stroke="#c0c" stroke-width="1.5"/>${tx(60, 424, path)}${tx(560, 424, '変更')}`;
@@ -183,34 +143,12 @@ const commitDialog = ({ file, n, msg, boxes, text, title, desc }) => {
   };
   outA(file, W, H, title, desc, b, boxes.map((k, i) => ({ n, ...B[k], text: i === 0 ? text : undefined })));
 };
-commitDialog({ file: '08-46-step-commit-add-message', n: 2, msg: 'sample-menu.txt に4行目を追加', boxes: ['branch', 'msg'],
-  text: '左上のコミット先が ks/banana-3 になっているのを確かめて、メッセージ欄に「sample-menu.txt に4行目を追加」と入力する',
-  title: 'TortoiseGit のコミット画面（ブランチとメッセージ）',
-  desc: 'コミットの画面で、左上のコミット先が ks/banana-3 になっているのを確かめ、メッセージ欄に「sample-menu.txt に4行目を追加」と入力する。' });
-commitDialog({ file: '08-47-step-commit-add-ok', n: 3, msg: 'sample-menu.txt に4行目を追加', boxes: ['chk', 'commit'],
-  text: '一覧の practice/sample-menu.txt にチェックが入っているのを確かめて、「コミット」を押す',
-  title: 'TortoiseGit のコミット画面（チェックとコミットボタン）',
-  desc: 'コミットの画面で、一覧の practice/sample-menu.txt（状態: 変更）にチェックが入っているのを確かめ、「コミット」ボタンを押す。' });
 
 // ---- プッシュの画面 ----
-{
-  const W = 510, H = 330;
-  let b = dlg(W, H, 'プッシュ - TortoiseGit');
-  b += `\n  ${group(8, 46, 494, 96, 'リモートに送る内容')}${tx(30, 79, 'ローカル:')}${combo(200, 62, 280, 'ks/banana-3')}`;
-  b += `\n  ${tx(30, 115, 'リモート(ブランチ名):')}${combo(200, 98, 280, 'ks/banana-3')}`;
-  b += `\n  ${group(8, 158, 494, 70, '送り先')}${chk(20, 197, 'リモート(R):', { on: 1 })}${combo(200, 180, 200, 'origin')}${btn(412, 181, 70, '管理...')}`;
-  b += `\n  ${group(8, 244, 494, 44, 'オプション')}${chk(20, 272, '強制(F)')}${chk(155, 272, 'タグを送る(T)')}`;
-  b += `\n  ${btn(212, 298, 88, 'OK', { def: 1 })}${btn(314, 298, 88, 'キャンセル')}${btn(416, 298, 82, 'ヘルプ')}`;
-  outA('08-48-step-push-branches-3', W, H, 'TortoiseGit のプッシュ画面（ローカルとリモートのブランチ名）',
-    'プッシュの画面で、ローカルとリモート(ブランチ名)の両方が ks/banana-3 になっているのを確かめる。', b, [
-      { n: 2, x: 200, y: 62, w: 280, h: 26, bx: 190, by: 62, text: 'ローカルとリモート(ブランチ名)の両方が ks/banana-3 になっているのを確かめる' },
-      { n: 2, x: 200, y: 98, w: 280, h: 26, bx: 190, by: 98 },
-    ]);
-}
 
 // ---- GitHub: PR を作る画面 ----
-const URL = 'https://github.com/your-org/git-practice-exercise';
-const CRUMB = ['your-org', 'git-practice-exercise'];
+const URL = 'https://github.com/airi-practice/git-practice-exercise';
+const CRUMB = ['airi-practice', 'git-practice-exercise'];
 const gout = (name, H, title, desc, body, items) => outA(name, GW, H, title, desc, body, items);
 
 // base と compare の2つのボタンの行。list=true なら、base のブランチ一覧を開く
@@ -238,14 +176,14 @@ const baseListScreen = (name, n, selected, title, desc) => {
     gout(name, H, title, desc, b, [{ n, x: 40, y: 186, w: r.bwBase, h: 34, text: '「base: main」のボタンを押して、ブランチの一覧を開く' }]);
   }
 };
-baseListScreen('08-49-step-pr-base-button', 2, false, 'GitHub の PR を作る画面（取り込み先のボタン）',
+baseListScreen('08-49-step-pr-base-button', 3, false, 'GitHub の PR を作る画面（取り込み先のボタン）',
   'PR を作る画面で、「base: main」のボタンを押すと、ブランチの一覧が開く。');
-baseListScreen('08-50-step-pr-base-select', 3, true, 'GitHub の PR を作る画面（取り込み先の選択）',
+baseListScreen('08-50-step-pr-base-select', 4, true, 'GitHub の PR を作る画面（取り込み先の選択）',
   '開いたブランチの一覧から ks/banana-2 の行を選ぶ。main ではない。');
 
 // PR の作成フォーム（51〜53）
-const TITLE3 = '演習③: sample-menu.txt に4行目を追加';
-const BODY3 = ['演習③のPRです。', 'practice/sample-menu.txt に4行目を追加しました。', '取り込み先は、②のブランチ(ks/banana-2)です。', '', '---', '【講師向け】確認後の後片付け', '1. 「Delete branch」を押して、ブランチを削除する'];
+const TITLE3 = '体験③: practice/sample-menu.txt に4行目を追加';
+const BODY3 = ['体験③のPR。', 'practice/sample-menu.txt に4行目を追加した。', '取り込み先は、②のブランチ(ks/banana-2)。'];
 const form = (name, title, desc, o) => {
   const H = 650;
   const r = baseRow('ks/banana-2', 'ks/banana-3');
@@ -261,19 +199,13 @@ const form = (name, title, desc, o) => {
   b += `\n  ${sidebar(650, 262)}`;
   gout(name, H, title, desc, b, o.items(r));
 };
-form('08-51-step-pr-base-compare-3', 'GitHub の PR を作る画面（base と compare の確認）',
-  'base が ks/banana-2、compare が ks/banana-3 に切り替わった PR の作成画面。base が main のままでないことを確かめる。', {
-    title: 'sample-menu.txt に4行目を追加', body: [],
-    items: (r) => [
-      { n: 4, x: 40, y: 186, w: r.bwBase, h: 34, text: 'base が ks/banana-2、compare が ks/banana-3 になっているのを確かめる' },
-      { n: 4, x: r.cx, y: 186, w: r.bwCmp, h: 34 },
-    ],
-  });
 form('08-52-step-pr-title-body-3', 'GitHub の PR を作る画面（タイトルと説明）',
-  'PR の作成画面で、タイトルの欄に「演習③: sample-menu.txt に4行目を追加」、説明の欄に決められた説明を入れる。', {
+  'PR の作成画面で、base が ks/banana-2、compare が ks/banana-3 になっているのを確かめ、タイトルの欄に「体験③: practice/sample-menu.txt に4行目を追加」、説明の欄に決められた説明を入れる。', {
     title: TITLE3, body: BODY3,
-    items: () => [
-      { n: 5, x: 88, y: 266, w: 532, h: 40, text: 'タイトルの欄と説明の欄に、決められた文章を入れる' },
+    items: (r) => [
+      { n: 5, x: 40, y: 186, w: r.bwBase, h: 34, text: '上の base が ks/banana-2(main ではない)、compare が ks/banana-3 になっているのを確かめて、タイトルの欄と説明の欄に、決められた文章を入れる' },
+      { n: 5, x: r.cx, y: 186, w: r.bwCmp, h: 34 },
+      { n: 5, x: 88, y: 266, w: 532, h: 40 },
       { n: 5, x: 88, y: 320, w: 532, h: 250 },
     ],
   });
@@ -281,14 +213,14 @@ form('08-53-step-pr-create-3', 'GitHub の PR を作る画面（Create pull requ
   'タイトルと説明を入れたら、緑の「Create pull request」ボタンを押す。', {
     title: TITLE3, body: BODY3,
     items: () => [
-      { n: 6, x: 436, y: 586, w: 150, h: 32, text: '緑の「Create pull request」を押す' },
+      { n: 6, x: 436, y: 586, w: 150, h: 32, text: '緑の「Create pull request」(PR を作成)を押す' },
     ],
   });
 
 // ---- PR のページ（54〜56） ----
 const thirdPr = () => {
   const h = prHead(146, TITLE3, '14', 'Open', 'ks/banana-2', 'ks/banana-3');
-  const c = comment(262, 'ks commented now', ['演習③のPRです。', 'practice/sample-menu.txt に4行目を追加しました。', '取り込み先は、②のブランチ(ks/banana-2)です。']);
+  const c = comment(262, 'ks commented now', ['体験③のPR。', 'practice/sample-menu.txt に4行目を追加した。', '取り込み先は、②のブランチ(ks/banana-2)。']);
   return { h, c, top: `${h.svg}${prTabs(236, 'conv')}${c.svg}${sidebar(650, 262)}`, y2: 262 + c.h + 24 };
 };
 {
@@ -297,26 +229,23 @@ const thirdPr = () => {
   const y2 = p.y2;
   b += `\n  ${bar(40, y2, 580, 124)}<circle cx="72" cy="${y2 + 32}" r="14" fill="${G.green}"/><path d="M65,${y2 + 32} l5,5 l9,-10" stroke="#fff" stroke-width="2.5" fill="none"/>${gt(100, y2 + 30, 'This branch has no conflicts with the base branch', { bold: true })}${gt(100, y2 + 52, 'Merging can be performed automatically.', { size: 13, fill: G.sub })}`;
   b += `${gbtn(56, y2 + 66, 188, 'Merge pull request', { caret: true })}${gt(56, y2 + 112, 'You can also merge this with the command line.', { size: 12, fill: G.sub })}${gt(340, y2 + 112, 'View command line instructions.', { size: 12, fill: G.link })}`;
-  const bx0 = p.h.base.x - 48, bx1 = p.h.compare.x + p.h.compare.w + 4;
-  gout('08-54-step-merge-check', H, 'GitHub の PR のページ（取り込み先の確認）',
-    '体験③の PR のページ。タイトルの下に「ks wants to merge 1 commit into ks/banana-2 from ks/banana-3」と出ている。取り込み先は ks/banana-2(②のブランチ)。', b, [
-      { n: 1, x: bx0, y: p.h.base.y - 2, w: bx1 - bx0, h: p.h.base.h + 4, bx: bx1, by: p.h.base.y - 2, text: '「into ks/banana-2 from ks/banana-3」と出ている。取り込み先が ks/banana-2(②のブランチ)であることを確かめる' },
-    ]);
+  const bx0 = p.h.base.x - 10, bx1 = p.h.compare.x + p.h.compare.w + 4;
   gout('08-55-step-merge-button', H, 'GitHub の PR のページ（Merge pull request）',
-    '体験③の PR のページの下に、緑の「Merge pull request」ボタンがある。このボタンを押す。', b, [
-      { n: 2, x: 56, y: y2 + 66, w: 188, h: 32, text: '緑の「Merge pull request」を押す' },
+    '体験③の PR のページ。タイトルの下に「ks wants to merge 1 commit into ks/banana-2 from ks/banana-3」と出ていて、取り込み先は ks/banana-2(②のブランチ)。ページの下の緑の「Merge pull request」ボタンを押す。', b, [
+      { n: 1, x: bx0, y: p.h.base.y - 2, w: bx1 - bx0, h: p.h.base.h + 4, bx: bx1, by: p.h.base.y - 2, text: 'タイトルの下の「into ks/banana-2 from ks/banana-3」で、取り込み先が ks/banana-2(②のブランチ)であることを確かめて、ページの下の緑の「Merge pull request」(PR をマージ)を押す' },
+      { n: 1, x: 56, y: y2 + 66, w: 188, h: 32 },
     ]);
 }
 {
   const H = 620, p = thirdPr();
   let b = frame(H, `${URL}/pull/14`) + appHeader(CRUMB) + `\n  ${p.top}`;
   const y2 = p.y2;
-  b += `\n  ${bar(40, y2, 580, 186)}${bar(56, y2 + 14, 548, 32)}${gt(68, y2 + 35, 'Merge pull request #14 from your-org/ks/banana-3', { size: 13 })}`;
+  b += `\n  ${bar(40, y2, 580, 186)}${bar(56, y2 + 14, 548, 32)}${gt(68, y2 + 35, 'Merge pull request #14 from airi-practice/ks/banana-3', { size: 13 })}`;
   b += `${bar(56, y2 + 56, 548, 56)}${gt(68, y2 + 78, 'Add an optional extended description…', { size: 13, fill: G.sub })}`;
   b += `${gbtn(56, y2 + 126, 140, 'Confirm merge')}${gbtn(206, y2 + 126, 90, 'Cancel', { primary: false })}`;
   gout('08-56-step-confirm-merge', H, 'GitHub のマージの確認の画面',
     '「Merge pull request」を押すと、マージのメッセージを入れる欄と、「Confirm merge」「Cancel」のボタンが出る。緑の「Confirm merge」ボタンを押すと、マージが実行される。', b, [
-      { n: 3, x: 56, y: y2 + 126, w: 140, h: 32, text: '緑の「Confirm merge」を押す(メッセージはそのままでいい)' },
+      { n: 2, x: 56, y: y2 + 126, w: 140, h: 32, text: '緑の「Confirm merge」(マージを確定)を押す' },
     ]);
 }
 
@@ -329,10 +258,10 @@ const thirdPr = () => {
   b += `\n  ${bar(40, 252, 820, 150)}<path d="M41,296 v-38 a5,5 0 0 1 5,-5 h808 a5,5 0 0 1 5,5 v38 z" fill="${G.head}"/>${line(41, 296, 859, 296)}`;
   b += `${icon.pr(56, 265, G.open)}${gt(80, 280, '2 Open', { bold: true })}${gt(160, 280, '1 Closed', { fill: G.sub })}`;
   const row = (y, title, num) => `${icon.pr(56, y + 16, G.open)}${gt(84, y + 24, title, { bold: true, size: 15 })}${gt(84, y + 46, `#${num} opened 10 minutes ago by ks`, { size: 13, fill: G.sub })}`;
-  b += row(296, '演習②: sample-menu.txt の2行目を書き換え', 13) + line(41, 350, 859, 350) + row(350, '演習①: wishlist-ks.txt を追加', 12);
+  b += row(296, '体験②: practice/sample-menu.txt の2行目を書き換え', 13) + line(41, 350, 859, 350) + row(350, '体験①: practice/wishlist-ks.txt を追加', 12);
   gout('08-57-step-pr-list-open', H, 'GitHub の Pull requests の一覧',
-    'Pull requests のタブの一覧。Open の PR として「演習②: sample-menu.txt の2行目を書き換え」の行が出ている。この行を開く。', b, [
-      { n: 1, x: 41, y: 297, w: 818, h: 52, bx: 853, by: 297, text: '一覧の「演習②: sample-menu.txt の2行目を書き換え」(Open)の行を開く' },
+    'Pull requests のタブの一覧。Open の PR として「体験②: practice/sample-menu.txt の2行目を書き換え」の行が出ている。この行を開く。', b, [
+      { n: 1, x: 41, y: 297, w: 818, h: 52, bx: 853, by: 297, text: '一覧の「体験②: practice/sample-menu.txt の2行目を書き換え」(Open)の行を開く' },
     ]);
 }
 
@@ -340,11 +269,11 @@ const thirdPr = () => {
 {
   const H = 620;
   let b = frame(H, `${URL}/pull/13`) + appHeader(CRUMB);
-  const h = prHead(146, '演習②: sample-menu.txt の2行目を書き換え', '13', 'Open', 'main', 'ks/banana-2');
-  const c = comment(262, 'ks commented 10 minutes ago', ['演習②のPRです。', 'practice/sample-menu.txt の2行目を書き換えました。']);
+  const h = prHead(146, '体験②: practice/sample-menu.txt の2行目を書き換え', '13', 'Open', 'main', 'ks/banana-2', 4);
+  const c = comment(262, 'ks commented 10 minutes ago', ['体験②のPR。', 'practice/sample-menu.txt を新規作成して、2行目を書き換えた。']);
   b += `\n  ${h.svg}${prTabs(236, 'conv')}${c.svg}${sidebar(650, 262)}`;
   gout('08-58-step-files-changed-tab-2', H, 'GitHub の PR のタブ（体験②の Files changed）',
     '体験②の PR のページ。タイトルの下のタブ(Conversation / Commits / Checks / Files changed)のうち、「Files changed」を開く。', b, [
-      { n: 2, x: 342, y: 220, w: 124, h: 22, text: '「Files changed」のタブを開く' },
+      { n: 2, x: 342, y: 220, w: 124, h: 22, text: '「Files changed」(変更されたファイル)のタブを開く' },
     ]);
 }

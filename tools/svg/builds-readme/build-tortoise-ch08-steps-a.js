@@ -77,7 +77,7 @@ const outA = (name, W, H, title, desc, body, items) => {
     }
   };
   const lines = [];
-  notes.forEach((it) => wrap(`${it.n}. ${it.text}`).forEach((l, i) => lines.push(i === 0 ? l : '   ' + l)));
+  notes.forEach((it) => wrap(`${it.n}. ${it.text}`).forEach((l, i) => lines.push(i === 0 ? l : '   ' + l)));
   const LH = lines.length * 24 + 16;
   b += `\n  <rect x="0.5" y="${H}" width="${W2 - 1}" height="${LH}" fill="#fff5f5" stroke="#e5b5b5"/>`;
   lines.forEach((l, i) => { b += `\n  ${S.note({ x: 14, y: H + 26 + i * 24, n: '', text: l })}`; });
@@ -104,7 +104,7 @@ const place = (m, x, y) => `<g transform="translate(${x},${y})">\n  ${m.body}\n 
 
 // フォルダーの何もない所を右クリックしたメニュー。
 // target: 'clone'（リポジトリの外）| 'commit' | 新規作成 'new' | TortoiseGit の中の 'pull' 'push' 'branch' 'log'
-const SUBS = { pull: 'Pull...', push: 'Push...', branch: 'Create Branch...', log: 'Show log' };
+const SUBS = { pull: 'Pull...', push: 'Push...', branch: 'Create Branch...', log: 'Show log', switch: 'Switch/Checkout...' };
 const folderMenu = ({ file, branch, target, n, text, title, desc }) => {
   const W = 580;
   const commitLabel = `Git Commit -> "${branch}"...`;
@@ -175,7 +175,7 @@ const cloneDialog = ({ file, n, boxes, text, title, desc }) => {
   const W = 620, H = 424;
   let b = dlg(W, H, 'クローン - TortoiseGit');
   b += `\n  ${group(8, 46, 604, 142, '複製元と複製先')}`;
-  b += `\n  ${tx(20, 86, 'URL:')}${combo(120, 68, 426, 'https://github.com/〇〇/git-practice-exercise.git')}${btn(558, 68, 44, '...')}`;
+  b += `\n  ${tx(20, 86, 'URL:')}${combo(120, 68, 426, 'https://github.com/airi-practice/git-practice-exercise')}${btn(558, 68, 44, '...')}`;
   b += `\n  ${tx(20, 142, 'ディレクトリ:')}${combo(120, 124, 426, 'C:\\Users\\〇〇\\Documents\\git-practice-exercise')}${btn(558, 124, 44, '...')}`;
   b += `\n  ${group(8, 204, 604, 118, 'オプション')}`;
   b += `\n  ${chk(20, 238, 'Putty 鍵のロード(K)', { dis: 1 })}${chk(290, 238, '再帰的(サブモジュール)(R)')}`;
@@ -251,7 +251,7 @@ const notepad = ({ file, name, lines, n, boxes, showMenu, text, title, desc }) =
 };
 
 // ---- コミット ----
-const commitDialog = ({ file, n, branch, msg, filePath, status, boxes, text, title, desc }) => {
+const commitDialog = ({ file, n, branch, msg, filePath, status, modified = false, boxes, text, title, desc }) => {
   const W = 831, H = 789;
   let b = dlg(W, H, 'コミット - TortoiseGit', { max: true });
   b += `\n  ${tx(6, 52, 'コミット先:')}${tx(95, 52, branch)}${chk(415, 53, '新しいブランチ')}`;
@@ -260,7 +260,7 @@ const commitDialog = ({ file, n, branch, msg, filePath, status, boxes, text, tit
   b += `\n  ${chk(20, 253, '最後のコミットをやり直し(L)')}${chk(20, 279, '著述日時を設定する(D)')}${chk(20, 305, '作者を設定(T)')}`;
   b += `\n  <rect x="212" y="289" width="420" height="24" fill="#f4f4f4" stroke="#ddd"/>${btn(663, 289, 150, 'Signed-off-by を追加 (S)')}`;
   b += `\n  ${group(8, 342, 814, 396, 'Changes made (F5: refresh, double-click on file for diff):')}`;
-  b += `\n  ${tx(20, 365, 'チェック:', { size: 12 })}${tx(75, 365, 'すべて(A)', { bold: 1 })}${tx(134, 365, '無し(N)', { bold: 1 })}${tx(184, 365, 'バージョン管理外', { bold: 1 })}${tx(290, 365, 'バージョン管理下', { bold: 1 })}${tx(396, 365, '追加', { fill: '#aaa' })}${tx(433, 365, '削除', { fill: '#aaa' })}${tx(470, 365, '変更', { fill: '#aaa' })}${tx(507, 365, 'ファイル', { bold: 1 })}${tx(556, 365, 'サブモジュール', { fill: '#aaa' })}`;
+  b += `\n  ${S.flowText(20, 365, [{ s: 'チェック:', o: { size: 12 } }, { s: 'すべて(A)', o: { bold: 1 } }, { s: '無し(N)', o: { bold: 1 } }, { s: 'バージョン管理外', o: modified ? { fill: '#aaa' } : { bold: 1 } }, { s: 'バージョン管理下', o: { bold: 1 } }, { s: '追加', o: { fill: '#aaa' } }, { s: '削除', o: { fill: '#aaa' } }, { s: '変更', o: modified ? { bold: 1 } : { fill: '#aaa' } }, { s: 'ファイル', o: { bold: 1 } }, { s: 'サブモジュール', o: { fill: '#aaa' } }].map((p) => ({ ...p, o: { size: 13, fill: TXT, ...p.o } })))}`;
   b += `\n  <rect x="22" y="376" width="790" height="284" fill="#fff" stroke="#999"/>`;
   b += `\n  ${tx(28, 394, 'パス', { size: 14 })}${tx(560, 394, '状態', { size: 14 })}<path d="M24,404 H810" stroke="#e5e5e5"/>`;
   const ry = 410;
@@ -290,7 +290,7 @@ const logDialog = ({ file, n, fileSel, boxes, text, title, desc }) => {
   b += `\n  ${tx(15, 94, 'グラフ')}${tx(85, 94, 'アクション')}${tx(175, 94, 'メッセージ')}${tx(607, 94, '作者')}`;
   b += `\n  <rect x="10" y="102" width="740" height="24" fill="#cce4f7" stroke="#3399ff" stroke-dasharray="2 2"/>`;
   b += `\n  <path d="M23,114 V138" stroke="#000" stroke-width="2"/><circle cx="23" cy="114" r="4" fill="#000"/><circle cx="23" cy="138" r="4" fill="#000"/>`;
-  b += `\n  <rect x="171" y="104" width="80" height="18" rx="2" fill="#c00"/>${tx(176, 118, 'ks/banana', { fill: '#fff', bold: 1, size: 12 })}${tx(262, 118, 'ほしいものリストを追加')}${tx(175, 142, '（これまでの記録）')}`;
+  b += `\n  <rect x="171" y="104" width="80" height="18" rx="2" fill="#c00"/>${tx(176, 118, 'ks/banana', { fill: '#fff', bold: 1, size: 12 })}${tx(262, 118, 'ほしいものリストを追加')}${tx(175, 142, '（これまでのコミット）')}`;
   b += `${tx(607, 118, 'your-name')}${tx(607, 142, 'someone')}`;
   b += `\n  <rect x="9" y="172" width="742" height="22" fill="#fff" stroke="#999"/>${tx(12, 188, 'SHA-1:', { mono: 1, size: 12 })}`;
   b += `\n  <rect x="9" y="204" width="742" height="94" fill="#fff" stroke="#999"/><path d="M400,205 V297 M460,205 V297 M510,205 V297 M590,205 V297 M670,205 V297" stroke="#e8f0f8"/>`;
@@ -338,63 +338,65 @@ folderMenu({ file: '08-02-step-clone-menu', branch: 'main', target: 'clone', n: 
 cloneDialog({ file: '08-03-step-clone-url', n: 2, boxes: ['url'],
   text: 'URL の欄に、演習用リポジトリの URL を入れる',
   title: 'TortoiseGit のクローン画面（URL の入力）',
-  desc: '「クローン」の画面で、URL の欄に演習用リポジトリの URL（https://github.com/〇〇/git-practice-exercise.git の形）を入れる。' });
+  desc: '「クローン」の画面で、URL の欄に演習用リポジトリの URL（https://github.com/airi-practice/git-practice-exercise）を入れる。' });
 cloneDialog({ file: '08-04-step-clone-ok', n: 3, boxes: ['dir', 'ok'],
-  text: 'Directory(複製先)の欄の最後が git-practice-exercise になっていることを確かめて、OK を押す',
+  text: 'ディレクトリ(複製先)の欄の最後が git-practice-exercise になっていることを確かめて、OK を押す',
   title: 'TortoiseGit のクローン画面（複製先の確認と OK）',
-  desc: '「クローン」の画面で、Directory(複製先)の欄が「…\\Documents\\git-practice-exercise」で終わっていることを確かめて、OK を押す。' });
+  desc: '「クローン」の画面で、ディレクトリ(複製先)の欄が「…\\Documents\\git-practice-exercise」で終わっていることを確かめて、OK を押す。' });
 
 // 05・06 プル
 folderMenu({ file: '08-05-step-pull-menu', branch: 'main', target: 'pull', n: 1,
-  text: `${REPO} フォルダの中の何もない場所で右クリックして、TortoiseGit → Pull...(プル)を選ぶ`,
+  text: `${REPO} フォルダーの中の何もない場所で右クリックして、TortoiseGit → Pull...(プル)を選ぶ`,
   title: 'フォルダーを右クリックしたメニュー（Pull...）',
   desc: `${REPO} フォルダーの何もない所を右クリックし、メニューの「TortoiseGit」の中にある「Pull...」(プル)を選ぶ。` });
 pullDialog({ file: '08-06-step-pull-ok', n: 2,
-  text: '取り込み元(Remote)が origin、リモートブランチが main になっていることを確かめて、OK を押す',
-  title: 'TortoiseGit のプル画面（origin の main を取り込む）',
-  desc: '「プル」の画面で、取り込み元のリモート(Remote)が origin、リモートブランチが main になっているのを確かめて、OK を押す。' });
+  text: 'リモート(Remote)が origin、リモートブランチ(取得するブランチ)が main になっていることを確かめて、OK を押す',
+  title: 'TortoiseGit のプル画面（origin の main を取得する）',
+  desc: '「プル」の画面で、リモート(Remote)が origin、リモートブランチ(取得するブランチ)が main になっているのを確かめて、OK を押す。' });
 
 // 07〜10 ブランチを作る
 folderMenu({ file: '08-07-step-branch-menu', branch: 'main', target: 'branch', n: 1,
-  text: `${REPO} フォルダの中の何もない場所で右クリックして、TortoiseGit → Create Branch...(ブランチを作成)を選ぶ`,
+  text: `${REPO} フォルダーの中の何もない場所で右クリックして、TortoiseGit → Create Branch...(ブランチを作成)を選ぶ`,
   title: 'フォルダーを右クリックしたメニュー（Create Branch...）',
   desc: `${REPO} フォルダーの何もない所を右クリックし、メニューの「TortoiseGit」の中にある「Create Branch...」(ブランチを作成)を選ぶ。` });
 branchDialog({ file: '08-08-step-branch-name-fruit', n: 2, name: 'ks/banana', base: 'HEAD (main)', boxes: ['name'],
   text: '名前の欄(Branch)に、自分のブランチ名(例: ks/banana)を入力する',
   title: 'TortoiseGit のブランチを作成する画面（名前の入力）',
-  desc: '「ブランチを作成」の画面で、名前の欄(Branch)に、自分のブランチ名(例: ks/banana)を入力する。' });
-branchDialog({ file: '08-09-step-branch-base-main', n: 3, name: 'ks/banana', base: 'HEAD (main)', boxes: ['base'],
-  text: '基点(元になる所)が HEAD (main) になっていることを確かめる',
-  title: 'TortoiseGit のブランチを作成する画面（基点の確認）',
-  desc: '「ブランチを作成」の画面で、基点(元になる所)が HEAD (main) になっているのを確かめる。' });
-branchDialog({ file: '08-10-step-branch-switch-ok', n: 4, name: 'ks/banana', base: 'HEAD (main)', boxes: ['chk', 'ok'],
-  text: '「新しいブランチに切り替える」(Switch to new branch)にチェックを入れて、OK を押す',
+  desc: '「ブランチを作る」画面で、名前の欄(Branch)に、自分のブランチ名(例: ks/banana)を入力する。' });
+branchDialog({ file: '08-10-step-branch-switch-ok', n: 3, name: 'ks/banana', base: 'HEAD (main)', boxes: ['base', 'chk', 'ok'],
+  text: '基点(Base)が HEAD (main) になっていることを確かめて、「新しいブランチに切り替える」(Switch to new branch)にチェックを入れて、OK を押す',
   title: 'TortoiseGit のブランチを作成する画面（切り替えのチェックと OK）',
-  desc: '「ブランチを作成」の画面で、「新しいブランチに切り替える」(Switch to new branch)にチェックを入れ、OK を押す。' });
+  desc: '「ブランチを作る」画面で、基点(Base)が HEAD (main) になっているのを確かめ、「新しいブランチに切り替える」(Switch to new branch)にチェックを入れて、OK を押す。' });
 
 // 11〜13 ファイルを作る
 {
   const W = 520, H = 220;
   const fx = 36, fy = 104;
-  const b = `${explorer(W, H, REPO, `ドキュメント > ${REPO}`)}\n  ${tile('folder', fx, fy, 'practice', { sel: true })}${tile('file', fx + 130, fy, 'README.md')}`;
+  const b = `${explorer(W, H, REPO, `ドキュメント > ${REPO}`)}\n  ${tile('folder', fx, fy, 'practice', { sel: true })}${tile('file', fx + 130, fy, '.gitignore')}${tile('file', fx + 260, fy, 'README.md')}`;
   outA('08-11-step-open-practice', W, H, `エクスプローラーで ${REPO} フォルダーを開いた画面`,
     `エクスプローラーで ${REPO} フォルダーの中身を開き、practice フォルダーをダブルクリックして開く。`, b, [
-      { n: 1, ...TILE(fx, fy), text: `${REPO} フォルダの中の practice フォルダを開く(ダブルクリック)` },
+      { n: 1, ...TILE(fx, fy), text: `${REPO} フォルダーの中の practice フォルダーを開く(ダブルクリック)` },
     ]);
 }
-folderMenu({ file: '08-12-step-new-textfile', branch: 'main', target: 'new', n: 2,
+folderMenu({ file: '08-12-step-new-textfile', branch: 'ks/banana', target: 'new', n: 2,
   text: '右クリックして、「新規作成」から「テキスト ドキュメント」を選ぶ',
   title: 'フォルダーを右クリックしたメニュー（新規作成のテキスト ドキュメント）',
   desc: 'practice フォルダーの中の何もない所を右クリックし、メニューの「新規作成」の中にある「テキスト ドキュメント」を選ぶ。' });
 {
   const W = 520, H = 220;
   const fx = 66, fy = 104;
-  const b = `${explorer(W, H, 'practice', `ドキュメント > ${REPO} > practice`)}\n  ${tile('file', fx, fy, 'sample-menu.txt')}${tile('file', fx + 190, fy, 'wishlist-ks.txt', { rename: true })}`;
+  const b = `${explorer(W, H, 'practice', `ドキュメント > ${REPO} > practice`)}\n  ${tile('file', fx, fy, '.gitkeep')}${tile('file', fx + 190, fy, 'wishlist-ks.txt', { rename: true })}`;
   outA('08-13-step-file-name', W, H, 'エクスプローラーで新しいファイルの名前を入力する画面',
     '新しく作ったテキストファイルの名前の欄が編集中になっていて、wishlist-ks.txt と入れる。拡張子の .txt まで見える。', b, [
       { n: 3, x: fx + 190 - 33, y: fy + 58, w: 132, h: 26, text: '名前を wishlist-ks.txt にする' },
     ]);
 }
+
+// 体験②の手順4(同じ画面。メニューのブランチ名だけ ks/banana-2)
+folderMenu({ file: '08-12b-step-new-textfile-2', branch: 'ks/banana-2', target: 'new', n: 2,
+  text: '右クリックして、「新規作成」から「テキスト ドキュメント」を選ぶ',
+  title: 'フォルダーを右クリックしたメニュー（新規作成のテキスト ドキュメント）',
+  desc: 'practice フォルダーの中の何もない所を右クリックし、メニューの「新規作成」の中にある「テキスト ドキュメント」を選ぶ。メニューには、いま切り替えているブランチ ks/banana-2 の名前が付いている。' });
 
 // 14・15 メモ帳
 const WISH = ['ゲーミングPC', '世界一周の旅行', '大きなテレビ', 'おいしいお肉', '新しい自転車'];
@@ -409,9 +411,9 @@ notepad({ file: '08-15-step-save-close', name: 'wishlist-ks.txt', lines: WISH, n
 
 // 16〜18 コミット
 folderMenu({ file: '08-16-step-commit-menu', branch: 'ks/banana', target: 'commit', n: 1,
-  text: `${REPO} フォルダの中の何もない場所で右クリックして、Git Commit -> "ks/banana"...(記録する)を選ぶ`,
+  text: `${REPO} フォルダーの中の何もない場所で右クリックして、Git Commit -> "ks/banana"...(コミットする)を選ぶ`,
   title: 'フォルダーを右クリックしたメニュー（Git Commit）',
-  desc: `${REPO} フォルダーの何もない所を右クリックし、メニューの Git Commit -> "ks/banana"...(記録する)を選ぶ。メニューには、いま切り替えているブランチ ks/banana の名前が付いている。` });
+  desc: `${REPO} フォルダーの何もない所を右クリックし、メニューの Git Commit -> "ks/banana"...(コミットする)を選ぶ。メニューには、いま切り替えているブランチ ks/banana の名前が付いている。` });
 commitDialog({ file: '08-17-step-commit-new-message', n: 2, branch: 'ks/banana', msg: 'ほしいものリストを追加',
   filePath: 'practice/wishlist-ks.txt', status: 'バージョン管理外', boxes: ['branch', 'msg'],
   text: '画面の左上の「コミット先」が自分のブランチになっていることを確かめて、メッセージ欄に「ほしいものリストを追加」と書く',
@@ -419,19 +421,60 @@ commitDialog({ file: '08-17-step-commit-new-message', n: 2, branch: 'ks/banana',
   desc: 'コミットの画面で、左上のコミット先が ks/banana になっているのを確かめ、メッセージ欄に「ほしいものリストを追加」と書く。' });
 commitDialog({ file: '08-18-step-commit-new-ok', n: 3, branch: 'ks/banana', msg: 'ほしいものリストを追加',
   filePath: 'practice/wishlist-ks.txt', status: 'バージョン管理外', boxes: ['row', 'commit'],
-  text: '一覧に出た practice/wishlist-ks.txt にチェックを入れて、コミット(Commit)ボタンを押す',
+  text: '一覧に出た practice/wishlist-ks.txt にチェックを入れて、「コミット」ボタンを押す',
   title: 'TortoiseGit のコミット画面（ファイルのチェックとコミット）',
   desc: 'コミットの画面の一覧に、状態が「バージョン管理外」の practice/wishlist-ks.txt が出ている。チェックを入れて、コミットのボタンを押す。' });
 
+// ---- 体験②の手順4(sample-menu.txt を新規作成してコミット)用。08-13〜18 は体験①(wishlist-ks.txt)の画面なので、別名で作る ----
+{
+  const W = 520, H = 220;
+  const fx = 66, fy = 104;
+  const b = `${explorer(W, H, 'practice', `ドキュメント > ${REPO} > practice`)}
+  ${tile('file', fx, fy, '.gitkeep')}${tile('file', fx + 190, fy, 'sample-menu.txt', { rename: true })}`;
+  outA('08-13b-step-file-name-menu', W, H, 'エクスプローラーで新しいファイルの名前を入力する画面（体験②）',
+    '新しく作ったテキストファイルの名前の欄が編集中になっていて、sample-menu.txt と入れる。拡張子の .txt まで見える。', b, [
+      { n: 3, x: fx + 190 - 33, y: fy + 58, w: 132, h: 26, text: '名前を sample-menu.txt にする' },
+    ]);
+}
+{
+  const W = 520, H = 220;
+  const fx = 66, fy = 104;
+  const b = `${explorer(W, H, 'practice', `ドキュメント > ${REPO} > practice`)}
+  ${tile('file', fx, fy, '.gitkeep')}${tile('file', fx + 190, fy, 'wishlist-ks.txt', { rename: true })}`;
+  outA('08-13a-step-file-name-wishlist', W, H, 'エクスプローラーで新しいファイルの名前を入力する画面（体験①）',
+    '新しく作ったテキストファイルの名前の欄が編集中になっていて、wishlist-ks.txt と入れる。practice フォルダーの中には、はじめから入っている .gitkeep もある。拡張子の .txt まで見える。', b, [
+      { n: 3, x: fx + 190 - 33, y: fy + 58, w: 132, h: 26, text: '名前を wishlist-ks.txt にする' },
+    ]);
+}
+const MENU = ['ランチのメニュー', 'カレーライス', 'うどん'];
+notepad({ file: '08-14b-step-write-menu', name: 'sample-menu.txt', lines: MENU, n: 4, boxes: ['body'],
+  text: 'ファイルを開いて、ランチのメニューを3行書く。1行に1つずつ、改行で区切る',
+  title: 'メモ帳で sample-menu.txt に3行書いた画面',
+  desc: 'メモ帳で sample-menu.txt を開き、「ランチのメニュー」「カレーライス」「うどん」を1行に1つずつ、3行書く。' });
+notepad({ file: '08-15b-step-save-close-menu', name: 'sample-menu.txt', lines: MENU, n: 5, boxes: ['header', 'save'], showMenu: true,
+  text: '「ファイル」の「上書き保存」を選んで保存して、メモ帳を閉じる',
+  title: 'メモ帳の「ファイル」メニュー（sample-menu.txt の上書き保存）',
+  desc: 'メモ帳の「ファイル」メニューを開いて「上書き保存」を選び、保存したらメモ帳を閉じる。' });
+commitDialog({ file: '08-17b-step-commit-menu-new-message', n: 7, branch: 'ks/banana-2', msg: 'sample-menu.txt を追加',
+  filePath: 'practice/sample-menu.txt', status: 'バージョン管理外', boxes: ['branch', 'msg'],
+  text: '画面の左上の「コミット先」が自分のブランチになっていることを確かめて、メッセージ欄に「sample-menu.txt を追加」と書く',
+  title: 'TortoiseGit のコミット画面（体験②: ブランチの確認とメッセージ）',
+  desc: 'コミットの画面で、左上のコミット先が ks/banana-2 になっているのを確かめ、メッセージ欄に「sample-menu.txt を追加」と書く。' });
+commitDialog({ file: '08-18b-step-commit-menu-new-ok', n: 8, branch: 'ks/banana-2', msg: 'sample-menu.txt を追加',
+  filePath: 'practice/sample-menu.txt', status: 'バージョン管理外', boxes: ['row', 'commit'],
+  text: '一覧に出た practice/sample-menu.txt にチェックを入れて、「コミット」ボタンを押す',
+  title: 'TortoiseGit のコミット画面（体験②: ファイルのチェックとコミット）',
+  desc: 'コミットの画面の一覧に、状態が「バージョン管理外」の practice/sample-menu.txt が出ている。チェックを入れて、コミットのボタンを押す。' });
+
 // 19〜21 ログ
 folderMenu({ file: '08-19-step-log-menu', branch: 'ks/banana', target: 'log', n: 1,
-  text: `${REPO} フォルダの中の何もない場所で右クリックして、TortoiseGit → Show log(ログを表示)を選ぶ`,
+  text: `${REPO} フォルダーの中の何もない場所で右クリックして、TortoiseGit → Show log(ログを表示)を選ぶ`,
   title: 'フォルダーを右クリックしたメニュー（Show log）',
   desc: `${REPO} フォルダーの何もない所を右クリックし、メニューの「TortoiseGit」の中にある「Show log」(ログを表示)を選ぶ。` });
 logDialog({ file: '08-20-step-log-select', n: 2, fileSel: false, boxes: ['rec'],
-  text: '一番上の記録(いまコミットした記録)を選ぶ',
-  title: 'TortoiseGit のログ画面（一番上の記録を選ぶ）',
-  desc: 'ログの画面で、一番上の記録「ほしいものリストを追加」(ks/banana の札が付いている)を選ぶ。' });
+  text: '一番上のコミット(いまコミットしたもの)を選ぶ',
+  title: 'TortoiseGit のログ画面（一番上のコミットを選ぶ）',
+  desc: 'ログの画面で、一番上のコミット「ほしいものリストを追加」(ks/banana のラベルが付いている)を選ぶ。' });
 logDialog({ file: '08-21-step-log-dblclick', n: 3, fileSel: true, boxes: ['file'],
   text: '下の一覧に出た practice/wishlist-ks.txt を、ダブルクリックする',
   title: 'TortoiseGit のログ画面（ファイルをダブルクリック）',
@@ -439,14 +482,113 @@ logDialog({ file: '08-21-step-log-dblclick', n: 3, fileSel: true, boxes: ['file'
 
 // 22〜24 プッシュ
 folderMenu({ file: '08-22-step-push-menu', branch: 'ks/banana', target: 'push', n: 1,
-  text: `${REPO} フォルダの中の何もない場所で右クリックして、TortoiseGit → Push...(プッシュ)を選ぶ`,
+  text: `${REPO} フォルダーの中の何もない場所で右クリックして、TortoiseGit → Push...(プッシュ)を選ぶ`,
   title: 'フォルダーを右クリックしたメニュー（Push...）',
   desc: `${REPO} フォルダーの何もない所を右クリックし、メニューの「TortoiseGit」の中にある「Push...」(プッシュ)を選ぶ。` });
-pushDialog({ file: '08-23-step-push-branches', n: 2, branch: 'ks/banana', boxes: ['local', 'remoteBranch'],
-  text: 'ローカル(Local)と、リモート(Remote)の送り先のブランチ名が、自分のブランチ(例: ks/banana)になっていることを確かめる。main になっていないか、必ず見る',
-  title: 'TortoiseGit のプッシュ画面（送るブランチの確認）',
-  desc: 'プッシュの画面で、ローカル(送るブランチ)も、リモート(送り先のブランチ名)も、自分のブランチ ks/banana になっているのを確かめる。main になっていないことを見る。' });
-pushDialog({ file: '08-24-step-push-ok', n: 3, branch: 'ks/banana', boxes: ['origin', 'ok'],
-  text: '宛先のリモートが origin になっていることを確かめて、OK を押す',
+pushDialog({ file: '08-24-step-push-ok', n: 2, branch: 'ks/banana', boxes: ['local', 'remoteBranch', 'origin', 'ok'],
+  text: 'ローカル(Local)とリモート(Remote)のブランチ名が、どちらも自分のブランチ(ks/banana)で、宛先のリモートが origin になっていることを確かめて、OK を押す。main になっていないか、必ず見る',
   title: 'TortoiseGit のプッシュ画面（宛先の確認と OK）',
-  desc: 'プッシュの画面で、宛先のリモートが origin になっているのを確かめて、OK を押す。' });
+  desc: 'プッシュの画面で、ローカル(送るブランチ)もリモート(送り先のブランチ名)も自分のブランチになっていて、宛先のリモートが origin になっているのを確かめて、OK を押す。main になっていないことを見る。' });
+
+// =============== 体験②・③用の図(番号とブランチ名を、本文の手順に合わせて別名で作る) ===============
+// 体験②の手順2（プル）は main に切り替えたあとなので、08-05・08-06 をそのまま使う。
+
+// 体験②の手順1（main に切り替える）
+folderMenu({ file: '08-30-step-switch-menu', branch: 'ks/banana', target: 'switch', n: 1,
+  text: `${REPO} フォルダーの中の何もない場所で右クリックして、TortoiseGit → Switch/Checkout...(ブランチを切り替え)を選ぶ`,
+  title: 'フォルダーを右クリックしたメニュー（Switch/Checkout...）',
+  desc: `${REPO} フォルダーの何もない所を右クリックし、メニューの「TortoiseGit」の中にある「Switch/Checkout...」(ブランチを切り替え)を選ぶ。メニューには、いま切り替えているブランチ ks/banana の名前が付いている。` });
+
+// 体験②の手順3（ブランチを作る）
+branchDialog({ file: '08-32-step-branch-name-2', n: 2, name: 'ks/banana-2', base: 'HEAD (main)', boxes: ['name'],
+  text: '名前の欄(Branch)に、体験①のブランチ名の後ろに -2 を付けた名前(例: ks/banana-2)を入力する',
+  title: 'TortoiseGit のブランチを作成する画面（ks/banana-2）',
+  desc: '「ブランチを作る」画面で、名前の欄(Branch)に ks/banana-2 と入力する。基点は HEAD (main) のままにする。' });
+branchDialog({ file: '08-10b-step-branch-switch-ok-2', n: 3, name: 'ks/banana-2', base: 'HEAD (main)', boxes: ['base', 'chk', 'ok'],
+  text: '基点(Base)が HEAD (main) になっていることを確かめて、「新しいブランチに切り替える」(Switch to new branch)にチェックを入れて、OK を押す',
+  title: 'TortoiseGit のブランチを作成する画面（体験②: 切り替えのチェックと OK）',
+  desc: '「ブランチを作る」画面で、名前が ks/banana-2、基点(Base)が HEAD (main) になっているのを確かめ、「新しいブランチに切り替える」(Switch to new branch)にチェックを入れて、OK を押す。' });
+
+// 体験②の手順4（ファイルを作ってコミット）。手順6 のメニュー
+folderMenu({ file: '08-16b-step-commit-menu-new-2', branch: 'ks/banana-2', target: 'commit', n: 6,
+  text: `${REPO} フォルダーの中の何もない場所で右クリックして、Git Commit -> "ks/banana-2"...(コミットする)を選ぶ`,
+  title: 'フォルダーを右クリックしたメニュー（Git Commit）',
+  desc: `${REPO} フォルダーの何もない所を右クリックし、メニューの Git Commit -> "ks/banana-2"...(コミットする)を選ぶ。メニューには、いま切り替えているブランチ ks/banana-2 の名前が付いている。` });
+
+// 体験②の手順5（書き換えてコミット）: 手順3(保存して閉じる)〜6
+notepad({ file: '08-34b-step-edit-line2-save', name: 'sample-menu.txt', lines: ['ランチのメニュー', 'ラーメン', 'うどん'], n: 3, boxes: ['header', 'save'], showMenu: true,
+  text: '「ファイル」の「上書き保存」を選んで保存して、メモ帳を閉じる',
+  title: 'メモ帳の「ファイル」メニュー（書き換えた sample-menu.txt の上書き保存）',
+  desc: 'メモ帳の「ファイル」メニューを開いて「上書き保存」を選び、保存したらメモ帳を閉じる。' });
+folderMenu({ file: '08-35-step-commit-menu-2', branch: 'ks/banana-2', target: 'commit', n: 4,
+  text: `${REPO} フォルダーの中の何もない場所で右クリックして、Git Commit -> "ks/banana-2"...(コミットする)を選ぶ`,
+  title: 'フォルダーを右クリックしたメニュー（Git Commit）',
+  desc: `${REPO} フォルダーの何もない所を右クリックし、メニューの Git Commit -> "ks/banana-2"...(コミットする)を選ぶ。メニューには、いま切り替えているブランチ ks/banana-2 の名前が付いている。` });
+commitDialog({ file: '08-36-step-commit-edit-message', n: 5, branch: 'ks/banana-2', msg: 'sample-menu.txt の2行目を書き換え',
+  filePath: 'practice/sample-menu.txt', status: '変更あり', modified: true, boxes: ['branch', 'msg'],
+  text: '画面の左上の「コミット先」が自分のブランチ(例: ks/banana-2)になっていることを確かめて、メッセージ欄に「sample-menu.txt の2行目を書き換え」と書く',
+  title: 'TortoiseGit のコミット画面（体験②: 書き換えのメッセージ）',
+  desc: 'コミットの画面で、左上のコミット先が ks/banana-2 になっているのを確かめ、メッセージ欄に「sample-menu.txt の2行目を書き換え」と書く。' });
+commitDialog({ file: '08-37-step-commit-edit-ok', n: 6, branch: 'ks/banana-2', msg: 'sample-menu.txt の2行目を書き換え',
+  filePath: 'practice/sample-menu.txt', status: '変更あり', modified: true, boxes: ['row', 'commit'],
+  text: '一覧の practice/sample-menu.txt にチェックが入っていることを確かめて、「コミット」ボタンを押す',
+  title: 'TortoiseGit のコミット画面（体験②: チェックとコミットボタン）',
+  desc: 'コミットの画面の一覧で、状態が「変更あり」の practice/sample-menu.txt にチェックが入っているのを確かめて、「コミット」ボタンを押す。' });
+
+// 体験②の手順6（プッシュ）と体験③の手順3（プッシュ）
+folderMenu({ file: '08-22b-step-push-menu-2', branch: 'ks/banana-2', target: 'push', n: 1,
+  text: `${REPO} フォルダーの中の何もない場所で右クリックして、TortoiseGit → Push...(プッシュ)を選ぶ`,
+  title: 'フォルダーを右クリックしたメニュー（Push...）',
+  desc: `${REPO} フォルダーの何もない所を右クリックし、メニューの「TortoiseGit」の中にある「Push...」(プッシュ)を選ぶ。メニューには、いま切り替えているブランチ ks/banana-2 の名前が付いている。` });
+pushDialog({ file: '08-24b-step-push-ok-2', n: 2, branch: 'ks/banana-2', boxes: ['local', 'remoteBranch', 'origin', 'ok'],
+  text: 'ローカル(Local)とリモート(Remote)のブランチ名が、どちらも自分のブランチ(ks/banana-2)で、宛先のリモートが origin になっていることを確かめて、OK を押す。main になっていないか、必ず見る',
+  title: 'TortoiseGit のプッシュ画面（体験②: 宛先の確認と OK）',
+  desc: 'プッシュの画面で、ローカル(送るブランチ)もリモート(送り先のブランチ名)も自分のブランチになっていて、宛先のリモートが origin になっているのを確かめて、OK を押す。main になっていないことを見る。' });
+
+// 体験③の手順1（②のブランチから、ブランチを作る）
+folderMenu({ file: '08-07b-step-branch-menu-2', branch: 'ks/banana-2', target: 'branch', n: 1,
+  text: `${REPO} フォルダーの中の何もない場所で右クリックして、TortoiseGit → Create Branch...(ブランチを作成)を選ぶ`,
+  title: 'フォルダーを右クリックしたメニュー（Create Branch...）',
+  desc: `${REPO} フォルダーの何もない所を右クリックし、メニューの「TortoiseGit」の中にある「Create Branch...」(ブランチを作成)を選ぶ。メニューには、いま切り替えているブランチ ks/banana-2 の名前が付いている。` });
+branchDialog({ file: '08-42-step-branch-name-3', n: 2, name: 'ks/banana-3', base: 'HEAD (ks/banana-2)', boxes: ['name'],
+  text: '名前の欄(Branch)に、-3 を付けた名前(例: ks/banana-3)を入力する',
+  title: 'TortoiseGit のブランチを作成する画面（名前の入力）',
+  desc: '「ブランチを作る」画面で、名前の欄(Branch)に ks/banana-3 と入力する。基点は HEAD (ks/banana-2) になっている。' });
+branchDialog({ file: '08-10c-step-branch-switch-ok-3', n: 3, name: 'ks/banana-3', base: 'HEAD (ks/banana-2)', boxes: ['base', 'chk', 'ok'],
+  note: { x: 316, y: 161, s: '← HEAD (main) ではない' },
+  text: '基点(Base)が HEAD (ks/banana-2) になっていることを確かめて、「新しいブランチに切り替える」(Switch to new branch)にチェックを入れて、OK を押す',
+  title: 'TortoiseGit のブランチを作成する画面（体験③: 切り替えのチェックと OK）',
+  desc: '「ブランチを作る」画面で、名前が ks/banana-3、基点(Base)が HEAD (ks/banana-2)、つまり②のブランチになっているのを確かめ、「新しいブランチに切り替える」(Switch to new branch)にチェックを入れて、OK を押す。' });
+
+// 体験③の手順2（4行目を追加してコミット）
+const MENU4 = ['ランチのメニュー', 'ラーメン', 'うどん', 'デザート: プリン'];
+notepad({ file: '08-44-step-add-line4', name: 'sample-menu.txt', lines: MENU4, n: 2, boxes: ['last'],
+  text: '3行目「うどん」の最後で Enter キーを押して改行し、4行目に「デザート: 」と好きなデザートを書き足す(例: デザート: プリン)',
+  title: 'メモ帳で sample-menu.txt に4行目を書き足した画面',
+  desc: 'メモ帳で sample-menu.txt の3行目「うどん」の最後で改行し、4行目に「デザート: プリン」と書き足す。' });
+notepad({ file: '08-44b-step-add-line4-save', name: 'sample-menu.txt', lines: MENU4, n: 3, boxes: ['header', 'save'], showMenu: true,
+  text: '「ファイル」の「上書き保存」を選んで保存して、メモ帳を閉じる',
+  title: 'メモ帳の「ファイル」メニュー（sample-menu.txt の上書き保存）',
+  desc: 'メモ帳の「ファイル」メニューを開いて「上書き保存」を選び、保存したらメモ帳を閉じる。' });
+folderMenu({ file: '08-45-step-commit-menu-3', branch: 'ks/banana-3', target: 'commit', n: 4,
+  text: `${REPO} フォルダーの中の何もない場所で右クリックして、Git Commit -> "ks/banana-3"...(コミットする)を選ぶ`,
+  title: 'フォルダーを右クリックしたメニュー（Git Commit）',
+  desc: `${REPO} フォルダーの何もない所を右クリックし、メニューの Git Commit -> "ks/banana-3"...(コミットする)を選ぶ。メニューには、いま切り替えているブランチ ks/banana-3 の名前が付いている。` });
+commitDialog({ file: '08-46-step-commit-add-message', n: 5, branch: 'ks/banana-3', msg: 'sample-menu.txt に4行目を追加',
+  filePath: 'practice/sample-menu.txt', status: '変更あり', modified: true, boxes: ['branch', 'msg'],
+  text: '画面の左上の「コミット先」が自分のブランチ(例: ks/banana-3)になっていることを確かめて、メッセージ欄に「sample-menu.txt に4行目を追加」と書く',
+  title: 'TortoiseGit のコミット画面（体験③: ブランチとメッセージ）',
+  desc: 'コミットの画面で、左上のコミット先が ks/banana-3 になっているのを確かめ、メッセージ欄に「sample-menu.txt に4行目を追加」と書く。' });
+commitDialog({ file: '08-47-step-commit-add-ok', n: 6, branch: 'ks/banana-3', msg: 'sample-menu.txt に4行目を追加',
+  filePath: 'practice/sample-menu.txt', status: '変更あり', modified: true, boxes: ['row', 'commit'],
+  text: '一覧の practice/sample-menu.txt にチェックが入っていることを確かめて、「コミット」ボタンを押す',
+  title: 'TortoiseGit のコミット画面（体験③: チェックとコミットボタン）',
+  desc: 'コミットの画面の一覧で、状態が「変更あり」の practice/sample-menu.txt にチェックが入っているのを確かめて、「コミット」ボタンを押す。' });
+folderMenu({ file: '08-22c-step-push-menu-3', branch: 'ks/banana-3', target: 'push', n: 1,
+  text: `${REPO} フォルダーの中の何もない場所で右クリックして、TortoiseGit → Push...(プッシュ)を選ぶ`,
+  title: 'フォルダーを右クリックしたメニュー（Push...）',
+  desc: `${REPO} フォルダーの何もない所を右クリックし、メニューの「TortoiseGit」の中にある「Push...」(プッシュ)を選ぶ。メニューには、いま切り替えているブランチ ks/banana-3 の名前が付いている。` });
+pushDialog({ file: '08-24c-step-push-ok-3', n: 2, branch: 'ks/banana-3', boxes: ['local', 'remoteBranch', 'origin', 'ok'],
+  text: 'ローカル(Local)とリモート(Remote)のブランチ名が、どちらも自分のブランチ(ks/banana-3)で、宛先のリモートが origin になっていることを確かめて、OK を押す。main になっていないか、必ず見る',
+  title: 'TortoiseGit のプッシュ画面（体験③: 宛先の確認と OK）',
+  desc: 'プッシュの画面で、ローカル(送るブランチ)もリモート(送り先のブランチ名)も自分のブランチになっていて、宛先のリモートが origin になっているのを確かめて、OK を押す。main になっていないことを見る。' });

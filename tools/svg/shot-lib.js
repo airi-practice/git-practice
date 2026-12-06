@@ -9,7 +9,7 @@ const IMG = path.join(__dirname, '..', '..', 'docs', 'images');
 const RED = '#e53e3e';        // 強調の枠・矢印
 const RED_TEXT = '#c53030';   // 明るい背景の上の赤い文字
 const RED_TEXT_DK = '#fc8181'; // 暗い背景（ターミナルなど）の上の赤い文字
-const FONT = "Meiryo, 'Yu Gothic', sans-serif";
+const FONT = "'Segoe UI','Yu Gothic UI','Meiryo',sans-serif";
 const MONO = "Consolas, 'Courier New', monospace";
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
@@ -72,4 +72,11 @@ const write = (name, s) => {
   console.log(`${name} ${s.match(/ width="(\d+)" height="(\d+)"/).slice(1).join('x')}`);
 };
 
-module.exports = { RED, RED_TEXT, RED_TEXT_DK, FONT, MONO, esc, t, win, darkWin, hl, arrow, note, btn, terminal, svg, write };
+// 文字を左から順に並べる（前の文字の幅を見積もって、次の位置を決める。固定の x だと文字が重なるため）。parts: [{ s, o }]
+const flowText = (x, y, parts, gap = 10) => {
+  const w = (str, o) => [...str].reduce((a, c) => a + (c.charCodeAt(0) > 255 ? (o.size ?? 14) : (o.size ?? 14) * 0.56) * (o.bold ? 1.06 : 1), 0);
+  let cx = x;
+  return parts.map(({ s: str, o = {} }) => { const r = t(Math.round(cx), y, str, o); cx += w(str, o) + gap; return r; }).join("");
+};
+
+module.exports = { flowText, RED, RED_TEXT, RED_TEXT_DK, FONT, MONO, esc, t, win, darkWin, hl, arrow, note, btn, terminal, svg, write };

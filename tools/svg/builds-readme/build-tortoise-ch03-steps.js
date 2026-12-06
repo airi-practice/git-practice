@@ -46,10 +46,28 @@ const outA = (name, W, H, title, desc, body, items) => {
     if (!it.w) return;
     b += `\n  ${S.hl(it)}<circle cx="${it.bx ?? it.x}" cy="${it.by ?? it.y}" r="11" fill="${S.RED}"/>${t(it.bx ?? it.x, (it.by ?? it.y) + 5, String(it.n), { size: 13, bold: true, fill: '#fff', anchor: 'middle' })}`;
   });
-  const notes = items.filter((it) => it.text);
-  const LH = notes.length * 26 + 22;
+  // 説明の行は、図の幅に収まるよう折り返す(全角15px・半角8.5pxで見積もる。行頭の約物は前の行に残す)
+  const wrap = (str, max) => {
+    const out = []; let cur = '', w = 0;
+    for (const ch of str) {
+      const cw = ch.charCodeAt(0) > 0x2e7f ? 15 : 8.5;
+      if (w + cw > max && !'、。」)'.includes(ch)) {
+        // 英数字の単語の途中では折り返さない
+        const m = /[A-Za-z0-9.\-"]+$/.exec(cur);
+        const keep = m && /[A-Za-z0-9.\-"]/.test(ch) && m.index > 0 ? m[0] : '';
+        out.push(cur.slice(0, cur.length - keep.length)); cur = keep;
+        w = [...cur].reduce((x, c) => x + (c.charCodeAt(0) > 0x2e7f ? 15 : 8.5), 0);
+      }
+      cur += ch; w += cw;
+    }
+    out.push(cur);
+    return out;
+  };
+  const notes = items.filter((it) => it.text).map((it) => ({ n: it.n, ls: wrap(`${it.n}. ${it.text}`, W2 - 40) }));
+  const LH = notes.reduce((a, o) => a + o.ls.length, 0) * 24 + 16;
   b += `\n  <rect x="0.5" y="${H}" width="${W2 - 1}" height="${LH}" fill="#fff5f5" stroke="#e5b5b5"/>`;
-  notes.forEach((it, i) => { b += `\n  ${S.note({ x: 14, y: H + 30 + i * 26, n: it.n, text: it.text })}`; });
+  let ny = H + 26;
+  notes.forEach((o) => { o.ls.forEach((l) => { b += `\n  ${S.note({ x: 14, y: ny, text: l })}`; ny += 24; }); });
   out(name, W2, H + LH, title, desc, b);
 };
 
@@ -97,7 +115,7 @@ const memoFile = (fx, fy) =>
   const b = explorer(W, H, 'sample-project', PATH) + `\n  ${memoFile(fx, fy)}`;
   outA('03-08-step-discard-open-memo', W, H, 'エクスプローラーで memo.txt をダブルクリックする画面',
     'エクスプローラーで sample-project フォルダーを開き、memo.txt をダブルクリックして開く。', b, [
-      { n: 1, x: fx - 12, y: fy - 8, w: 90, h: 100, bx: fx - 12, by: fy - 8, text: '`sample-project` フォルダの `memo.txt` を開く'.replace(/`/g, '') },
+      { n: 1, x: fx - 12, y: fy - 8, w: 90, h: 100, bx: fx - 12, by: fy - 8, text: '`sample-project` フォルダの `memo.txt` をダブルクリックして開く'.replace(/`/g, '') },
     ]);
 }
 
@@ -117,15 +135,15 @@ const notepad = ({ file, lines, n, target, span = 1, save, text, desc }) => {
 const BASE = ['はじめてのメモ', '2行目を書き足した'];
 
 notepad({ file: '03-09-step-discard-add-line', lines: [...BASE, '元に戻す練習'], n: 2, target: 2, save: true,
-  text: '末尾に新しい1行を付け足して、保存する。たとえば「元に戻す練習」と書く',
+  text: '末尾に新しい1行を付け足して、「ファイル」→「保存」で保存する',
   desc: 'メモ帳で memo.txt の末尾に新しい1行「元に戻す練習」を付け足し、「ファイル」の「保存」で保存する。' });
 notepad({ file: '03-12-step-discard-check', lines: BASE, n: 5, target: 0, span: 2,
-  text: 'もう一度 memo.txt を開き、付け足した1行がなくなっていれば成功',
+  text: 'もう一度 memo.txt を開く。付け足した1行がなくなっていれば成功',
   desc: 'memo.txt をもう一度開くと、「はじめてのメモ」と「2行目を書き足した」の2行だけが残り、付け足した1行がなくなっている。' });
-notepad({ file: '03-13-step-undo-add-line', lines: [...BASE, '間違えた1行'], n: 1, target: 2, save: true,
-  text: 'memo.txt の末尾に新しい1行を付け足して、保存する。たとえば「間違えた1行」と書く',
+notepad({ file: '03-13-step-undo-add-line', lines: [...BASE, '間違えた1行'], n: 2, target: 2, save: true,
+  text: '末尾に新しい1行を付け足して、「ファイル」→「保存」で保存する',
   desc: 'メモ帳で memo.txt の末尾に新しい1行「間違えた1行」を付け足し、「ファイル」の「保存」で保存する。' });
-notepad({ file: '03-18-step-undo-check-file', lines: BASE, n: 6, target: 0, span: 2,
+notepad({ file: '03-18-step-undo-check-file', lines: BASE, n: 8, target: 0, span: 2,
   text: 'memo.txt を開いて、付け足した1行がなくなっていることを確認する',
   desc: 'memo.txt を開くと、「はじめてのメモ」と「2行目を書き足した」の2行だけが残り、付け足した「間違えた1行」がなくなっている。' });
 
@@ -144,7 +162,7 @@ notepad({ file: '03-18-step-undo-check-file', lines: BASE, n: 6, target: 0, span
   b += `\n  ${place(sub, sx, sy)}`;
   outA('03-10-step-discard-menu', W, H, 'memo.txt を右クリックしたメニュー（Revert...）',
     'エクスプローラーで memo.txt を右クリックし、メニューの「TortoiseGit」の中にある「Revert...」(変更を捨てる)を選ぶ。', b, [
-      { n: 3, x: mx + 4, y: my + main.pos['TortoiseGit'], bx: mx + 222, by: my + main.pos['TortoiseGit'] + RH / 2, w: 232, h: RH, text: '`memo.txt` を右クリックして、「TortoiseGit」の中の「Revert...」(変更を捨てる)を選ぶ'.replace(/`/g, '') },
+      { n: 3, x: mx + 4, y: my + main.pos['TortoiseGit'], bx: mx + 222, by: my + main.pos['TortoiseGit'] + RH / 2, w: 232, h: RH, text: '`memo.txt` を右クリックして、「TortoiseGit」の中にある「Revert...」(変更を捨てる)を選ぶ'.replace(/`/g, '') },
       { n: 3, x: sx + 4, y: sy + sub.pos['Revert...'], bx: sx + 202, by: sy + sub.pos['Revert...'] + RH / 2, w: 212, h: RH },
     ]);
 }
@@ -176,7 +194,7 @@ const commitDialog = ({ file, msg, n, text, title, desc, boxes }) => {
   b += `\n  ${chk(20, 253, '最後のコミットをやり直し(L)')}${chk(20, 279, '著述日時を設定する(D)')}${chk(20, 305, '作者を設定(T)')}`;
   b += `\n  <rect x="212" y="289" width="420" height="24" fill="#f4f4f4" stroke="#ddd"/>${btn(663, 289, 150, 'Signed-off-by を追加 (S)')}`;
   b += `\n  ${group(8, 342, 814, 396, 'Changes made (F5: refresh, double-click on file for diff):')}`;
-  b += `\n  ${tx(20, 365, 'チェック:', { size: 12 })}${tx(75, 365, 'すべて(A)', { bold: 1 })}${tx(134, 365, '無し(N)', { bold: 1 })}${tx(184, 365, 'バージョン管理外', { fill: '#aaa' })}${tx(290, 365, 'バージョン管理下', { bold: 1 })}${tx(396, 365, '追加', { fill: '#aaa' })}${tx(433, 365, '削除', { fill: '#aaa' })}${tx(470, 365, '変更', { bold: 1 })}${tx(507, 365, 'ファイル', { bold: 1 })}${tx(556, 365, 'サブモジュール', { fill: '#aaa' })}`;
+  b += `\n  ${S.flowText(20, 365, [{ s: 'チェック:', o: { size: 12 } }, { s: 'すべて(A)', o: { bold: 1 } }, { s: '無し(N)', o: { bold: 1 } }, { s: 'バージョン管理外', o: { fill: '#aaa' } }, { s: 'バージョン管理下', o: { bold: 1 } }, { s: '追加', o: { fill: '#aaa' } }, { s: '削除', o: { fill: '#aaa' } }, { s: '変更', o: { bold: 1 } }, { s: 'ファイル', o: { bold: 1 } }, { s: 'サブモジュール', o: { fill: '#aaa' } }].map((p) => ({ ...p, o: { size: 13, fill: TXT, ...p.o } })))}`;
   b += `\n  <rect x="22" y="376" width="790" height="284" fill="#fff" stroke="#999"/>`;
   b += `\n  ${tx(28, 394, 'パス', { size: 14 })}${tx(560, 394, '状態', { size: 14 })}<path d="M24,404 H810" stroke="#e5e5e5"/>`;
   b += `\n  <rect x="24" y="410" width="778" height="20" fill="#d9d9d9"/>${chk(26, 424, '', { on: 1 })}<rect x="43" y="412" width="14" height="16" fill="#fff" stroke="#888"/><path d="M46,418 h8 M46,422 h8" stroke="#c0c" stroke-width="1.5"/>${tx(60, 424, 'memo.txt')}${tx(560, 424, '変更')}`;
@@ -188,14 +206,14 @@ const commitDialog = ({ file, msg, n, text, title, desc, boxes }) => {
   const B = { msg: { x: 18, y: 90, w: 794, h: 137 }, btn: { x: 511, y: 758, w: 98, h: 26 } };
   outA(file, W, H, title, desc, b, boxes.map((k, i) => ({ n, ...B[k], text: i === 0 ? text : undefined })));
 };
-commitDialog({ file: '03-14-step-undo-commit', msg: '失敗した変更', n: 2, boxes: ['msg', 'btn'],
+commitDialog({ file: '03-14-step-undo-commit', msg: '失敗した変更', n: 4, boxes: ['msg', 'btn'],
   title: 'TortoiseGit のコミット画面（失敗した変更のコミット）',
   desc: 'コミットの画面のメッセージ欄に「失敗した変更」と書き、一覧の memo.txt にチェックが入っているのを確かめて、「コミット」ボタンを押す。',
-  text: '02章と同じ手順で、「Git Commit...」(記録する)を使ってコミットする。コミットメッセージは「失敗した変更」にする' });
-commitDialog({ file: '03-17-step-undo-commit-dialog', msg: 'Revert "失敗した変更"', n: 5, boxes: ['btn', 'msg'],
+  text: 'コミットの画面のメッセージ欄に「失敗した変更」と入れて、「コミット」を押す' });
+commitDialog({ file: '03-17-step-undo-commit-dialog', msg: 'Revert "失敗した変更"', n: 7, boxes: ['btn', 'msg'],
   title: 'TortoiseGit のコミット画面（打ち消しのコミット）',
   desc: '「Revert change by this commit」を選ぶと、コミットの画面が自動で開く。メッセージ欄には Revert "失敗した変更" と入っているので、そのまま「コミット」ボタンを押す。',
-  text: 'コミットの画面が自動で開く。メッセージが入っているので、そのまま「コミット」を押す' });
+  text: 'コミットの画面が自動で開く。メッセージ欄に Revert "失敗した変更" のような文が入っているので、そのまま「コミット」を押す' });
 
 // ---- 3節 手順3: 空いている場所を右クリック → TortoiseGit → Show log ----
 {
@@ -212,8 +230,25 @@ commitDialog({ file: '03-17-step-undo-commit-dialog', msg: 'Revert "失敗した
   const body = `${place(main, 0, 0)}\n  ${place(sub, sx, sy)}`;
   outA('03-15-step-undo-menu-log', W, main.H, 'リポジトリのあるフォルダーを右クリックしたメニュー（Show log）',
     'sample-project フォルダーの何もない所を右クリックし、メニューの「TortoiseGit」の中にある「Show log」(ログを表示)を選ぶ。', body, [
-      { n: 3, x: 4, y: main.pos['TortoiseGit'], bx: 282, by: main.pos['TortoiseGit'] + RH / 2, w: 292, h: RH, text: '`sample-project` フォルダの空いている場所を右クリックして、「TortoiseGit」の中の「Show log」(ログを表示)を選ぶ'.replace(/`/g, '') },
-      { n: 3, x: sx + 4, y: sy + sub.pos['Show log'], bx: sx + 222, by: sy + sub.pos['Show log'] + RH / 2, w: 232, h: RH },
+      { n: 5, x: 4, y: main.pos['TortoiseGit'], bx: 282, by: main.pos['TortoiseGit'] + RH / 2, w: 292, h: RH, text: '`sample-project` フォルダの空いている場所を右クリックして、「TortoiseGit」の中にある「Show log」(ログを表示)を選ぶ'.replace(/`/g, '') },
+      { n: 5, x: sx + 4, y: sy + sub.pos['Show log'], bx: sx + 222, by: sy + sub.pos['Show log'] + RH / 2, w: 232, h: RH },
+    ]);
+}
+
+// ---- 3節 手順2: 何もない場所を右クリック → Git Commit... ----
+{
+  const W = 580;
+  const main = menu(300, [
+    { s: '表示(V)', sub: 1 }, { s: '並べ替え(O)', sub: 1 }, { s: '最新の情報に更新(E)' }, '-',
+    { s: '貼り付け(P)', dis: 1 }, { s: 'ターミナルで開く(T)', ic: '#444' },
+    { s: 'Open Git GUI here', ic: '#e8793a' }, { s: 'Open Git Bash here', ic: '#e8793a' }, '-',
+    { s: 'Git 同期(N)...', ic: '#d9a21b' }, { s: 'Git コミット(C) -> "main"...', ic: '#3a9a4a' }, { s: 'TortoiseGit', ic: '#6c8bb8', sub: 1 }, '-',
+    { s: '新規作成(W)', sub: 1 }, '-', { s: 'ディスプレイ設定(D)', ic: '#3a8ad6' }, { s: '個人用設定(R)', ic: '#3a8ad6' },
+  ]);
+  const cy = main.pos['Git コミット(C) -> "main"...'];
+  outA('03-20-step-undo-menu-commit', W, main.H, 'リポジトリのあるフォルダーを右クリックしたメニュー（Git Commit...）',
+    'sample-project フォルダーの何もない所を右クリックし、メニューの「Git コミット」(英語の表示では Git Commit...)を選ぶ。', place(main, 0, 0), [
+      { n: 3, x: 4, y: cy, bx: 282, by: cy + RH / 2, w: 292, h: RH, text: '`sample-project` フォルダの何もない場所を右クリックして、「Git Commit...」(コミットする)を選ぶ'.replace(/`/g, '') },
     ]);
 }
 
@@ -255,8 +290,8 @@ const logDlg = (rows, file) => {
   const ry = my + m.pos['Revert change by this commit'];
   outA('03-16-step-undo-revert-menu', L.W, L.H, 'TortoiseGit のログ画面で記録を右クリックしたメニュー',
     'TortoiseGit のログ画面で、一番上の「失敗した変更」の記録を右クリックしたときに出るメニュー。メニューの中の「Revert change by this commit」(この記録の変更を打ち消す)を選ぶ。', body, [
-      { n: 4, x: 10, y: 102, w: 740, h: 24, bx: 744, by: 108, text: '一番上の「失敗した変更」の記録を右クリックして、「Revert change by this commit」(この記録の変更を打ち消す)を選ぶ' },
-      { n: 4, x: mx + 4, y: ry, w: MW - 8, h: 24, bx: mx + MW - 14, by: ry + 12 },
+      { n: 6, x: 10, y: 102, w: 740, h: 24, bx: 744, by: 108, text: 'ログの画面で、一番上の「失敗した変更」の記録を右クリックして、「Revert change by this commit」(この記録の変更を打ち消す)を選ぶ' },
+      { n: 6, x: mx + 4, y: ry, w: MW - 8, h: 24, bx: mx + MW - 14, by: ry + 12 },
     ]);
 }
 
@@ -266,7 +301,7 @@ const logDlg = (rows, file) => {
   const L = logDlg([MSG, '失敗した変更', '2行目を追加', 'memo.txt を作成'], { add: 0, del: 1 });
   outA('03-19-step-undo-log-after', L.W, L.H, 'TortoiseGit のログ画面（打ち消しの記録が増えた後）',
     'TortoiseGit の「ログメッセージ」ダイアログ。一番上に Revert "失敗した変更" の記録が増え、その下に「失敗した変更」の記録が消えずに残っている。', L.b, [
-      { n: 7, x: 10, y: 102, w: 740, h: 24, bx: 744, by: 108, text: 'ログを見て、「失敗した変更」の記録が残ったまま、一番上に打ち消しの記録が増えていることを確認する' },
-      { n: 7, x: 10, y: 126, w: 740, h: 24, bx: 744, by: 132 },
+      { n: 9, x: 10, y: 102, w: 740, h: 24, bx: 744, by: 108, text: 'ログの画面で、「失敗した変更」の記録が残ったまま、一番上に打ち消しの記録が増えていることを確認する' },
+      { n: 9, x: 10, y: 126, w: 740, h: 24, bx: 744, by: 132 },
     ]);
 }

@@ -64,6 +64,7 @@ const outA = (name, W, H, title, desc, body, items) => {
   };
   const lines = [];
   notes.forEach((it) => wrap(`${it.n}. ${it.text}`).forEach((l, i) => lines.push({ n: '', text: i === 0 ? l : '   ' + l })));
+  if (!notes.length) { out(name, W2, H, title, desc, b); return; }
   const LH = lines.length * 24 + 16;
   b += `
   <rect x="0.5" y="${H}" width="${W2 - 1}" height="${LH}" fill="#fff5f5" stroke="#e5b5b5"/>`;
@@ -124,7 +125,6 @@ const reg = (key) => {
 };
 
 // ---- 右クリックメニュー（フォルダーの何もない所／memo.txt） ----
-const COMMIT_NOTE = '「Git コミット」(英語の表示では Git Commit...)';
 const folderMenu = ({ key, branch, target, n, text, title, desc }) => {
   const W = 580;
   const commitLabel = `Git コミット(C) -> "${branch}"...`;
@@ -167,12 +167,12 @@ const fileMenu = ({ key, target, n, text, title, desc }) => {
 };
 const FOLDER = 'sample-project フォルダの何もない場所を右クリックして';
 const MENU_DESC = 'sample-project フォルダーの何もない所を右クリックし、メニューの';
-const fMenuText = (target) => ({
+const fMenuText = (target, branch) => ({
   branch: `${FOLDER}、「TortoiseGit」の中の「Create Branch...」(ブランチを作成)を選ぶ`,
   switch: `${FOLDER}、「TortoiseGit」の中の「Switch/Checkout...」(ブランチを切り替え)を選ぶ`,
   log: `${FOLDER}、「TortoiseGit」の中の「Show log」(ログを表示)を選ぶ`,
   merge: `${FOLDER}、「TortoiseGit」の中の「Merge...」(マージ)を選ぶ`,
-  commit: `${FOLDER}、${COMMIT_NOTE}を選ぶ`,
+  commit: `${FOLDER}、「Git コミット(C) -> "${branch}"...」を選ぶ`,
 }[target]);
 const fMenuDesc = (target, branch) => ({
   branch: `${MENU_DESC}「TortoiseGit」の中にある「Create Branch...」(ブランチを作成)を選ぶ。`,
@@ -183,7 +183,7 @@ const fMenuDesc = (target, branch) => ({
 }[target]);
 const TTL = { branch: 'Create Branch...', switch: 'Switch/Checkout...', log: 'Show log', merge: 'Merge...', commit: 'Git コミット' };
 const fm = (key, branch, target, n) => folderMenu({ key, branch, target, n,
-  text: fMenuText(target), title: `フォルダーを右クリックしたメニュー（${TTL[target]}）`, desc: fMenuDesc(target, branch) });
+  text: fMenuText(target, branch), title: `フォルダーを右クリックしたメニュー（${TTL[target]}）`, desc: fMenuDesc(target, branch) });
 
 // ---- ブランチを作成の画面 ----
 const branchDialog = ({ key, name, n, boxes, text, title, desc }) => {
@@ -202,25 +202,25 @@ const branchDialog = ({ key, name, n, boxes, text, title, desc }) => {
 };
 const branchSteps = (name, k, nName) => {
   branchDialog({ key: `${k}-name`, name, n: nName, boxes: ['name'],
-    text: `名前の欄(Branch)に ${name} と入力する`,
+    text: `「ブランチ」の欄に ${name} と入力する`,
     title: `TortoiseGit のブランチを作成する画面（${name} と入力）`,
-    desc: `「ブランチを作成」の画面で、名前の欄(Branch)に ${name} と入力する。` });
+    desc: `「ブランチを作成」の画面で、「ブランチ」の欄に ${name} と入力する。` });
   branchDialog({ key: `${k}-ok`, name, n: nName + 1, boxes: ['chk', 'ok'],
-    text: '「新しいブランチに切り替える」(Switch to new branch)にチェックを入れて、「OK」を押す',
+    text: '「新しいブランチに切り替える(S)」にチェックを入れて、「OK」を押す',
     title: 'TortoiseGit のブランチを作成する画面（切り替えのチェックと OK）',
-    desc: '「ブランチを作成」の画面で、「新しいブランチに切り替える」(Switch to new branch)にチェックを入れ、OK を押す。' });
+    desc: '「ブランチを作成」の画面で、「新しいブランチに切り替える(S)」にチェックを入れ、OK を押す。' });
 };
 
 // ---- メモ帳 ----
 const notepad = ({ key, lines, n, target, span = 1, save, text, title, desc }) => {
   const W = 560, H = 250;
   let b = dlg(W, H, 'memo.txt - メモ帳');
-  b += `\n  ${tx(12, 52, 'ファイル(F)', { size: 14 })}${tx(104, 52, '編集(E)', { size: 14 })}${tx(168, 52, '表示(V)', { size: 14 })}`;
+  b += `\n  ${tx(32, 52, 'ファイル(F)', { size: 14 })}${tx(136, 52, '編集(E)', { size: 14 })}${tx(200, 52, '表示(V)', { size: 14 })}`;
   b += `\n  <rect x="8" y="62" width="${W - 16}" height="${H - 62 - 30}" fill="#fff" stroke="#999"/>`;
   lines.forEach((l, i) => { b += `\n  ${tx(18, 88 + i * 24, l, { size: 14 })}`; });
   b += `\n  ${tx(14, H - 10, '1 行、1 列', { size: 12 })}`;
   const items = [{ n, x: 14, y: 70 + target * 24, w: W - 28, h: 24 * span, bx: W - 22, by: 82 + target * 24, text }];
-  if (save) items.push({ n, x: 6, y: 36, w: 84, h: 24, bx: 88, by: 38 });
+  if (save) items.push({ n, x: 26, y: 36, w: 96, h: 24, bx: 14, by: 48 });
   outA(reg(key), W, H, title, desc, b, items);
 };
 
@@ -234,7 +234,7 @@ const commitDialog = ({ key, branch, msg, n, text, title, desc }) => {
   b += `\n  ${chk(20, 253, '最後のコミットをやり直し(L)')}${chk(20, 279, '著述日時を設定する(D)')}${chk(20, 305, '作者を設定(T)')}`;
   b += `\n  <rect x="212" y="289" width="420" height="24" fill="#f4f4f4" stroke="#ddd"/>${btn(663, 289, 150, 'Signed-off-by を追加 (S)')}`;
   b += `\n  ${group(8, 342, 814, 396, 'Changes made (F5: refresh, double-click on file for diff):')}`;
-  b += `\n  ${tx(20, 365, 'チェック:', { size: 12 })}${tx(75, 365, 'すべて(A)', { bold: 1 })}${tx(134, 365, '無し(N)', { bold: 1 })}${tx(184, 365, 'バージョン管理外', { fill: '#aaa' })}${tx(290, 365, 'バージョン管理下', { bold: 1 })}${tx(396, 365, '追加', { fill: '#aaa' })}${tx(433, 365, '削除', { fill: '#aaa' })}${tx(470, 365, '変更', { bold: 1 })}${tx(507, 365, 'ファイル', { bold: 1 })}${tx(556, 365, 'サブモジュール', { fill: '#aaa' })}`;
+  b += `\n  ${S.flowText(20, 365, [{ s: 'チェック:', o: { size: 12 } }, { s: 'すべて(A)', o: { bold: 1 } }, { s: '無し(N)', o: { bold: 1 } }, { s: 'バージョン管理外', o: { fill: '#aaa' } }, { s: 'バージョン管理下', o: { bold: 1 } }, { s: '追加', o: { fill: '#aaa' } }, { s: '削除', o: { fill: '#aaa' } }, { s: '変更', o: { bold: 1 } }, { s: 'ファイル', o: { bold: 1 } }, { s: 'サブモジュール', o: { fill: '#aaa' } }].map((p) => ({ ...p, o: { size: 13, fill: TXT, ...p.o } })))}`;
   b += `\n  <rect x="22" y="376" width="790" height="284" fill="#fff" stroke="#999"/>`;
   b += `\n  ${tx(28, 394, 'パス', { size: 14 })}${tx(560, 394, '状態', { size: 14 })}<path d="M24,404 H810" stroke="#e5e5e5"/>`;
   b += `\n  <rect x="24" y="410" width="778" height="20" fill="#d9d9d9"/>${chk(26, 424, '', { on: 1 })}<rect x="43" y="412" width="14" height="16" fill="#fff" stroke="#888"/><path d="M46,418 h8 M46,422 h8" stroke="#c0c" stroke-width="1.5"/>${tx(60, 424, 'memo.txt')}${tx(560, 424, '変更')}`;
@@ -281,7 +281,7 @@ const logDialog = ({ key, branchName, rows, graph, hi, n, text, title, desc }) =
   b += `\n  ${tx(15, 246 + dy, 'memo.txt', { fill: BLUE })}${tx(407, 246 + dy, '.txt', { fill: BLUE })}${tx(467, 246 + dy, '変更', { fill: BLUE })}${tx(580, 246 + dy, '1', { fill: BLUE, anchor: 'end' })}${tx(660, 246 + dy, '0', { fill: BLUE, anchor: 'end' })}`;
   b += `\n  ${tx(10, 316 + dy, `${cnt} 件のリビジョンを表示中`, { size: 12 })}${tx(220, 316 + dy, '1 件のリビジョンを選択、0 件のファイルを選択しています。', { size: 12 })}`;
   b += `\n  ${chk(10, 342 + dy, 'すべてのブランチ(A)')}${btn(9, 360 + dy, 110, '更新')}${btn(665, 360 + dy, 86, 'OK')}`;
-  outA(reg(key), W, H, title, desc, b, [{ n, x: 10, y: 102 + (hi ?? 0) * 24, w: 740, h: 24, bx: 744, by: 108 + (hi ?? 0) * 24, text }]);
+  outA(reg(key), W, H, title, desc, b, text ? [{ n, x: 10, y: 102 + (hi ?? 0) * 24, w: 740, h: 24, bx: 744, by: 108 + (hi ?? 0) * 24, text }] : []);
 };
 const line1 = (cnt) => `<path d="M23,114 V${114 + (cnt - 1) * 24}" stroke="#000" stroke-width="2"/>`;
 
@@ -325,7 +325,7 @@ const mergeResult = ({ key, ok, from, n, text, title, desc }) => {
     : [[`git.exe merge ${from}`, TXT], ['Auto-merging memo.txt', TXT], ['CONFLICT (content): Merge conflict in memo.txt', '#c00'], ['Automatic merge failed; fix conflicts and then commit the result.', '#c00'], ['', TXT], ['git did not exit cleanly (exit code 1)', '#c00']];
   L.forEach(([s, f], i) => { b += `\n  ${tx(18, 66 + i * 24, s, { mono: 1, fill: f, bold: i === L.length - 1 })}`; });
   b += `\n  ${btn(542, 270, 88, '閉じる', { def: 1 })}`;
-  outA(reg(key), W, H, title, desc, b, [{ n, x: 8, y: 42, w: W - 16, h: 200, text }]);
+  outA(reg(key), W, H, title, desc, b, text ? [{ n, x: 8, y: 42, w: W - 16, h: 200, text }] : []);
 };
 
 // ---- TortoiseGitMerge ----
@@ -335,7 +335,7 @@ const mergeTool = ({ key, merged, popup, n, boxes, text, title, desc }) => {
   b += `\n  <rect x="1" y="1" width="${W - 2}" height="30" fill="#fff"/>${tx(W / 2, 21, 'memo.txt - TortoiseGitMerge', { anchor: 'middle' })}`;
   const cx = W - 22;
   b += `\n  <path d="M${cx - 5},11 L${cx + 5},21 M${cx + 5},11 L${cx - 5},21" stroke="#222" stroke-width="1.2"/>`;
-  b += `\n  <rect x="1" y="32" width="${W - 2}" height="28" fill="#f3f3f3"/>${tx(12, 51, 'ファイル(F)', { size: 14 })}${tx(104, 51, '編集(E)', { size: 14 })}${tx(168, 51, '表示(V)', { size: 14 })}`;
+  b += `\n  <rect x="1" y="32" width="${W - 2}" height="28" fill="#f3f3f3"/>${tx(32, 51, 'ファイル(F)', { size: 14 })}${tx(136, 51, '編集(E)', { size: 14 })}${tx(200, 51, '表示(V)', { size: 14 })}`;
   const pane = (x, y, w, h, label, rows) => {
     let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="#999"/><rect x="${x}" y="${y}" width="${w}" height="24" fill="#e8eef6" stroke="#999"/>${tx(x + 8, y + 17, label, { bold: 1 })}`;
     rows.forEach(([s1, bg], i) => {
@@ -356,7 +356,7 @@ const mergeTool = ({ key, merged, popup, n, boxes, text, title, desc }) => {
   b += `\n  ${tx(12, H - 12, merged === 'mine' ? '競合: 0 件' : '競合: 1 件', { size: 12 })}`;
   const BX = {
     theirs: { x: 8, y: 68, w: 440, h: 180 }, mine: { x: 452, y: 68, w: 440, h: 180 }, merged: { x: 8, y: 256, w: W - 16, h: 240 },
-    line: { x: 9, y: 304, w: W - 18, h: 48 }, save: { x: 6, y: 34, w: 84, h: 24 },
+    line: { x: 9, y: 304, w: W - 18, h: 48 }, save: { x: 26, y: 34, w: 96, h: 24, bx: 14, by: 46 },
   };
   let extra = '';
   if (popup) {
@@ -399,9 +399,9 @@ const MEMO4 = [...MEMO3, 'いちご'];
 // ---- 2. 競合しないマージを試す > 準備 ----
 fm('log-menu-prep', 'main', 'log', 1);
 logDialog({ key: 'log-check-prep', branchName: 'main', rows: [{ msg: '2行目を追加', lab: 'main' }, { msg: 'memo.txt を作成' }], graph: line1(2), n: 2,
-  text: '一番新しい記録に main と書かれた札(ラベル)が付いていれば、いま main に切り替えている。確認したら、画面を閉じる',
-  title: 'TortoiseGit のログ画面（main の札）',
-  desc: 'TortoiseGit の「ログメッセージ」ダイアログ。一番上の記録に main の札が付いていれば、いま main に切り替えている。確認したら、画面を閉じる。' });
+  text: '一番新しい記録に main と書かれたラベルが付いていれば、いま main に切り替えている。確認したら、画面を閉じる',
+  title: 'TortoiseGit のログ画面（main のラベル）',
+  desc: 'TortoiseGit の「ログメッセージ」ダイアログ。一番上の記録に main のラベルが付いていれば、いま main に切り替えている。確認したら、画面を閉じる。' });
 notepad({ key: 'memo-three-lines', lines: MEMO3, n: 3, target: 0, span: 3, save: true,
   text: 'memo.txt を開いて、中身を全部消してから、「りんご」「みかん」「ぶどう」の3行を入力して保存する',
   title: 'メモ帳で memo.txt を3行にした画面',
@@ -424,9 +424,9 @@ cd('commit-dialog-a', 'feature-a', 'いちごを追加', 3);
 // ---- main に切り替えて、中身を確かめる ----
 fm('switch-menu-to-main', 'feature-a', 'switch', 1);
 switchDialog({ key: 'switch-dialog-main', to: 'main', n: 2,
-  text: 'ブランチ(Branch)の欄で main を選んで、「OK」を押す',
+  text: '「ブランチ(B)」の欄で main を選んで、「OK」を押す',
   title: 'TortoiseGit のブランチ切り替え画面（main を選ぶ）',
-  desc: '「切り替え/チェックアウト」の画面で、ブランチ(Branch)の欄で main を選び、OK を押す。' });
+  desc: '「切り替え/チェックアウト」の画面で、「ブランチ(B)」の欄で main を選び、OK を押す。' });
 notepad({ key: 'memo-no-ichigo', lines: MEMO3, n: 3, target: 0, span: 3,
   text: 'memo.txt を開いて、「いちご」の行がなくなって、3行に戻っていることを確認する',
   title: 'main に切り替えたあとの memo.txt',
@@ -443,20 +443,20 @@ cd('commit-dialog-main-aoringo', 'main', '1行目を青りんごに変更', 3);
 // ---- feature-a を main にマージする ----
 fm('merge-menu-a', 'main', 'merge', 1);
 mergeDialog({ key: 'merge-dialog-a', from: 'feature-a', n: 2,
-  text: '取り込むブランチ(ブランチの欄)として feature-a を選んで、「OK」を押す',
+  text: '取り込むブランチとして、「ブランチ(B)」の欄で feature-a を選んで、「OK」を押す',
   title: 'TortoiseGit のマージ画面（feature-a を選ぶ）',
-  desc: '「マージ」の画面で、ブランチの欄に feature-a を選び、OK を押す。' });
-mergeResult({ key: 'merge-result-ok', ok: 1, from: 'feature-a', n: 3,
-  text: '結果の画面を見る。競合を知らせる表示が出ていなければ、マージは成功だよ',
+  desc: '「マージ」の画面で、「ブランチ(B)」の欄で feature-a を選び、OK を押す。' });
+mergeResult({ key: 'merge-result-ok', ok: 1, from: 'feature-a', n: 0,
+  text: '',
   title: 'TortoiseGit のマージ結果の画面（成功）',
   desc: 'マージの結果の画面。競合を知らせる赤い表示はなく、最後に「成功」と出ている。' });
 
 // ---- 履歴で確認する ----
 fm('log-menu-merge', 'main', 'log', 1);
 logDialog({ key: 'log-check-merge', branchName: 'main',
-  rows: [{ msg: "Merge branch 'feature-a'", lab: 'main' }, { msg: '1行目を青りんごに変更' }, { msg: 'いちごを追加', lab: 'feature-a', lane: 1 }, { msg: '3行のメモにする' }],
-  graph: `<path d="M23,114 V186" stroke="#000" stroke-width="2"/><path d="M23,114 L39,130 V162 L23,186" stroke="#000" stroke-width="2" fill="none"/>`, n: 2,
-  text: '一覧の一番上に、マージの記録が出ている。メッセージに、どのブランチをマージしたかが書かれている場合が多い',
+  rows: [{ msg: "Merge branch 'feature-a'", lab: 'main' }, { msg: '1行目を青りんごに変更' }, { msg: 'いちごを追加', lab: 'feature-a', lane: 1 }, { msg: '3行のメモにする' }, { msg: '2行目を追加' }, { msg: 'memo.txt を作成' }],
+  graph: `<path d="M23,114 V234" stroke="#000" stroke-width="2"/><path d="M23,114 L39,130 V162 L23,186" stroke="#000" stroke-width="2" fill="none"/>`, n: 0,
+  text: '',
   title: 'TortoiseGit のログ画面（マージの記録）',
   desc: 'TortoiseGit の「ログメッセージ」ダイアログ。一番上にマージの記録(「Merge branch feature-a」)があり、そこから2本に分かれた変更が1つに合流している。' });
 
@@ -473,9 +473,9 @@ cd('commit-dialog-b', 'feature-b', '2行目をポンカンに変更', 6);
 // ---- main で同じ2行目を変える ----
 fm('switch-menu-to-main-b', 'feature-b', 'switch', 1);
 switchDialog({ key: 'switch-dialog-main-b', to: 'main', n: 2,
-  text: 'ブランチ(Branch)の欄で main を選んで、「OK」を押す',
+  text: '「ブランチ(B)」の欄で main を選んで、「OK」を押す',
   title: 'TortoiseGit のブランチ切り替え画面（main を選ぶ）',
-  desc: '「切り替え/チェックアウト」の画面で、ブランチ(Branch)の欄で main を選び、OK を押す。' });
+  desc: '「切り替え/チェックアウト」の画面で、「ブランチ(B)」の欄で main を選び、OK を押す。' });
 notepad({ key: 'memo-lemon', lines: ['青りんご', 'レモン', 'ぶどう', 'いちご'], n: 3, target: 1, save: true,
   text: 'memo.txt の2行目「みかん」を「レモン」に変えて、保存する',
   title: 'メモ帳で memo.txt の2行目を「レモン」に変えた画面',
@@ -486,11 +486,11 @@ cd('commit-dialog-main-lemon', 'main', '2行目をレモンに変更', 5);
 // ---- feature-b をマージする ----
 fm('merge-menu-b', 'main', 'merge', 1);
 mergeDialog({ key: 'merge-dialog-b', from: 'feature-b', n: 2,
-  text: '取り込むブランチ(ブランチの欄)として feature-b を選んで、「OK」を押す',
+  text: '取り込むブランチとして、「ブランチ(B)」の欄で feature-b を選んで、「OK」を押す',
   title: 'TortoiseGit のマージ画面（feature-b を選ぶ）',
-  desc: '「マージ」の画面で、ブランチの欄に feature-b を選び、OK を押す。' });
-mergeResult({ key: 'merge-result-conflict', ok: 0, from: 'feature-b', n: 3,
-  text: '競合を知らせる表示が出て、マージが途中で止まる。表示の言葉は、環境で少し違うことがある',
+  desc: '「マージ」の画面で、「ブランチ(B)」の欄で feature-b を選び、OK を押す。' });
+mergeResult({ key: 'merge-result-conflict', ok: 0, from: 'feature-b', n: 0,
+  text: '',
   title: 'TortoiseGit のマージ結果の画面（競合）',
   desc: 'マージの結果の画面。「CONFLICT」と書かれた赤い表示が出て、マージが途中で止まっている。' });
 
@@ -499,19 +499,19 @@ fileMenu({ key: 'edit-conflicts-menu', target: 'conflict', n: 1,
   text: 'memo.txt を右クリックして、「TortoiseGit」の中の「Edit conflicts」(競合を編集)を選ぶ',
   title: 'memo.txt を右クリックしたメニュー（Edit conflicts）',
   desc: 'memo.txt を右クリックし、メニューの「TortoiseGit」の中にある「Edit conflicts」(競合を編集)を選ぶ。' });
-mergeTool({ key: 'merge-tool-open', n: 2, boxes: ['theirs', 'mine', 'merged'],
-  text: 'TortoiseGitMerge が開く。Theirs・Mine・Merged の3つの欄を見くらべる',
+mergeTool({ key: 'merge-tool-open', n: 0, boxes: [],
+  text: '',
   title: 'TortoiseGitMerge の画面（3つの欄）',
   desc: 'TortoiseGitMerge の画面。上に Theirs(feature-b の内容)と Mine(main の内容)の欄が並び、下に結果を決める Merged の欄がある。' });
-mergeTool({ key: 'merge-tool-choose', popup: 1, n: 3, boxes: ['line', 'pop'],
+mergeTool({ key: 'merge-tool-choose', popup: 1, n: 2, boxes: ['line', 'pop'],
   text: 'Merged の欄の、競合している2行目を右クリックして、「Use text block from \'mine\'」(Mine 側のかたまりを使う)を選ぶ',
   title: 'TortoiseGitMerge で Mine 側のかたまりを使う',
   desc: 'Merged の欄で競合している2行目を右クリックし、「Use text block from \'mine\'」を選ぶと、2行目が「レモン」になる。' });
-mergeTool({ key: 'merge-tool-save', merged: 'mine', n: 4, boxes: ['save'],
+mergeTool({ key: 'merge-tool-save', merged: 'mine', n: 3, boxes: ['save'],
   text: '2行目が「レモン」になったことを確認して、保存して、画面を閉じる',
   title: 'TortoiseGitMerge で保存する',
   desc: 'Merged の欄の2行目が「レモン」になっているのを確かめて、「ファイル」の「保存」で保存し、画面を閉じる。' });
-resolvedAsk({ key: 'resolved-ask', n: 5,
+resolvedAsk({ key: 'resolved-ask', n: 4,
   text: '「解決済みにしますか」のような確認が出たら、「はい」を選ぶ',
   title: '「解決済みにしますか」の確認画面',
   desc: '競合を解消して保存すると、「解決済みにしますか」のような確認が出る。「はい」を選ぶ。' });

@@ -5,8 +5,8 @@ const M = require('../github-mock');
 const { G, W, gt, cw, bw, bar, caret, line, btn, avatar, icon, frame, appHeader, repoTitle, repoTabs, prHead, prTabs, comment, sidebar, outA } = M;
 const { t } = M.S;
 
-const URL = 'https://github.com/your-org/git-practice-exercise';
-const CRUMB = ['your-org', 'git-practice-exercise'];
+const URL = 'https://github.com/airi-practice/git-practice-exercise';
+const CRUMB = ['airi-practice', 'git-practice-exercise'];
 
 // ---- 1. プッシュ後のリポジトリのページ（Compare & pull request のバナー） ----
 {
@@ -27,9 +27,41 @@ const CRUMB = ['your-org', 'git-practice-exercise'];
   b += `${icon.file(54, 434)}${gt(84, 448, 'README.md', { size: 14 })}${gt(300, 448, 'Initial commit', { size: 13, fill: G.sub })}${gt(850, 448, '2 days ago', { size: 13, fill: G.sub, anchor: 'end' })}`;
   outA('github-01-compare-banner', H, 'GitHub のリポジトリのページ（プッシュ後）',
     'GitHub の演習用リポジトリのページ。コードのタブの上に、黄色い帯で「ks/banana had recent pushes less than a minute ago」と出て、右に緑の「Compare & pull request」ボタンがある。', b, [
-      { n: 1, x: 646, y: 228, w: 200, h: 32, text: '黄色い帯の「Compare & pull request」ボタンを押す' },
+      { n: 1, x: 646, y: 228, w: 200, h: 32, text: '黄色い帯の「Compare & pull request」(比較して PR を作る)ボタンを押す' },
     ]);
 }
+
+// ---- 1b. 体験ごとの手順1・2: ページを開く／黄色い帯のボタンを押す ----
+const repoPage = (name, branch, nBranches, title, desc, items) => {
+  const H = 570;
+  let b = frame(H, URL) + appHeader(CRUMB);
+  b += `\n  ${repoTitle(138)}${repoTabs(180, 'code')}`;
+  b += `\n  <rect x="40" y="212" width="820" height="62" rx="6" fill="#fff8c5" stroke="#d4a72c"/>${icon.branch(58, 234, '#7d5600')}`;
+  b += `${gt(84, 248, branch, { bold: true })}${gt(84 + Math.round(branch.length * 8.4) + 14, 248, 'had recent pushes less than a minute ago')}${btn(646, 228, 200, 'Compare & pull request')}`;
+  b += `\n  ${bar(40, 292, 110, 32, G.head)}${icon.branch(50, 300)}${gt(72, 313, 'main', { size: 13, bold: true })}${caret(130, 304)}`;
+  b += `${icon.branch(172, 300)}${gt(194, 313, `${nBranches} Branches`, { size: 13, bold: true })}${gt(268, 313, '0 Tags', { size: 13, fill: G.sub })}`;
+  b += `${bar(470, 292, 140, 32)}${icon.magnifier(480, 300)}${gt(504, 313, 'Go to file', { size: 13, fill: G.sub })}${btn(620, 292, 92, 'Add file', { primary: false, caret: true, size: 13 })}`;
+  b += `${btn(720, 292, 140, 'Code', { caret: true, size: 13 })}${icon.code(738, 301)}`;
+  b += `\n  ${bar(40, 340, 820, 210)}<path d="M41,380 v-34 a5,5 0 0 1 5,-5 h808 a5,5 0 0 1 5,5 v34 z" fill="${G.head}"/>${line(41, 380, 859, 380)}`;
+  b += `${avatar(62, 360, 11, 'yn')}${gt(82, 365, 'your-name', { size: 13, bold: true })}${gt(172, 365, 'Initial commit', { size: 13, fill: G.sub })}${gt(850, 365, '2 days ago', { size: 13, fill: G.sub, anchor: 'end' })}`;
+  b += `${icon.folder(54, 392)}${gt(84, 406, 'practice', { size: 14 })}${gt(300, 406, 'Add practice folder', { size: 13, fill: G.sub })}${gt(850, 406, '2 days ago', { size: 13, fill: G.sub, anchor: 'end' })}${line(41, 422, 859, 422)}`;
+  b += `${icon.file(54, 434)}${gt(84, 448, '.gitignore', { size: 14 })}${gt(300, 448, 'Initial commit', { size: 13, fill: G.sub })}${gt(850, 448, '2 days ago', { size: 13, fill: G.sub, anchor: 'end' })}${line(41, 464, 859, 464)}${icon.file(54, 476)}${gt(84, 490, 'README.md', { size: 14 })}${gt(300, 490, 'Initial commit', { size: 13, fill: G.sub })}${gt(850, 490, '2 days ago', { size: 13, fill: G.sub, anchor: 'end' })}`;
+  outA(name, H, title, desc, b, items);
+};
+const OPEN_TEXT = 'ブラウザで、演習用リポジトリのページ(クローンに使った URL のページ)を開く';
+const BANNER_TEXT = '黄色い帯の「Compare & pull request」(比較して PR を作る)ボタンを押す';
+[
+  ['ks/banana', 2, '体験①', '08-24d-step-open-repo-page', '08-24e-step-compare-banner'],
+  ['ks/banana-2', 3, '体験②', '08-38b-step-open-repo-page-2', '08-38c-step-compare-banner-2'],
+  ['ks/banana-3', 4, '体験③', '08-48b-step-open-repo-page-3', '08-48c-step-compare-banner-3'],
+].forEach(([branch, nBr, exp, idOpen, idBanner]) => {
+  repoPage(idOpen, branch, nBr, `GitHub の演習用リポジトリのページ(${exp}: ページを開く)`,
+    `ブラウザのアドレス欄に演習用リポジトリの URL を入れて、リポジトリのページを開く。コードのタブの上に、黄色い帯で「${branch} had recent pushes less than a minute ago」と出ている。`,
+    [{ n: 1, x: 86, y: 7, w: W - 110, h: 30, text: OPEN_TEXT }]);
+  repoPage(idBanner, branch, nBr, `GitHub の演習用リポジトリのページ(${exp}: Compare & pull request)`,
+    `GitHub の演習用リポジトリのページ。コードのタブの上に、黄色い帯で「${branch} had recent pushes less than a minute ago」と出て、右に緑の「Compare & pull request」ボタンがある。`,
+    [{ n: 2, x: 646, y: 228, w: 200, h: 32, text: BANNER_TEXT }]);
+});
 
 // ---- 2. PR の作成フォーム ----
 const form = (name, title, desc, o) => {
@@ -52,14 +84,14 @@ const form = (name, title, desc, o) => {
 };
 form('github-02-pr-form', 'GitHub の PR を作る画面（体験①）',
   'GitHub の「Open a pull request」の画面。base が main、compare が ks/banana になっている。タイトルの欄と説明の欄に決められた文章を貼り、緑の「Create pull request」ボタンを押す。', {
-    base: 'main', compare: 'ks/banana', compareUrl: 'main...ks/banana', title: '演習①: wishlist-ks.txt を追加',
-    body: ['演習①のPRです。', 'practice/wishlist-ks.txt を新規作成しました。', '', '---', '【講師向け】確認後の後片付け', '1. PRのページ下部の「Close pull request」を押す', '2. 「Delete branch」を押して、ブランチを削除する'],
+    base: 'main', compare: 'ks/banana', compareUrl: 'main...ks/banana', title: '体験①: practice/wishlist-ks.txt を追加',
+    body: ['体験①のPR。', 'practice/wishlist-ks.txt を新規作成した。'],
     items: (cx, bwBase, bwCmp) => [
       { n: 1, x: 40, y: 186, w: bwBase, h: 34, text: 'base が main(取り込み先)になっている' },
       { n: 2, x: cx, y: 186, w: bwCmp, h: 34, text: 'compare が自分のブランチ(取り込みたい内容)になっている' },
       { n: 3, x: 88, y: 266, w: 532, h: 40, text: 'タイトルの欄に、決められたタイトルを入れる' },
       { n: 4, x: 88, y: 320, w: 532, h: 250, text: '説明の欄に、決められた説明を貼る' },
-      { n: 5, x: 436, y: 586, w: 150, h: 32, text: '「Create pull request」を押す' },
+      { n: 5, x: 436, y: 586, w: 150, h: 32, text: '「Create pull request」(PR を作成)を押す' },
     ],
   });
 
@@ -67,8 +99,8 @@ form('github-02-pr-form', 'GitHub の PR を作る画面（体験①）',
 {
   const H = 640;
   let b = frame(H, `${URL}/pull/12`) + appHeader(CRUMB);
-  const h = prHead(146, '演習①: wishlist-ks.txt を追加', '12', 'Open', 'main', 'ks/banana');
-  const c = comment(262, 'ks commented now', ['演習①のPRです。', 'practice/wishlist-ks.txt を新規作成しました。', '', '---', '【講師向け】確認後の後片付け', '1. PRのページ下部の「Close pull request」を押す', '2. 「Delete branch」を押して、ブランチを削除する']);
+  const h = prHead(146, '体験①: practice/wishlist-ks.txt を追加', '12', 'Open', 'main', 'ks/banana');
+  const c = comment(262, 'ks commented now', ['体験①のPR。', 'practice/wishlist-ks.txt を新規作成した。']);
   b += `\n  ${h.svg}${prTabs(236, 'conv')}${c.svg}`;
   const y2 = 262 + c.h + 24;
   b += `\n  ${avatar(58, y2 + 20, 18, 'ks')}${bar(88, y2, 532, 140)}<path d="M89,${y2 + 36} v-26 a5,5 0 0 1 5,-5 h520 a5,5 0 0 1 5,5 v26 z" fill="${G.head}"/>${line(89, y2 + 36, 619, y2 + 36)}${gt(104, y2 + 24, 'Add a comment', { bold: true })}`;
@@ -76,8 +108,8 @@ form('github-02-pr-form', 'GitHub の PR を作る画面（体験①）',
   b += `\n  ${sidebar(650, 262)}`;
   outA('github-03-pr-created', H, 'GitHub の作った PR のページ（体験①）',
     'PR を作った後のページ。上のアドレス欄に PR の URL(…/pull/12)が出て、タイトルの下に緑の「Open」と「ks wants to merge 1 commit into main from ks/banana」が出る。', b, [
-      { n: 1, x: 86, y: 7, w: W - 110, h: 30, text: 'アドレス欄の URL が、この PR の URL。ここをコピーする' },
-      { n: 2, ...h.badge, text: '「Open」と出ている(まだ main に取り込まれていない)' },
+      { n: 'A', info: true, x: 86, y: 7, w: W - 110, h: 30, text: 'アドレス欄の URL が、この PR の URL。ここをコピーする' },
+      { n: 'B', info: true, ...h.badge, bx: 22, by: h.badge.y + 15, text: '「Open」と出ている(まだ main に取り込まれていない)' },
     ]);
 }
 
@@ -85,7 +117,7 @@ form('github-02-pr-form', 'GitHub の PR を作る画面（体験①）',
 {
   const H = 520;
   let b = frame(H, `${URL}/pull/13/files`) + appHeader(CRUMB);
-  const h = prHead(146, '演習②: sample-menu.txt の2行目を書き換え', '13', 'Open', 'main', 'ks/banana-2');
+  const h = prHead(146, '体験②: practice/sample-menu.txt の2行目を書き換え', '13', 'Open', 'main', 'ks/banana-2');
   b += `\n  ${h.svg}${prTabs(236, 'files')}`;
   b += `\n  ${gt(40, 286, 'Showing 1 changed file with 1 addition and 1 deletion.', { size: 13, fill: G.sub })}${btn(700, 268, 160, 'Review changes', { caret: true, size: 13, h: 30 })}`;
   b += `\n  ${bar(40, 304, 820, 190)}<path d="M41,342 v-32 a5,5 0 0 1 5,-5 h808 a5,5 0 0 1 5,5 v32 z" fill="${G.head}"/>${line(41, 342, 859, 342)}`;
@@ -94,9 +126,29 @@ form('github-02-pr-form', 'GitHub の PR を作る画面（体験①）',
   b += row(344, '#ffffff', '1', '1', '  ランチのメニュー') + row(374, '#ffebe9', '2', '', '- カレーライス') + row(404, '#dafbe1', '', '2', '+ ラーメン') + row(434, '#ffffff', '3', '3', '  うどん');
   outA('github-04-files-changed', H, 'GitHub の PR の変更内容の画面（体験②）',
     'PR の「Files changed」タブ。practice/sample-menu.txt の2行目が、赤い行(消えた行)の「カレーライス」から、緑の行(増えた行)の「ラーメン」に変わったことが分かる。', b, [
-      { n: 1, x: 342, y: 220, w: 124, h: 22, text: '「Files changed」のタブを開く' },
+      { n: 1, x: 342, y: 220, w: 124, h: 22, text: '「Files changed」(変更されたファイル)のタブを開く' },
       { n: 2, x: 41, y: 374, w: 818, h: 30, text: '赤い行が、消えた行(書き換える前)' },
       { n: 3, x: 41, y: 404, w: 818, h: 30, text: '緑の行が、増えた行(書き換えた後)' },
+    ]);
+}
+
+// ---- 4b. ②: 書き換えのコミットの変更内容(コミットのページ)。github-04 は PR の Files changed の見た目なので、別名で作る ----
+{
+  const H = 460;
+  let b = frame(H, `${URL}/commit/e4f5a6b`) + appHeader(CRUMB);
+  b += `
+  ${gt(40, 146, 'sample-menu.txt の2行目を書き換え', { size: 24 })}${gt(40, 176, 'ks committed now', { size: 13, fill: G.sub })}${t(860, 176, 'e4f5a6b', { size: 13, mono: 1, fill: G.sub, anchor: 'end' })}`;
+  b += `
+  ${gt(40, 226, 'Showing 1 changed file with 1 addition and 1 deletion.', { size: 13, fill: G.sub })}`;
+  b += `
+  ${bar(40, 244, 820, 190)}<path d="M41,282 v-32 a5,5 0 0 1 5,-5 h808 a5,5 0 0 1 5,5 v32 z" fill="${G.head}"/>${line(41, 282, 859, 282)}`;
+  b += `${gt(56, 269, 'practice/sample-menu.txt', { bold: true })}${gt(700, 269, '+1', { size: 13, bold: true, fill: G.open, anchor: 'end' })}${gt(726, 269, '−1', { size: 13, bold: true, fill: G.red, anchor: 'end' })}`;
+  const row = (y, bg, n1, n2, s) => `<rect x="41" y="${y}" width="818" height="30" fill="${bg}"/>${t(88, y + 21, n1, { size: 13, mono: 1, fill: G.sub, anchor: 'end' })}${t(128, y + 21, n2, { size: 13, mono: 1, fill: G.sub, anchor: 'end' })}${t(150, y + 21, s, { size: 14, fill: G.text })}`;
+  b += row(284, '#ffffff', '1', '1', '  ランチのメニュー') + row(314, '#ffebe9', '2', '', '- カレーライス') + row(344, '#dafbe1', '', '2', '+ ラーメン') + row(374, '#ffffff', '3', '3', '  うどん');
+  outA('github-04b-commit-diff', H, 'GitHub のコミットの変更内容の画面（体験②）',
+    '書き換えのコミットのページ。practice/sample-menu.txt の2行目が、赤い行(消えた行)の「カレーライス」から、緑の行(増えた行)の「ラーメン」に変わったことが分かる。', b, [
+      { n: 'A', info: true, x: 41, y: 314, w: 818, h: 30, text: '赤い行が、消えた行(書き換える前)' },
+      { n: 'B', info: true, x: 41, y: 344, w: 818, h: 30, text: '緑の行が、増えた行(書き換えた後)' },
     ]);
 }
 
@@ -119,21 +171,21 @@ form('github-02-pr-form', 'GitHub の PR を作る画面（体験①）',
 }
 form('github-05b-pr-form-third', 'GitHub の PR を作る画面（体験③）',
   'base が ks/banana-2、compare が ks/banana-3 になっている PR の作成画面。base が main のままでないことを確かめてから、緑の「Create pull request」ボタンを押す。', {
-    base: 'ks/banana-2', compare: 'ks/banana-3', compareUrl: 'ks/banana-2...ks/banana-3', title: '演習③: sample-menu.txt に4行目を追加',
-    body: ['演習③のPRです。', 'practice/sample-menu.txt に4行目を追加しました。', '取り込み先は、②のブランチ(ks/banana-2)です。', '', '---', '【講師向け】確認後の後片付け', '1. 「Delete branch」を押して、ブランチを削除する'],
+    base: 'ks/banana-2', compare: 'ks/banana-3', compareUrl: 'ks/banana-2...ks/banana-3', title: '体験③: practice/sample-menu.txt に4行目を追加',
+    body: ['体験③のPR。', 'practice/sample-menu.txt に4行目を追加した。', '取り込み先は、②のブランチ(ks/banana-2)。'],
     items: (cx, bwBase, bwCmp) => [
       { n: 1, x: 40, y: 186, w: bwBase, h: 34, text: 'base が ks/banana-2(②のブランチ)。main ではない' },
       { n: 2, x: cx, y: 186, w: bwCmp, h: 34, text: 'compare が ks/banana-3(③のブランチ)' },
       { n: 3, x: 88, y: 266, w: 532, h: 40, text: 'タイトルの欄に、決められたタイトルを入れる' },
       { n: 4, x: 88, y: 320, w: 532, h: 250, text: '説明の欄に、決められた説明を貼る' },
-      { n: 5, x: 436, y: 586, w: 150, h: 32, text: '1 と 2 を確かめてから、「Create pull request」を押す' },
+      { n: 5, x: 436, y: 586, w: 150, h: 32, text: '1 と 2 を確かめてから、「Create pull request」(PR を作成)を押す' },
     ],
   });
 
 // ---- 6〜8. ③: マージ ----
 const thirdPr = (state) => {
-  const h = prHead(146, '演習③: sample-menu.txt に4行目を追加', '14', state, 'ks/banana-2', 'ks/banana-3');
-  const c = comment(262, state === 'Merged' ? 'ks commented 1 minute ago' : 'ks commented now', ['演習③のPRです。', 'practice/sample-menu.txt に4行目を追加しました。', '取り込み先は、②のブランチ(ks/banana-2)です。']);
+  const h = prHead(146, '体験③: practice/sample-menu.txt に4行目を追加', '14', state, 'ks/banana-2', 'ks/banana-3');
+  const c = comment(262, state === 'Merged' ? 'ks commented 1 minute ago' : 'ks commented now', ['体験③のPR。', 'practice/sample-menu.txt に4行目を追加した。', '取り込み先は、②のブランチ(ks/banana-2)。']);
   return { h, c, top: `${h.svg}${prTabs(236, 'conv')}${c.svg}${sidebar(650, 262)}`, y2: 262 + c.h + 24 };
 };
 {
@@ -145,19 +197,19 @@ const thirdPr = (state) => {
   outA('github-06-merge-button', H, 'GitHub の PR のページ（体験③: マージする）',
     '体験③の PR のページ。「ks wants to merge 1 commit into ks/banana-2 from ks/banana-3」と出て、下に緑の「Merge pull request」ボタンがある。', b, [
       { n: 1, x: p.h.base.x - 4, y: p.h.base.y - 2, w: p.h.base.w + 8, h: p.h.base.h + 4, text: '取り込み先が ks/banana-2(②のブランチ)になっている' },
-      { n: 2, x: 56, y: y2 + 66, w: 188, h: 32, text: '緑の「Merge pull request」ボタンを押す' },
+      { n: 2, x: 56, y: y2 + 66, w: 188, h: 32, text: '緑の「Merge pull request」(PR をマージ)ボタンを押す' },
     ]);
 }
 {
   const H = 620, p = thirdPr('Open');
   let b = frame(H, `${URL}/pull/14`) + appHeader(CRUMB) + `\n  ${p.top}`;
   const y2 = p.y2;
-  b += `\n  ${bar(40, y2, 580, 186)}${bar(56, y2 + 14, 548, 32)}${gt(68, y2 + 35, 'Merge pull request #14 from your-org/ks/banana-3', { size: 13 })}`;
+  b += `\n  ${bar(40, y2, 580, 186)}${bar(56, y2 + 14, 548, 32)}${gt(68, y2 + 35, 'Merge pull request #14 from airi-practice/ks/banana-3', { size: 13 })}`;
   b += `${bar(56, y2 + 56, 548, 56)}${gt(68, y2 + 78, 'Add an optional extended description…', { size: 13, fill: G.sub })}`;
   b += `${btn(56, y2 + 126, 140, 'Confirm merge')}${btn(206, y2 + 126, 90, 'Cancel', { primary: false })}`;
   outA('github-07-confirm-merge', H, 'GitHub のマージの確認の画面（体験③）',
     '「Merge pull request」を押すと、マージのメッセージを入れる欄と、「Confirm merge」「Cancel」のボタンが出る。緑の「Confirm merge」ボタンを押すと、マージが実行される。', b, [
-      { n: 1, x: 56, y: y2 + 126, w: 140, h: 32, text: '緑の「Confirm merge」ボタンを押す(メッセージはそのままでいい)' },
+      { n: 1, x: 56, y: y2 + 126, w: 140, h: 32, text: '緑の「Confirm merge」(マージを確定)ボタンを押す(メッセージはそのままでいい)' },
     ]);
 }
 {
@@ -168,6 +220,7 @@ const thirdPr = (state) => {
   b += `${gt(100, y2 + 30, 'Pull request successfully merged and closed', { bold: true })}${gt(100, y2 + 52, 'You’re all set — the ks/banana-3 branch can be safely deleted.', { size: 13, fill: G.sub })}${btn(100, y2 + 62, 120, 'Delete branch', { primary: false, size: 13, h: 28 })}`;
   outA('github-08-merged', H, 'GitHub のマージが終わった PR のページ（体験③）',
     'マージが終わった PR のページ。タイトルの下の表示が、紫の「Merged」に変わり、「ks merged 1 commit into ks/banana-2 from ks/banana-3」と出る。「Pull request successfully merged and closed」と表示される。', b, [
-      { n: 1, ...p.h.badge, text: '紫の「Merged」に変わっている。③の変更が、②のブランチに取り込まれた' },
+      { n: 'A', info: true, ...p.h.badge, text: '紫の「Merged」に変わっている。③の変更が、②のブランチに取り込まれた' },
+      { n: 'B', info: true, x: 100, y: y2 + 62, w: 120, h: 28, bx: 236, by: y2 + 76, text: '「Delete branch」(ブランチを削除)のボタンは、押さない' },
     ]);
 }

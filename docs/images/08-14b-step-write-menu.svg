@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="250" viewBox="0 0 520 250" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
+  <title>メモ帳で sample-menu.txt に3行書いた画面</title>
+  <desc>メモ帳で sample-menu.txt を開き、「ランチのメニュー」「カレーライス」「うどん」を1行に1つずつ、3行書く。</desc>
+  <defs>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e53e3e"/></marker>
+  </defs>
+  <rect width="520" height="250" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="519" height="185" fill="#f0f0f0" stroke="#707070"/>
+  <rect x="1" y="1" width="518" height="30" fill="#ffffff"/>
+  <circle cx="14" cy="16" r="6" fill="#7a8ca5"/>
+  <text x="260" y="21" font-size="13" fill="#1a1a1a" text-anchor="middle">sample-menu.txt - メモ帳</text>
+  <path d="M493,11 L503,21 M503,11 L493,21" stroke="#222" stroke-width="1.2"/>
+  <text x="12" y="52" font-size="14" fill="#1a1a1a">ファイル(F)</text><text x="104" y="52" font-size="14" fill="#1a1a1a">編集(E)</text><text x="168" y="52" font-size="14" fill="#1a1a1a">表示(V)</text>
+  <rect x="8" y="62" width="504" height="94" fill="#fff" stroke="#999"/>
+  <text x="18" y="88" font-size="14" fill="#1a1a1a">ランチのメニュー</text>
+  <text x="18" y="112" font-size="14" fill="#1a1a1a">カレーライス</text>
+  <text x="18" y="136" font-size="14" fill="#1a1a1a">うどん</text>
+  <text x="14" y="176" font-size="12" fill="#1a1a1a">1 行、1 列</text>
+  <rect x="14" y="68" width="492" height="76" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="498" cy="70" r="11" fill="#e53e3e"/><text x="498" y="75" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+  <rect x="0.5" y="186" width="519" height="64" fill="#fff5f5" stroke="#e5b5b5"/>
+  <text x="14" y="212" font-size="15" font-weight="bold" fill="#c53030">4. ファイルを開いて、ランチのメニューを3行書く。1行に1つずつ、</text>
+  <text x="14" y="236" font-size="15" font-weight="bold" fill="#c53030">   改行で区切る</text>
+</svg>

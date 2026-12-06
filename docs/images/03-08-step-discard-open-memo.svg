@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="308" viewBox="0 0 640 308" font-family="Meiryo, 'Yu Gothic', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
   <title>エクスプローラーで memo.txt をダブルクリックする画面</title>
   <desc>エクスプローラーで sample-project フォルダーを開き、memo.txt をダブルクリックして開く。</desc>
   <defs>
     <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e53e3e"/></marker>
   </defs>
-  <rect width="640" height="308" fill="#ffffff"/>
+  <rect width="640" height="300" fill="#ffffff"/>
   <rect x="0.5" y="0.5" width="639" height="259" fill="#fff" stroke="#707070"/>
   <rect x="1" y="1" width="638" height="34" fill="#f3f3f3"/>
   <g transform="translate(12,9) scale(0.38)"><path d="M0,6 h14 l4,5 h26 v30 h-44z" fill="#f2c14e"/><rect x="0" y="16" width="44" height="25" fill="#ffd966"/></g><text x="40" y="24" font-size="14" fill="#1a1a1a">sample-project</text>
@@ -13,6 +13,6 @@
   <rect x="14" y="42" width="612" height="24" rx="3" fill="#fff" stroke="#8a8a8a"/><text x="24" y="59" font-size="13" fill="#1a1a1a">ドキュメント > sample-project</text>
   <rect x="28" y="92" width="90" height="100" fill="#e5f3ff" stroke="#99c9ef"/><g transform="translate(47,100)"><path d="M0,0 h26 l12,12 v38 h-38z" fill="#fff" stroke="#8a8a8a"/><path d="M26,0 v12 h12" fill="#e6e6e6" stroke="#8a8a8a"/><path d="M7,24 h24 M7,31 h24 M7,38 h24" stroke="#9ab" stroke-width="2"/></g><text x="73" y="176" font-size="14" fill="#1a1a1a" text-anchor="middle">memo.txt</text>
   <rect x="28" y="92" width="90" height="100" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="28" cy="92" r="11" fill="#e53e3e"/><text x="28" y="97" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
-  <rect x="0.5" y="260" width="639" height="48" fill="#fff5f5" stroke="#e5b5b5"/>
-  <text x="14" y="290" font-size="15" font-weight="bold" fill="#c53030">1. sample-project フォルダの memo.txt を開く</text>
+  <rect x="0.5" y="260" width="639" height="40" fill="#fff5f5" stroke="#e5b5b5"/>
+  <text x="14" y="286" font-size="15" font-weight="bold" fill="#c53030">1. sample-project フォルダの memo.txt をダブルクリックして開く</text>
 </svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="284" viewBox="0 0 520 284" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
+  <title>エクスプローラーで sample-shared フォルダーを作る画面</title>
+  <desc>sample-project フォルダーと同じ場所に、sample-shared という名前の空のフォルダーを作る。名前の欄が編集中になっている。</desc>
+  <defs>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e53e3e"/></marker>
+  </defs>
+  <rect width="520" height="284" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="519" height="219" fill="#fff" stroke="#707070"/>
+  <rect x="1" y="1" width="518" height="34" fill="#f3f3f3"/>
+  <g transform="translate(12,9) scale(0.38)"><path d="M0,6 h14 l4,5 h26 v30 h-44z" fill="#f2c14e"/><rect x="0" y="16" width="44" height="25" fill="#ffd966"/></g><text x="40" y="24" font-size="14" fill="#1a1a1a">ドキュメント</text>
+  <path d="M493,12 L503,22 M503,12 L493,22" stroke="#222" stroke-width="1.2"/>
+  <rect x="1" y="35" width="518" height="38" fill="#fff"/>
+  <rect x="14" y="42" width="492" height="24" rx="3" fill="#fff" stroke="#8a8a8a"/><text x="24" y="59" font-size="13" fill="#1a1a1a">ドキュメント</text>
+  <g transform="translate(47,110) scale(1)"><path d="M0,6 h14 l4,5 h26 v30 h-44z" fill="#f2c14e"/><rect x="0" y="16" width="44" height="25" fill="#ffd966"/></g><text x="69" y="180" font-size="14" fill="#1a1a1a" text-anchor="middle">sample-project</text><g transform="translate(237,110) scale(1)"><path d="M0,6 h14 l4,5 h26 v30 h-44z" fill="#f2c14e"/><rect x="0" y="16" width="44" height="25" fill="#ffd966"/></g><rect x="193" y="162" width="132" height="26" fill="#fff" stroke="#0067c0" stroke-width="2"/><rect x="197" y="166" width="102.89999999999999" height="18" fill="#cce4f7"/><text x="259" y="180" font-size="13" fill="#1a1a1a" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">sample-shared</text>
+  <rect x="193" y="162" width="132" height="26" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="193" cy="162" r="11" fill="#e53e3e"/><text x="193" y="167" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+  <rect x="0.5" y="220" width="519" height="64" fill="#fff5f5" stroke="#e5b5b5"/>
+  <text x="14" y="246" font-size="15" font-weight="bold" fill="#c53030">1. sample-project と同じ場所に、</text>
+  <text x="14" y="270" font-size="15" font-weight="bold" fill="#c53030">   sample-shared という名前の空のフォルダを作る</text>
+</svg>

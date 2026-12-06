@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="290" viewBox="0 0 600 290" font-family="Meiryo, 'Yu Gothic', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="290" viewBox="0 0 600 290" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
   <title>エクスプローラーで sample-menu.txt を開く</title>
-  <desc>practice フォルダの中にある sample-menu.txt をダブルクリックして、メモ帳で開く。</desc>
+  <desc>practice フォルダーの中にある sample-menu.txt(ほかに、はじめから入っている .gitkeep もある)をダブルクリックして、メモ帳で開く。</desc>
   <defs>
     <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e53e3e"/></marker>
   </defs>
@@ -11,8 +11,8 @@
   <path d="M573,12 L583,22 M583,12 L573,22" stroke="#222" stroke-width="1.2"/>
   <rect x="1" y="35" width="598" height="38" fill="#fff"/>
   <rect x="14" y="42" width="572" height="24" rx="3" fill="#fff" stroke="#8a8a8a"/><text x="24" y="59" font-size="13" fill="#1a1a1a">ドキュメント > git-practice-exercise > practice</text>
-  <rect x="28" y="92" width="150" height="110" fill="#e5f3ff" stroke="#99c9ef"/><g transform="translate(84,100)"><path d="M0,0 h26 l12,12 v38 h-38z" fill="#fff" stroke="#8a8a8a"/><path d="M26,0 v12 h12" fill="#e6e6e6" stroke="#8a8a8a"/><path d="M7,24 h24 M7,31 h24 M7,38 h24" stroke="#9ab" stroke-width="2"/></g><text x="103" y="180" font-size="14" fill="#1a1a1a" text-anchor="middle">sample-menu.txt</text><circle cx="110" cy="140" r="6" fill="#e53e3e" opacity="0.85"/>
-  <rect x="28" y="92" width="150" height="110" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="28" cy="92" r="11" fill="#e53e3e"/><text x="28" y="97" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+  <g transform="translate(84,100)"><path d="M0,0 h26 l12,12 v38 h-38z" fill="#fff" stroke="#8a8a8a"/><path d="M26,0 v12 h12" fill="#e6e6e6" stroke="#8a8a8a"/><path d="M7,24 h24 M7,31 h24 M7,38 h24" stroke="#9ab" stroke-width="2"/></g><text x="103" y="180" font-size="14" fill="#1a1a1a" text-anchor="middle">.gitkeep</text><rect x="188" y="92" width="150" height="110" fill="#e5f3ff" stroke="#99c9ef"/><g transform="translate(244,100)"><path d="M0,0 h26 l12,12 v38 h-38z" fill="#fff" stroke="#8a8a8a"/><path d="M26,0 v12 h12" fill="#e6e6e6" stroke="#8a8a8a"/><path d="M7,24 h24 M7,31 h24 M7,38 h24" stroke="#9ab" stroke-width="2"/></g><text x="263" y="180" font-size="14" fill="#1a1a1a" text-anchor="middle">sample-menu.txt</text><circle cx="270" cy="140" r="6" fill="#e53e3e" opacity="0.85"/>
+  <rect x="188" y="92" width="150" height="110" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="188" cy="92" r="11" fill="#e53e3e"/><text x="188" y="97" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
   <rect x="0.5" y="250" width="599" height="40" fill="#fff5f5" stroke="#e5b5b5"/>
-  <text x="14" y="276" font-size="15" font-weight="bold" fill="#c53030">1. practice フォルダの中の sample-menu.txt をダブルクリックして開く</text>
+  <text x="14" y="276" font-size="15" font-weight="bold" fill="#c53030">1. practice フォルダーの中の sample-menu.txt をダブルクリックして開く</text>
 </svg>

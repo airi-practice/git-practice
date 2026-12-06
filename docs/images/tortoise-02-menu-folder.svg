@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="701" viewBox="0 0 480 701" font-family="Meiryo, 'Yu Gothic', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="701" viewBox="0 0 480 701" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
   <title>フォルダーを右クリックしたメニュー（Git のフォルダー）</title>
   <desc>Git で管理しているフォルダーを右クリックしたときのメニュー。「Git コミット(C) -> "main"...」と「TortoiseGit」が出る。</desc>
   <defs>

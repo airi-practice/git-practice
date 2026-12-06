@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" viewBox="0 0 760 480" font-family="Meiryo, 'Yu Gothic', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="456" viewBox="0 0 760 456" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
   <title>TortoiseGit のログ画面（add-line と main のラベル）</title>
-  <desc>TortoiseGit の「ログメッセージ」ダイアログ。一番上の記録に add-line の札が付き、その1つ前の記録に main の札が付いている。add-line のほうが、記録が1つ多い。</desc>
+  <desc>TortoiseGit の「ログメッセージ」ダイアログ。一番上の記録に add-line のラベルが付き、その1つ前の記録に main のラベルが付いている。</desc>
   <defs>
     <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e53e3e"/></marker>
   </defs>
-  <rect width="760" height="480" fill="#ffffff"/>
+  <rect width="760" height="456" fill="#ffffff"/>
   <rect x="0.5" y="0.5" width="759" height="415" fill="#f0f0f0" stroke="#707070"/>
   <rect x="1" y="1" width="758" height="30" fill="#ffffff"/>
   <circle cx="14" cy="16" r="6" fill="#7a8ca5"/>
@@ -27,7 +27,6 @@
   <rect x="10" y="346" width="14" height="14" rx="2" fill="#fff" stroke="#444"/><text x="32" y="358" font-size="13" fill="#1a1a1a">すべてのブランチ(A)</text><rect x="9" y="376" width="110" height="26" rx="3" fill="#fdfdfd" stroke="#adadad" stroke-width="1"/><text x="64" y="394" font-size="13" fill="#1a1a1a" text-anchor="middle">更新</text><rect x="665" y="376" width="86" height="26" rx="3" fill="#fdfdfd" stroke="#adadad" stroke-width="1"/><text x="708" y="394" font-size="13" fill="#1a1a1a" text-anchor="middle">OK</text>
   <rect x="10" y="102" width="740" height="24" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="744" cy="108" r="11" fill="#e53e3e"/><text x="744" y="113" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
   <rect x="10" y="126" width="740" height="24" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="744" cy="132" r="11" fill="#e53e3e"/><text x="744" y="137" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
-  <rect x="0.5" y="416" width="759" height="64" fill="#fff5f5" stroke="#e5b5b5"/>
-  <text x="14" y="442" font-size="15" font-weight="bold" fill="#c53030">2. 一番上の記録に add-line、その1つ前の記録に main の札が付いている。add-line のほうが、</text>
-  <text x="14" y="466" font-size="15" font-weight="bold" fill="#c53030">   記録が1つ多い</text>
+  <rect x="0.5" y="416" width="759" height="40" fill="#fff5f5" stroke="#e5b5b5"/>
+  <text x="14" y="442" font-size="15" font-weight="bold" fill="#c53030">2. 一番上の記録に add-line、その1つ前の記録に main のラベルが付いていることを確かめる</text>
 </svg>

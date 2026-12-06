@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500" font-family="Meiryo, 'Yu Gothic', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
   <title>TortoiseGit のコミットログ画面</title>
-  <desc>TortoiseGit の「ログメッセージ」ダイアログ。上側の一覧に「2行目を追加」と「memo.txt を作成」の2つの記録が新しい順に並び、先頭に main の札が付く。下側には、選んだ記録で変わったファイル memo.txt が出る。</desc>
+  <desc>TortoiseGit の「ログメッセージ」ダイアログ。上側の一覧に「2行目を追加」と「memo.txt を作成」の2つの記録が新しい順に並び、先頭に main のラベルが付く。下側には、選んだ記録で変わったファイル memo.txt が出る。</desc>
   <defs>
     <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e53e3e"/></marker>
   </defs>
@@ -31,6 +31,6 @@
   <rect x="9" y="204" width="742" height="94" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="9" cy="204" r="11" fill="#e53e3e"/><text x="9" y="209" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
   <rect x="0.5" y="400" width="759" height="100" fill="#fff5f5" stroke="#e5b5b5"/>
   <text x="14" y="430" font-size="15" font-weight="bold" fill="#c53030">1. 上側が記録の一覧。新しい順に並ぶ</text>
-  <text x="14" y="456" font-size="15" font-weight="bold" fill="#c53030">2. 先頭の main の札 = いま切り替えているブランチ</text>
+  <text x="14" y="456" font-size="15" font-weight="bold" fill="#c53030">2. 先頭の main のラベル = いま切り替えているブランチ</text>
   <text x="14" y="482" font-size="15" font-weight="bold" fill="#c53030">3. 下側は、選んだ記録で変わったファイル</text>
 </svg>

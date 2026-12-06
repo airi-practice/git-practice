@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="507" height="409" viewBox="0 0 507 409" font-family="Meiryo, 'Yu Gothic', sans-serif">
-  <title>TortoiseGit のブランチ切り替え画面（add-line を選ぶ）</title>
-  <desc>「切り替え/チェックアウト」の画面で、ブランチ(Branch)の欄で add-line を選び、OK を押す。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="507" height="409" viewBox="0 0 507 409" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
+  <title>TortoiseGit の切り替え/チェックアウト画面（add-line を選ぶ）</title>
+  <desc>「切り替え/チェックアウト」の画面で、ブランチ(B)の欄で add-line を選び、OK を押す。</desc>
   <defs>
     <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e53e3e"/></marker>
   </defs>
@@ -23,5 +23,5 @@
   <rect x="147" y="63" width="295" height="26" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="147" cy="63" r="11" fill="#e53e3e"/><text x="147" y="68" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
   <rect x="214" y="335" width="88" height="26" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="214" cy="335" r="11" fill="#e53e3e"/><text x="214" y="340" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
   <rect x="0.5" y="369" width="506" height="40" fill="#fff5f5" stroke="#e5b5b5"/>
-  <text x="14" y="395" font-size="15" font-weight="bold" fill="#c53030">2. ブランチ(Branch)の欄で add-line を選んで、「OK」を押す</text>
+  <text x="14" y="395" font-size="15" font-weight="bold" fill="#c53030">2. ブランチ(B)の欄で add-line を選んで、「OK」を押す</text>
 </svg>

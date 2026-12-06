@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="570" viewBox="0 0 900 570" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
+  <title>ブランチの名前の作り方を示す図。ks/banana は、イニシャル ks、区切りのスラッシュ、好きなフルーツ banana に分かれる。半角の英数字で書く。体験②は ks/banana-2、体験③は ks/banana-3 のように後ろに番号を付ける。ファイル名も同じイニシャルを使い、practice/wishlist-ks.txt のようにする。みんなが同じ演習用リポジトリを使うので、ほかの人と名前が被らないようにするため</title>
+  <desc>上段は、ブランチ名 ks/banana を、イニシャル(自分の名前の頭文字)ks と、好きなフルーツ(英語)banana に分け、間をスラッシュで区切ることを示す。半角の英数字で書く。中段は、体験①が ks/banana、体験②が ks/banana-2、体験③が ks/banana-3 で、後ろに番号を付けることを示す。下段は、作るファイルの名前にも同じイニシャルを使い、practice/wishlist-ks.txt のようにすることを示す。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+    <linearGradient id="headBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e7ad6"/><stop offset="1" stop-color="#1257a8"/></linearGradient>
+    <linearGradient id="headGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43a047"/><stop offset="1" stop-color="#2a7330"/></linearGradient>
+    <linearGradient id="headOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef6c00"/><stop offset="1" stop-color="#b83c00"/></linearGradient>
+    <linearGradient id="headGray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b8794"/><stop offset="1" stop-color="#4b5563"/></linearGradient>
+    <linearGradient id="headYellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd54f"/><stop offset="1" stop-color="#f9a825"/></linearGradient>
+    <linearGradient id="headRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e53935"/><stop offset="1" stop-color="#a61c1c"/></linearGradient>
+    <linearGradient id="headP1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e24aa"/><stop offset="1" stop-color="#5a1480"/></linearGradient>
+    <linearGradient id="headP2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12998a"/><stop offset="1" stop-color="#00625a"/></linearGradient>
+    <linearGradient id="headP3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2185b"/><stop offset="1" stop-color="#8e0f42"/></linearGradient>
+    <linearGradient id="headP4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#607d8b"/><stop offset="1" stop-color="#37474f"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient>
+    <linearGradient id="rack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6dbf73"/><stop offset="1" stop-color="#3f9a47"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.16"/></filter>
+    <marker id="arB" markerWidth="3.2" markerHeight="3.2" viewBox="0 0 10 10" refX="7" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1565c0"/></marker>
+    <marker id="arG" markerWidth="3.2" markerHeight="3.2" viewBox="0 0 10 10" refX="7" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="arO" markerWidth="3.2" markerHeight="3.2" viewBox="0 0 10 10" refX="7" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e65100"/></marker>
+    <marker id="arK" markerWidth="3.2" markerHeight="3.2" viewBox="0 0 10 10" refX="7" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+    <marker id="arR" markerWidth="3.2" markerHeight="3.2" viewBox="0 0 10 10" refX="7" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+    <marker id="arY" markerWidth="3.2" markerHeight="3.2" viewBox="0 0 10 10" refX="7" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker>
+  </defs>
+  <rect width="900" height="570" fill="url(#bg)"/>
+
+  <text x="450" y="38" font-size="22" font-weight="bold" fill="#1e293b" text-anchor="middle">ブランチの名前の作り方</text>
+
+  <g filter="url(#shadow)"><rect x="40" y="62" width="290" height="130" rx="16" fill="#ffffff" stroke="#6a1b9a" stroke-width="2"/></g>
+  <path d="M40 108 v-30 a16 16 0 0 1 16 -16 h258 a16 16 0 0 1 16 16 v30 z" fill="url(#headP1)"/>
+  <text x="185" y="93" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">イニシャル</text>
+  <text x="185" y="136" font-size="15" fill="#334155" text-anchor="middle">自分の名前の頭文字</text>
+  <text x="185" y="176" font-size="28" font-weight="bold" fill="#6a1b9a" text-anchor="middle" font-family="Consolas,'Courier New',monospace">ks</text>
+  <text x="385" y="150" font-size="28" font-weight="bold" fill="#1e293b" text-anchor="middle" font-family="Consolas,'Courier New',monospace">/</text>
+  <text x="385" y="178" font-size="13" fill="#334155" text-anchor="middle">区切り</text>
+
+  <g filter="url(#shadow)"><rect x="440" y="62" width="290" height="130" rx="16" fill="#ffffff" stroke="#00796b" stroke-width="2"/></g>
+  <path d="M440 108 v-30 a16 16 0 0 1 16 -16 h258 a16 16 0 0 1 16 16 v30 z" fill="url(#headP2)"/>
+  <text x="585" y="93" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">好きなフルーツ</text>
+  <text x="585" y="136" font-size="15" fill="#334155" text-anchor="middle">フルーツの名前(英語)</text>
+  <text x="585" y="176" font-size="28" font-weight="bold" fill="#00796b" text-anchor="middle" font-family="Consolas,'Courier New',monospace">banana</text>
+  <rect x="750" y="62" width="110" height="130" rx="10" fill="#f1f5f9" stroke="#555555" stroke-width="1.5"/>
+  <text x="805" y="100" font-size="15" font-weight="bold" fill="#334155" text-anchor="middle">半角の</text><text x="805" y="124" font-size="15" font-weight="bold" fill="#334155" text-anchor="middle">英数字で</text><text x="805" y="148" font-size="15" font-weight="bold" fill="#334155" text-anchor="middle">書く</text>
+  <text x="40" y="232" font-size="18" font-weight="bold" fill="#1e293b" text-anchor="start">体験②③のブランチは、後ろに番号を付ける</text>
+  <rect x="40" y="248" width="270" height="64" rx="10" fill="#f1f5f9" stroke="#555555" stroke-width="1.5"/>
+  <text x="54" y="272" font-size="13" font-weight="bold" fill="#334155" text-anchor="start">体験①</text>
+  <text x="175" y="300" font-size="18" fill="#334155" text-anchor="middle"><tspan font-family="Consolas,'Courier New',monospace" font-weight="bold">ks/banana</tspan><tspan font-family="Consolas,'Courier New',monospace" fill="#8a5a00" font-weight="bold"></tspan></text>
+  <rect x="330" y="248" width="270" height="64" rx="10" fill="#f1f5f9" stroke="#555555" stroke-width="1.5"/>
+  <text x="344" y="272" font-size="13" font-weight="bold" fill="#334155" text-anchor="start">体験②</text>
+  <text x="465" y="300" font-size="18" fill="#334155" text-anchor="middle"><tspan font-family="Consolas,'Courier New',monospace" font-weight="bold">ks/banana</tspan><tspan font-family="Consolas,'Courier New',monospace" fill="#8a5a00" font-weight="bold">-2</tspan></text>
+  <rect x="620" y="248" width="270" height="64" rx="10" fill="#f1f5f9" stroke="#555555" stroke-width="1.5"/>
+  <text x="634" y="272" font-size="13" font-weight="bold" fill="#334155" text-anchor="start">体験③</text>
+  <text x="755" y="300" font-size="18" fill="#334155" text-anchor="middle"><tspan font-family="Consolas,'Courier New',monospace" font-weight="bold">ks/banana</tspan><tspan font-family="Consolas,'Courier New',monospace" fill="#8a5a00" font-weight="bold">-3</tspan></text>
+  <text x="40" y="352" font-size="18" font-weight="bold" fill="#1e293b" text-anchor="start">同じリポジトリを使う人と被らないよう、ファイルの名前にも同じイニシャルを使う</text>
+  <rect x="40" y="368" width="820" height="56" rx="10" fill="#f1f5f9" stroke="#6a1b9a" stroke-width="1.5"/>
+  <text x="450" y="403" font-size="15" fill="#334155" text-anchor="middle"><tspan font-family="Consolas,'Courier New',monospace" font-weight="bold">practice/wishlist-</tspan><tspan font-family="Consolas,'Courier New',monospace" fill="#6a1b9a" font-weight="bold">ks</tspan><tspan font-family="Consolas,'Courier New',monospace" font-weight="bold">.txt</tspan></text>
+
+  <g transform="translate(11.2 230) scale(0.6)"><ellipse cx="110" cy="550" rx="48" ry="6" fill="#1E293B" opacity="0.15"/><g transform="translate(0 0)"><path d="M142 534 C190 540 200 490 180 468" fill="none" stroke="#E08A3C" stroke-width="15" stroke-linecap="round"/><circle cx="180" cy="468" r="8" fill="#FFF1DC"/><ellipse cx="110" cy="518" rx="36" ry="32" fill="#F2A04A"/><ellipse cx="110" cy="524" rx="20" ry="22" fill="#FFF1DC"/><ellipse cx="92" cy="545" rx="13" ry="7" fill="#FFF1DC"/><ellipse cx="128" cy="545" rx="13" ry="7" fill="#FFF1DC"/><path d="M82 512 L76 534" stroke="#F2A04A" stroke-width="17" stroke-linecap="round"/><circle cx="76" cy="534" r="9.5" fill="#FFF1DC"/><path d="M138 504 L170 470" stroke="#F2A04A" stroke-width="17" stroke-linecap="round"/><circle cx="170" cy="470" r="9.5" fill="#FFF1DC"/><g transform="rotate(-5 110 490)"><path d="M60 432 L58 392 L98 410 z M160 432 L162 392 L122 410 z" fill="#F2A04A" stroke="#F2A04A" stroke-width="10" stroke-linejoin="round"/><path d="M68 420 L67 402 L86 410 z M152 420 L153 402 L134 410 z" fill="#F9A8B8" stroke="#F9A8B8" stroke-width="4" stroke-linejoin="round"/><path d="M50 466 l-11 3 l10 7 z M170 466 l11 3 l-10 7 z" fill="#F2A04A" stroke="#F2A04A" stroke-width="3" stroke-linejoin="round"/><ellipse cx="110" cy="452" rx="62" ry="52" fill="#F2A04A"/><ellipse cx="110" cy="468" rx="30" ry="22" fill="#FFF1DC"/><path d="M110 402 v13 M95 405 l3 11 M125 405 l-3 11" fill="none" stroke="#D9822B" stroke-width="4" stroke-linecap="round"/><ellipse cx="68" cy="474" rx="12" ry="7.5" fill="#FB8FA3" opacity="0.7"/><ellipse cx="152" cy="474" rx="12" ry="7.5" fill="#FB8FA3" opacity="0.7"/><path d="M62 472 l4 6 M69 471 l4 6 M147 471 l4 6 M154 472 l4 6" stroke="#F0708A" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="82" cy="452" rx="12" ry="15" fill="#1E293B"/><ellipse cx="138" cy="452" rx="12" ry="15" fill="#1E293B"/><circle cx="86" cy="446" r="5" fill="#fff"/><circle cx="142" cy="446" r="5" fill="#fff"/><circle cx="78" cy="459" r="2.4" fill="#fff"/><circle cx="134" cy="459" r="2.4" fill="#fff"/><path d="M105 466 h10 l-5 5 z" fill="#F9768B" stroke="#F9768B" stroke-width="2" stroke-linejoin="round"/><path d="M110 471 q-6 8 -12 1 M110 471 q6 8 12 1" fill="none" stroke="#7C4A1E" stroke-width="2.2" stroke-linecap="round"/><g stroke="#7C4A1E" stroke-width="1.8" stroke-linecap="round" opacity="0.55"><path d="M60 464 l-12 -3 M60 470 l-12 3 M160 464 l12 -3 M160 470 l12 3"/></g></g><path d="M80 497 q30 16 60 0" fill="none" stroke="#EF4444" stroke-width="8" stroke-linecap="round"/><circle cx="110" cy="507" r="6" fill="#FBBF24" stroke="#D99A06" stroke-width="1.5"/><path d="M110 510 v3" stroke="#D99A06" stroke-width="2" stroke-linecap="round"/></g></g>
+  <g filter="url(#shadow)"><rect x="176" y="454" width="684" height="92" rx="18" fill="#ffffff" stroke="#555555" stroke-width="2"/></g>
+  <path d="M178 484 L128 500 L178 514 z" fill="#ffffff" stroke="#555555" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="175" y="487" width="6" height="25" fill="#ffffff"/>
+  <text x="518" y="493" font-size="16" fill="#1e293b" text-anchor="middle">自分のイニシャルと、好きなフルーツの名前に</text>
+  <text x="518" y="519" font-size="16" fill="#1e293b" text-anchor="middle">読み替えて使ってね。</text>
+</svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500" font-family="Meiryo, 'Yu Gothic', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
   <title>TortoiseGit のログ画面（新しいファイルの記録）</title>
   <desc>TortoiseGit の「ログメッセージ」ダイアログ。一番上の記録「ほしいものリストを追加」を選ぶと、下の一覧に practice/wishlist-ks.txt が状態「追加」、追加した行が5、削除した行が0で出る。ファイルをダブルクリックすると、差分の画面が開く。</desc>
   <defs>

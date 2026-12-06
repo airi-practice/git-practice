@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" font-family="Meiryo, 'Yu Gothic', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
   <title>TortoiseGit のログ画面（ファイルをダブルクリック）</title>
   <desc>ログの画面の下の一覧に、状態が「追加」の practice/wishlist-ks.txt が出ている。この行をダブルクリックする。</desc>
   <defs>
@@ -19,7 +19,7 @@
   <text x="15" y="94" font-size="13" fill="#1a1a1a">グラフ</text><text x="85" y="94" font-size="13" fill="#1a1a1a">アクション</text><text x="175" y="94" font-size="13" fill="#1a1a1a">メッセージ</text><text x="607" y="94" font-size="13" fill="#1a1a1a">作者</text>
   <rect x="10" y="102" width="740" height="24" fill="#cce4f7" stroke="#3399ff" stroke-dasharray="2 2"/>
   <path d="M23,114 V138" stroke="#000" stroke-width="2"/><circle cx="23" cy="114" r="4" fill="#000"/><circle cx="23" cy="138" r="4" fill="#000"/>
-  <rect x="171" y="104" width="80" height="18" rx="2" fill="#c00"/><text x="176" y="118" font-size="12" font-weight="bold" fill="#fff">ks/banana</text><text x="262" y="118" font-size="13" fill="#1a1a1a">ほしいものリストを追加</text><text x="175" y="142" font-size="13" fill="#1a1a1a">（これまでの記録）</text><text x="607" y="118" font-size="13" fill="#1a1a1a">your-name</text><text x="607" y="142" font-size="13" fill="#1a1a1a">someone</text>
+  <rect x="171" y="104" width="80" height="18" rx="2" fill="#c00"/><text x="176" y="118" font-size="12" font-weight="bold" fill="#fff">ks/banana</text><text x="262" y="118" font-size="13" fill="#1a1a1a">ほしいものリストを追加</text><text x="175" y="142" font-size="13" fill="#1a1a1a">（これまでのコミット）</text><text x="607" y="118" font-size="13" fill="#1a1a1a">your-name</text><text x="607" y="142" font-size="13" fill="#1a1a1a">someone</text>
   <rect x="9" y="172" width="742" height="22" fill="#fff" stroke="#999"/><text x="12" y="188" font-size="12" fill="#1a1a1a" font-family="Consolas, 'Courier New', monospace">SHA-1:</text>
   <rect x="9" y="204" width="742" height="94" fill="#fff" stroke="#999"/><path d="M400,205 V297 M460,205 V297 M510,205 V297 M590,205 V297 M670,205 V297" stroke="#e8f0f8"/>
   <text x="15" y="222" font-size="13" fill="#1a1a1a">パス</text><text x="407" y="222" font-size="13" fill="#1a1a1a">拡張子</text><text x="467" y="222" font-size="13" fill="#1a1a1a">状態</text><text x="517" y="222" font-size="13" fill="#1a1a1a">追加した行</text><text x="597" y="222" font-size="13" fill="#1a1a1a">削除した行</text>

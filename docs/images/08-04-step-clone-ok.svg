@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="620" height="488" viewBox="0 0 620 488" font-family="Meiryo, 'Yu Gothic', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="488" viewBox="0 0 620 488" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
   <title>TortoiseGit のクローン画面（複製先の確認と OK）</title>
-  <desc>「クローン」の画面で、Directory(複製先)の欄が「…\Documents\git-practice-exercise」で終わっていることを確かめて、OK を押す。</desc>
+  <desc>「クローン」の画面で、ディレクトリ(複製先)の欄が「…\Documents\git-practice-exercise」で終わっていることを確かめて、OK を押す。</desc>
   <defs>
     <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e53e3e"/></marker>
   </defs>
@@ -13,7 +13,7 @@
   <rect x="8" y="46" width="604" height="142" fill="none" stroke="#d5d5d5"/>
   <rect x="14" y="38" width="97" height="16" fill="#f0f0f0"/>
   <text x="17" y="51" font-size="13" fill="#1a1a1a">複製元と複製先</text>
-  <text x="20" y="86" font-size="13" fill="#1a1a1a">URL:</text><rect x="120" y="68" width="426" height="26" rx="3" fill="#fff" stroke="#8a8a8a"/><text x="128" y="86" font-size="13" fill="#1a1a1a">https://github.com/〇〇/git-practice-exercise.git</text><path d="M528,78 l5,5 l5,-5" stroke="#555" stroke-width="1.4" fill="none"/><rect x="558" y="68" width="44" height="26" rx="3" fill="#fdfdfd" stroke="#adadad" stroke-width="1"/><text x="580" y="86" font-size="13" fill="#1a1a1a" text-anchor="middle">...</text>
+  <text x="20" y="86" font-size="13" fill="#1a1a1a">URL:</text><rect x="120" y="68" width="426" height="26" rx="3" fill="#fff" stroke="#8a8a8a"/><text x="128" y="86" font-size="13" fill="#1a1a1a">https://github.com/airi-practice/git-practice-exercise</text><path d="M528,78 l5,5 l5,-5" stroke="#555" stroke-width="1.4" fill="none"/><rect x="558" y="68" width="44" height="26" rx="3" fill="#fdfdfd" stroke="#adadad" stroke-width="1"/><text x="580" y="86" font-size="13" fill="#1a1a1a" text-anchor="middle">...</text>
   <text x="20" y="142" font-size="13" fill="#1a1a1a">ディレクトリ:</text><rect x="120" y="124" width="426" height="26" rx="3" fill="#fff" stroke="#8a8a8a"/><text x="128" y="142" font-size="13" fill="#1a1a1a">C:\Users\〇〇\Documents\git-practice-exercise</text><path d="M528,134 l5,5 l5,-5" stroke="#555" stroke-width="1.4" fill="none"/><rect x="558" y="124" width="44" height="26" rx="3" fill="#fdfdfd" stroke="#adadad" stroke-width="1"/><text x="580" y="142" font-size="13" fill="#1a1a1a" text-anchor="middle">...</text>
   <rect x="8" y="204" width="604" height="118" fill="none" stroke="#d5d5d5"/>
   <rect x="14" y="196" width="71" height="16" fill="#f0f0f0"/>
@@ -25,6 +25,6 @@
   <rect x="120" y="124" width="426" height="26" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="120" cy="124" r="11" fill="#e53e3e"/><text x="120" y="129" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
   <rect x="337" y="380" width="88" height="26" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="337" cy="380" r="11" fill="#e53e3e"/><text x="337" y="385" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
   <rect x="0.5" y="424" width="619" height="64" fill="#fff5f5" stroke="#e5b5b5"/>
-  <text x="14" y="450" font-size="15" font-weight="bold" fill="#c53030">3. Directory(複製先)の欄の最後が git-practice-exercise になって</text>
-  <text x="14" y="474" font-size="15" font-weight="bold" fill="#c53030">   いることを確かめて、OK を押す</text>
+  <text x="14" y="450" font-size="15" font-weight="bold" fill="#c53030">3. ディレクトリ(複製先)の欄の最後が git-practice-exercise になって</text>
+  <text x="14" y="474" font-size="15" font-weight="bold" fill="#c53030">   いることを確かめて、OK を押す</text>
 </svg>

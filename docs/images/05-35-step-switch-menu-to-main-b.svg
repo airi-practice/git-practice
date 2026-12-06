@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="580" height="448" viewBox="0 0 580 448" font-family="Meiryo, 'Yu Gothic', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="448" viewBox="0 0 580 448" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
   <title>フォルダーを右クリックしたメニュー（Switch/Checkout...）</title>
   <desc>sample-project フォルダーの何もない所を右クリックし、メニューの「TortoiseGit」の中にある「Switch/Checkout...」(ブランチを切り替え)を選ぶ。メニューには feature-b の名前が付いている。</desc>
   <defs>

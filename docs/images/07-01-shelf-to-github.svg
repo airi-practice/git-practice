@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="410" viewBox="0 0 900 410" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
-  <title>06章でパソコンの中のフォルダ sample-shared で代わりにしていた共有の置き場所を、インターネット上に置いたものが GitHub である図</title>
-  <desc>左は06章の共有の置き場所で、パソコンの中の sample-shared フォルダ。右は GitHub で、インターネット上の共有の置き場所。その中に、演習で使う git-practice-exercise という置き場所がある。GitHub は、ほかの人もどこからでも使える。</desc>
+  <title>06章でパソコンの中のフォルダ sample-shared で代わりにしていた共有の置き場所を、インターネット上で貸してくれるサービスが GitHub である図</title>
+  <desc>左は06章の共有の置き場所で、パソコンの中の sample-shared フォルダ。右は GitHub で、共有の置き場所を貸してくれるインターネット上のサービス。その中に、演習で使う共有の置き場所 git-practice-exercise がある。GitHub は、ほかの人もどこからでも使える。</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
     <linearGradient id="headBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e7ad6"/><stop offset="1" stop-color="#1257a8"/></linearGradient>
@@ -25,21 +25,22 @@
   </defs>
   <rect width="900" height="410" fill="url(#bg)"/>
 
-  <text x="450" y="38" font-size="22" font-weight="bold" fill="#1e293b" text-anchor="middle">06章の共有フォルダを、インターネット上に置いたものが GitHub</text>
+  <text x="450" y="38" font-size="22" font-weight="bold" fill="#1e293b" text-anchor="middle">06章の共有の置き場所を、インターネット上で借りられるのが GitHub</text>
 
   <g filter="url(#shadow)"><rect x="40" y="62" width="300" height="210" rx="16" fill="#ffffff" stroke="#555555" stroke-width="2"/></g>
   <path d="M40 108 v-30 a16 16 0 0 1 16 -16 h268 a16 16 0 0 1 16 16 v30 z" fill="url(#headGray)"/>
   <text x="190" y="93" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">06章の共有の置き場所</text>
   <text x="190" y="136" font-size="15" fill="#475569" text-anchor="middle">パソコンの中のフォルダ</text>
   <g filter="url(#shadow)"><path d="M140 176 a6 6 0 0 1 6 -6 h28 l8 9 h44 a6 6 0 0 1 6 6 v35 a6 6 0 0 1 -6 6 h-80 a6 6 0 0 1 -6 -6 z" fill="#f1f5f9" stroke="#555555" stroke-width="2"/></g>
-  <text x="190" y="248" font-size="15" font-weight="bold" fill="#334155" text-anchor="middle" font-family="Consolas,'Courier New',monospace">sample-shared</text>
+  <text x="190" y="248" font-size="18" font-weight="bold" fill="#334155" text-anchor="middle" font-family="Consolas,'Courier New',monospace">sample-shared</text>
 
   <g filter="url(#shadow)"><rect x="560" y="62" width="300" height="210" rx="16" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/></g>
   <path d="M560 108 v-30 a16 16 0 0 1 16 -16 h268 a16 16 0 0 1 16 16 v30 z" fill="url(#headGreen)"/>
   <text x="710" y="93" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">GitHub</text>
-  <text x="710" y="136" font-size="15" fill="#475569" text-anchor="middle">インターネット上の共有の置き場所</text>
-  <rect x="585" y="156" width="250" height="50" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
-  <text x="710" y="187" font-size="15" font-weight="bold" fill="#1b4d1f" text-anchor="middle" font-family="Consolas,'Courier New',monospace">git-practice-exercise</text>
+  <text x="710" y="136" font-size="15" fill="#475569" text-anchor="middle">共有の置き場所を貸すサービス</text>
+  <rect x="585" y="148" width="250" height="62" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="710" y="196" font-size="18" font-weight="bold" fill="#1b4d1f" text-anchor="middle" font-family="Consolas,'Courier New',monospace">git-practice-exercise</text>
+  <text x="710" y="172" font-size="13" fill="#1b4d1f" text-anchor="middle">共有の置き場所</text>
   <text x="710" y="240" font-size="15" fill="#1b4d1f" text-anchor="middle">ほかの人も、どこからでも使える</text>
   <line x1="352" y1="167" x2="548" y2="167" stroke="#555555" stroke-width="6" stroke-linecap="round" marker-end="url(#arK)"/>
 
@@ -50,7 +51,7 @@
   <g filter="url(#shadow)"><rect x="176" y="294" width="684" height="92" rx="18" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/></g>
   <path d="M178 324 L128 340 L178 354 z" fill="#ffffff" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
   <rect x="175" y="327" width="6" height="25" fill="#ffffff"/>
-  <text x="518" y="320" font-size="16" fill="#1e293b" text-anchor="middle">06章の共有の置き場所が、パソコンの中から</text>
-  <text x="518" y="346" font-size="16" fill="#1e293b" text-anchor="middle">インターネット上に移っただけなんだ。</text>
+  <text x="518" y="320" font-size="16" fill="#1e293b" text-anchor="middle">06章のフォルダの代わりに、</text>
+  <text x="518" y="346" font-size="16" fill="#1e293b" text-anchor="middle">ネット上で借りられる場所なんだ。</text>
   <text x="518" y="372" font-size="16" fill="#1e293b" text-anchor="middle">考え方は06章と同じだよ。</text>
 </svg>

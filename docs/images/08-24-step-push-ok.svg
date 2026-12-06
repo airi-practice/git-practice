@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="538" height="609" viewBox="0 0 538 609" font-family="Meiryo, 'Yu Gothic', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="538" height="657" viewBox="0 0 538 657" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
   <title>TortoiseGit のプッシュ画面（宛先の確認と OK）</title>
-  <desc>プッシュの画面で、宛先のリモートが origin になっているのを確かめて、OK を押す。</desc>
+  <desc>プッシュの画面で、ローカル(送るブランチ)もリモート(送り先のブランチ名)も自分のブランチになっていて、宛先のリモートが origin になっているのを確かめて、OK を押す。main になっていないことを見る。</desc>
   <defs>
     <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e53e3e"/></marker>
   </defs>
-  <rect width="538" height="609" fill="#ffffff"/>
+  <rect width="538" height="657" fill="#ffffff"/>
   <rect x="0.5" y="0.5" width="537" height="544" fill="#f0f0f0" stroke="#707070"/>
   <rect x="1" y="1" width="536" height="30" fill="#ffffff"/>
   <circle cx="14" cy="16" r="6" fill="#7a8ca5"/>
@@ -28,9 +28,13 @@
   <text x="20" y="449" font-size="13" fill="#1a1a1a">サブモジュール:</text><rect x="215" y="436" width="175" height="26" rx="3" fill="#fff" stroke="#8a8a8a"/><text x="223" y="454" font-size="13" fill="#1a1a1a">無し</text><path d="M372,446 l5,5 l5,-5" stroke="#555" stroke-width="1.4" fill="none"/>
   <text x="20" y="484" font-size="13" fill="#1a1a1a">プッシュオプション(o):</text><rect x="215" y="466" width="295" height="26" rx="3" fill="#fff" stroke="#8a8a8a"/><path d="M492,476 l5,5 l5,-5" stroke="#555" stroke-width="1.4" fill="none"/>
   <rect x="237" y="507" width="88" height="26" rx="3" fill="#fdfdfd" stroke="#0067c0" stroke-width="2"/><text x="281" y="525" font-size="13" fill="#1a1a1a" text-anchor="middle">OK</text><rect x="340" y="507" width="82" height="26" rx="3" fill="#fdfdfd" stroke="#adadad" stroke-width="1"/><text x="381" y="525" font-size="13" fill="#1a1a1a" text-anchor="middle">キャンセル</text><rect x="437" y="507" width="82" height="26" rx="3" fill="#fdfdfd" stroke="#adadad" stroke-width="1"/><text x="478" y="525" font-size="13" fill="#1a1a1a" text-anchor="middle">ヘルプ</text>
-  <rect x="129" y="205" width="292" height="26" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="129" cy="205" r="11" fill="#e53e3e"/><text x="129" y="210" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
-  <rect x="237" y="507" width="88" height="26" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="237" cy="507" r="11" fill="#e53e3e"/><text x="237" y="512" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
-  <rect x="0.5" y="545" width="537" height="64" fill="#fff5f5" stroke="#e5b5b5"/>
-  <text x="14" y="571" font-size="15" font-weight="bold" fill="#c53030">3. 宛先のリモートが origin になっていることを確かめて、</text>
-  <text x="14" y="595" font-size="15" font-weight="bold" fill="#c53030">   OK を押す</text>
+  <rect x="129" y="91" width="347" height="26" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="129" cy="91" r="11" fill="#e53e3e"/><text x="129" y="96" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+  <rect x="129" y="133" width="347" height="26" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="129" cy="133" r="11" fill="#e53e3e"/><text x="129" y="138" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+  <rect x="129" y="205" width="292" height="26" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="129" cy="205" r="11" fill="#e53e3e"/><text x="129" y="210" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+  <rect x="237" y="507" width="88" height="26" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="237" cy="507" r="11" fill="#e53e3e"/><text x="237" y="512" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+  <rect x="0.5" y="545" width="537" height="112" fill="#fff5f5" stroke="#e5b5b5"/>
+  <text x="14" y="571" font-size="15" font-weight="bold" fill="#c53030">2. ローカル(Local)とリモート(Remote)のブランチ名が、</text>
+  <text x="14" y="595" font-size="15" font-weight="bold" fill="#c53030">   どちらも自分のブランチ(ks/banana)で、</text>
+  <text x="14" y="619" font-size="15" font-weight="bold" fill="#c53030">   宛先のリモートが origin になっていることを確かめて、OK を押す。</text>
+  <text x="14" y="643" font-size="15" font-weight="bold" fill="#c53030">   main になっていないか、必ず見る</text>
 </svg>

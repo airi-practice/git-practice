@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="464" viewBox="0 0 900 464" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
-  <title>04章の流れ。03章の取り消す方法の次に、取り消すより先に別の場所で試す考え方を学び、最後にブランチを作って切り替える図</title>
-  <desc>上の段は章の流れ。03章で記録した変更を取り消す方法を学び、この章では取り消すより先に別の場所で試す考え方を学び、最後にブランチを作って切り替えて memo.txt の中身の変化を確かめる。下の段は、記録の流れ（履歴）が main の途中から別のブランチに枝分かれする様子で、枝分かれすると作業を別々に進められる。</desc>
+  <title>04章の流れ。03章の取り消す方法の次に、取り消すより先に別の場所で試す考え方を学び、最後に別の場所を作って行き来する図</title>
+  <desc>上の段は章の流れで、番号の順に進む。1. 03章で記録した変更を取り消す方法を学ぶ。2. この章では取り消すより先に別の場所で試す考え方を学ぶ。3. 最後に別の場所を作って行き来し、memo.txt の変化を確かめる。下の段は、記録の流れ（履歴）が、いまの内容の流れから試す内容の流れへ途中で2本に分かれる様子で、分かれたあとは別々に記録を積める。</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
     <linearGradient id="headBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e7ad6"/><stop offset="1" stop-color="#1257a8"/></linearGradient>
@@ -25,11 +25,13 @@
   </defs>
   <rect width="900" height="464" fill="url(#bg)"/>
 
-  <text x="450" y="38" font-size="22" font-weight="bold" fill="#1e293b" text-anchor="middle">ブランチで、作業を別々に進める</text>
+  <text x="450" y="38" font-size="22" font-weight="bold" fill="#1e293b" text-anchor="middle">作業を別々の場所に分けて進める</text>
 
   <g filter="url(#shadow)"><rect x="40" y="62" width="240" height="120" rx="16" fill="#ffffff" stroke="#555555" stroke-width="2"/></g>
   <path d="M40 108 v-30 a16 16 0 0 1 16 -16 h208 a16 16 0 0 1 16 16 v30 z" fill="url(#headGray)"/>
   <text x="160" y="93" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">03章</text>
+  <circle cx="44" cy="66" r="11" fill="#555555"/>
+  <text x="44" y="71" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
   <text x="160" y="140" font-size="15" fill="#334155" text-anchor="middle">記録した変更を</text>
   <text x="160" y="162" font-size="15" fill="#334155" text-anchor="middle">取り消す方法</text>
   <line x1="284" y1="117" x2="326" y2="117" stroke="#555555" stroke-width="4" stroke-linecap="round" marker-end="url(#arK)"/>
@@ -37,30 +39,35 @@
   <g filter="url(#shadow)"><rect x="330" y="62" width="240" height="120" rx="16" fill="#ffffff" stroke="#f9a825" stroke-width="2"/></g>
   <path d="M330 108 v-30 a16 16 0 0 1 16 -16 h208 a16 16 0 0 1 16 16 v30 z" fill="url(#headYellow)"/>
   <text x="450" y="93" font-size="18" font-weight="bold" fill="#5c3d00" text-anchor="middle">この章</text>
+  <circle cx="334" cy="66" r="11" fill="#555555"/>
+  <text x="334" y="71" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
   <text x="450" y="140" font-size="15" fill="#8a5a00" text-anchor="middle">取り消すより先に、</text>
-  <text x="450" y="162" font-size="15" fill="#8a5a00" text-anchor="middle">別の場所で試す</text>
+  <text x="450" y="162" font-size="15" fill="#8a5a00" text-anchor="middle">別の場所で試す考え方</text>
   <line x1="574" y1="117" x2="616" y2="117" stroke="#555555" stroke-width="4" stroke-linecap="round" marker-end="url(#arK)"/>
 
   <g filter="url(#shadow)"><rect x="620" y="62" width="240" height="120" rx="16" fill="#ffffff" stroke="#555555" stroke-width="2"/></g>
   <path d="M620 108 v-30 a16 16 0 0 1 16 -16 h208 a16 16 0 0 1 16 16 v30 z" fill="url(#headGray)"/>
   <text x="740" y="93" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">最後に</text>
-  <text x="740" y="140" font-size="13" fill="#334155" text-anchor="middle">ブランチを作って切り替え、</text>
-  <text x="740" y="162" font-size="13" fill="#334155" text-anchor="middle">memo.txt の中身の変化を確かめる</text>
+  <circle cx="624" cy="66" r="11" fill="#555555"/>
+  <text x="624" y="71" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="740" y="140" font-size="15" fill="#334155" text-anchor="middle">別の場所を作って行き来し、</text>
+  <text x="740" y="162" font-size="15" fill="#334155" text-anchor="middle">memo.txt の変化を確かめる</text>
   <rect x="40" y="196" width="820" height="130" rx="10" fill="#f1f5f9" stroke="#555555" stroke-width="1.5"/>
-  <text x="60" y="222" font-size="15" font-weight="bold" fill="#334155" text-anchor="start">ブランチは、記録の流れ(履歴)を途中から枝分かれさせる仕組み</text>
+  <text x="60" y="222" font-size="15" font-weight="bold" fill="#334155" text-anchor="start">別の場所に分けると、記録の流れ(履歴)も途中から2本になる</text>
   <path d="M110 296 H330" stroke="#555555" stroke-width="4" stroke-linecap="round"/>
-  <path d="M330 296 C360 296 365 258 395 258 H610" stroke="#f9a825" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M330 296 C360 296 365 258 395 258 H610" stroke="#2e7d32" stroke-width="4" stroke-linecap="round" fill="none"/>
   <circle cx="130" cy="296" r="9" fill="#555555"/><circle cx="210" cy="296" r="9" fill="#555555"/><circle cx="290" cy="296" r="9" fill="#555555"/>
-  <circle cx="440" cy="258" r="9" fill="#f9a825"/><circle cx="520" cy="258" r="9" fill="#f9a825"/>
-  <text x="110" y="322" font-size="13" font-weight="bold" fill="#334155" text-anchor="start" font-family="Consolas,'Courier New',monospace">main</text>
-  <text x="440" y="244" font-size="13" font-weight="bold" fill="#8a5a00" text-anchor="start">別のブランチ</text>
-  <text x="640" y="278" font-size="15" fill="#334155" text-anchor="start">枝分かれすると、</text>
-  <text x="640" y="302" font-size="15" fill="#334155" text-anchor="start">作業を別々に進められる</text>
+  <circle cx="440" cy="258" r="9" fill="#2e7d32"/><circle cx="520" cy="258" r="9" fill="#2e7d32"/>
+  <text x="110" y="322" font-size="13" font-weight="bold" fill="#334155" text-anchor="start">いまの内容の流れ</text>
+  <text x="440" y="244" font-size="13" font-weight="bold" fill="#1b4d1f" text-anchor="start">試す内容の流れ</text>
+  <text x="640" y="278" font-size="15" fill="#334155" text-anchor="start">分かれたあとは、</text>
+  <text x="640" y="302" font-size="15" fill="#334155" text-anchor="start">別々に記録を積める</text>
 
   <g transform="translate(11.2 124) scale(0.6)"><ellipse cx="110" cy="550" rx="48" ry="6" fill="#1E293B" opacity="0.15"/><g transform="translate(0 0)"><path d="M142 534 C190 536 196 502 176 490" fill="none" stroke="#E08A3C" stroke-width="15" stroke-linecap="round"/><circle cx="176" cy="490" r="8" fill="#FFF1DC"/><ellipse cx="110" cy="518" rx="36" ry="32" fill="#F2A04A"/><ellipse cx="110" cy="524" rx="20" ry="22" fill="#FFF1DC"/><ellipse cx="92" cy="545" rx="13" ry="7" fill="#FFF1DC"/><ellipse cx="128" cy="545" rx="13" ry="7" fill="#FFF1DC"/><path d="M82 512 L76 534" stroke="#F2A04A" stroke-width="17" stroke-linecap="round"/><circle cx="76" cy="534" r="9.5" fill="#FFF1DC"/><g transform="rotate(-9 110 490)"><path d="M60 432 L58 392 L98 410 z M160 432 L162 392 L122 410 z" fill="#F2A04A" stroke="#F2A04A" stroke-width="10" stroke-linejoin="round"/><path d="M68 420 L67 402 L86 410 z M152 420 L153 402 L134 410 z" fill="#F9A8B8" stroke="#F9A8B8" stroke-width="4" stroke-linejoin="round"/><path d="M50 466 l-11 3 l10 7 z M170 466 l11 3 l-10 7 z" fill="#F2A04A" stroke="#F2A04A" stroke-width="3" stroke-linejoin="round"/><ellipse cx="110" cy="452" rx="62" ry="52" fill="#F2A04A"/><ellipse cx="110" cy="468" rx="30" ry="22" fill="#FFF1DC"/><path d="M110 402 v13 M95 405 l3 11 M125 405 l-3 11" fill="none" stroke="#D9822B" stroke-width="4" stroke-linecap="round"/><ellipse cx="68" cy="474" rx="12" ry="7.5" fill="#FB8FA3" opacity="0.7"/><ellipse cx="152" cy="474" rx="12" ry="7.5" fill="#FB8FA3" opacity="0.7"/><path d="M62 472 l4 6 M69 471 l4 6 M147 471 l4 6 M154 472 l4 6" stroke="#F0708A" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="82" cy="452" rx="12" ry="15" fill="#1E293B"/><ellipse cx="138" cy="452" rx="12" ry="15" fill="#1E293B"/><circle cx="88" cy="443" r="5.5" fill="#fff"/><circle cx="144" cy="443" r="5.5" fill="#fff"/><circle cx="80" cy="457" r="2.4" fill="#fff"/><circle cx="136" cy="457" r="2.4" fill="#fff"/><path d="M105 466 h10 l-5 5 z" fill="#F9768B" stroke="#F9768B" stroke-width="2" stroke-linejoin="round"/><path d="M110 471 q-6 8 -12 1 M110 471 q6 8 12 1" fill="none" stroke="#7C4A1E" stroke-width="2.2" stroke-linecap="round"/><g stroke="#7C4A1E" stroke-width="1.8" stroke-linecap="round" opacity="0.55"><path d="M60 464 l-12 -3 M60 470 l-12 3 M160 464 l12 -3 M160 470 l12 3"/></g></g><path d="M80 497 q30 16 60 0" fill="none" stroke="#EF4444" stroke-width="8" stroke-linecap="round"/><circle cx="110" cy="507" r="6" fill="#FBBF24" stroke="#D99A06" stroke-width="1.5"/><path d="M110 510 v3" stroke="#D99A06" stroke-width="2" stroke-linecap="round"/><path d="M138 510 L132 484" stroke="#F2A04A" stroke-width="17" stroke-linecap="round"/><circle cx="132" cy="484" r="9.5" fill="#FFF1DC"/></g></g>
   <g filter="url(#shadow)"><rect x="176" y="348" width="684" height="92" rx="18" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/></g>
   <path d="M178 378 L128 394 L178 408 z" fill="#ffffff" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
   <rect x="175" y="381" width="6" height="25" fill="#ffffff"/>
-  <text x="518" y="387" font-size="16" fill="#1e293b" text-anchor="middle">いまの内容は残したまま、</text>
-  <text x="518" y="413" font-size="16" fill="#1e293b" text-anchor="middle">別の場所で試せるのがブランチなんだ。</text>
+  <text x="518" y="374" font-size="16" fill="#1e293b" text-anchor="middle">この章では、別の場所の作り方と</text>
+  <text x="518" y="400" font-size="16" fill="#1e293b" text-anchor="middle">行き来のしかたを体験するよ。</text>
+  <text x="518" y="426" font-size="16" fill="#1e293b" text-anchor="middle">上の図で、枝の分かれ目を目で追ってみてね。</text>
 </svg>

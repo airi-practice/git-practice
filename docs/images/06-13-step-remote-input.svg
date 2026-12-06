@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="420" viewBox="0 0 700 420" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
+  <title>送り先を登録する設定の画面（名前と URL の入力）</title>
+  <desc>設定の画面で、名前の欄に origin、URL の欄に sample-shared フォルダの場所を入れる。</desc>
+  <defs>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e53e3e"/></marker>
+  </defs>
+  <rect width="700" height="420" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="699" height="379" fill="#f0f0f0" stroke="#707070"/>
+  <rect x="1" y="1" width="698" height="30" fill="#ffffff"/>
+  <circle cx="14" cy="16" r="6" fill="#7a8ca5"/>
+  <text x="350" y="21" font-size="13" fill="#1a1a1a" text-anchor="middle">設定 - TortoiseGit</text>
+  <path d="M673,11 L683,21 M683,11 L673,21" stroke="#222" stroke-width="1.2"/>
+  <rect x="8" y="42" width="190" height="288" fill="#fff" stroke="#999"/>
+  <text x="18" y="64" font-size="13" fill="#1a1a1a">Git</text><text x="34" y="88" font-size="13" font-weight="bold" fill="#1a1a1a">リモート</text>
+  <rect x="28" y="72" width="164" height="22" fill="#cce4f7"/><text x="34" y="88" font-size="13" font-weight="bold" fill="#1a1a1a">リモート</text>
+  <rect x="208" y="46" width="484" height="284" fill="none" stroke="#d5d5d5"/>
+  <rect x="214" y="38" width="58" height="16" fill="#f0f0f0"/>
+  <text x="217" y="51" font-size="13" fill="#1a1a1a">リモート</text>
+  <text x="222" y="88" font-size="13" fill="#1a1a1a">名前:</text><rect x="300" y="70" width="370" height="26" rx="3" fill="#fff" stroke="#8a8a8a"/><text x="308" y="88" font-size="14" fill="#1a1a1a">origin</text>
+  <text x="222" y="134" font-size="13" fill="#1a1a1a">URL:</text><rect x="300" y="116" width="370" height="26" rx="3" fill="#fff" stroke="#8a8a8a"/><text x="308" y="134" font-size="14" fill="#1a1a1a">C:\...\sample-shared</text>
+  <rect x="582" y="168" width="88" height="26" rx="3" fill="#fdfdfd" stroke="#adadad" stroke-width="1"/><text x="626" y="186" font-size="13" fill="#1a1a1a" text-anchor="middle">保存</text>
+  <rect x="430" y="344" width="88" height="26" rx="3" fill="#fdfdfd" stroke="#0067c0" stroke-width="2"/><text x="474" y="362" font-size="13" fill="#1a1a1a" text-anchor="middle">OK</text><rect x="530" y="344" width="88" height="26" rx="3" fill="#fdfdfd" stroke="#adadad" stroke-width="1"/><text x="574" y="362" font-size="13" fill="#1a1a1a" text-anchor="middle">キャンセル</text>
+  <rect x="300" y="70" width="370" height="26" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="300" cy="70" r="11" fill="#e53e3e"/><text x="300" y="75" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+  <rect x="300" y="116" width="370" height="26" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="300" cy="116" r="11" fill="#e53e3e"/><text x="300" y="121" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+  <rect x="0.5" y="380" width="699" height="40" fill="#fff5f5" stroke="#e5b5b5"/>
+  <text x="14" y="406" font-size="15" font-weight="bold" fill="#c53030">3. 名前の欄に origin と入れる。URL の欄には、sample-shared フォルダの場所を入れる</text>
+</svg>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="510" height="484" viewBox="0 0 510 484" font-family="Meiryo, 'Yu Gothic', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="484" viewBox="0 0 510 484" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
   <title>TortoiseGit のブランチを作成する画面（切り替えのチェックと OK）</title>
-  <desc>「ブランチを作成」の画面で、「新しいブランチに切り替える」(Switch to new branch)にチェックを入れ、OK を押す。</desc>
+  <desc>「ブランチを作成」の画面で、「新しいブランチに切り替える(S)」にチェックを入れ、OK を押す。</desc>
   <defs>
     <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e53e3e"/></marker>
   </defs>
@@ -29,6 +29,6 @@
   <rect x="273" y="306" width="224" height="22" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="273" cy="306" r="11" fill="#e53e3e"/><text x="273" y="311" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
   <rect x="212" y="378" width="88" height="26" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="212" cy="378" r="11" fill="#e53e3e"/><text x="212" y="383" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
   <rect x="0.5" y="420" width="509" height="64" fill="#fff5f5" stroke="#e5b5b5"/>
-  <text x="14" y="446" font-size="15" font-weight="bold" fill="#c53030">3. 「新しいブランチに切り替える」(Switch to new branch)に</text>
-  <text x="14" y="470" font-size="15" font-weight="bold" fill="#c53030">   チェックを入れて、「OK」を押す</text>
+  <text x="14" y="446" font-size="15" font-weight="bold" fill="#c53030">3. 「新しいブランチに切り替える(S)」にチェックを入れて、</text>
+  <text x="14" y="470" font-size="15" font-weight="bold" fill="#c53030">   「OK」を押す</text>
 </svg>

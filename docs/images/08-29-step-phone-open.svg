@@ -1,26 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="514" viewBox="0 0 900 514" font-family="Meiryo, 'Yu Gothic', sans-serif">
-  <title>PC の URL を LINE で送り、スマホで PR のページを開く</title>
-  <desc>左の PC の LINE に PR の URL(…/pull/12)を貼って自分に送ると、右のスマホで同じ URL を開ける。スマホでその URL を開くと、同じ PR のページが表示される。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="488" viewBox="0 0 900 488" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
+  <title>パソコンの URL を LINE で自分のスマホに送る</title>
+  <desc>左のパソコンの LINE に PR の URL(…/pull/12)を貼って、自分あてに送る。</desc>
   <defs>
     <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e53e3e"/></marker>
   </defs>
-  <rect width="900" height="514" fill="#ffffff"/>
+  <rect width="900" height="488" fill="#ffffff"/>
   <rect x="0.5" y="0.5" width="899" height="439" fill="#fff" stroke="#999"/>
-  <text x="40" y="38" font-size="15" font-weight="bold" fill="#222">PC で LINE を開く</text><text x="560" y="38" font-size="15" font-weight="bold" fill="#222">スマホで LINE のリンクを開く</text>
+  <text x="40" y="38" font-size="15" font-weight="bold" fill="#222">パソコンで LINE を開く</text><text x="560" y="38" font-size="15" font-weight="bold" fill="#222">スマホで LINE のリンクを開く</text>
   <rect x="40" y="56" width="420" height="340" rx="8" fill="#7494c0" stroke="#566f96"/>
   <path d="M41,100 v-36 a7,7 0 0 1 7,-7 h404 a7,7 0 0 1 7,7 v36 z" fill="#f4f5f7"/><text x="56" y="85" font-size="15" font-weight="bold" fill="#222">LINE　自分のメモ</text>
-  <rect x="88" y="130" width="352" height="64" rx="14" fill="#8de055" stroke="#6fbf3d"/><text x="102" y="156" font-size="14" fill="#1e293b">https://github.com/your-org/</text><text x="102" y="180" font-size="14" fill="#1e293b">git-practice-exercise/pull/12</text>
+  <rect x="88" y="130" width="352" height="64" rx="14" fill="#8de055" stroke="#6fbf3d"/><text x="102" y="156" font-size="14" fill="#1e293b">https://github.com/airi-practice/</text><text x="102" y="180" font-size="14" fill="#1e293b">git-practice-exercise/pull/12</text>
   <text x="440" y="214" font-size="13" fill="#fff" text-anchor="end">既読</text>
   <rect x="52" y="346" width="320" height="36" rx="18" fill="#fff"/><text x="70" y="369" font-size="13" fill="#777">メッセージを入力</text><rect x="384" y="346" width="64" height="36" rx="6" fill="#1f883d" stroke="#1b7f37"/><text x="416" y="369" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">送信</text>
   <path d="M474,226 H530" stroke="#555" stroke-width="3" fill="none"/><path d="M530,216 l16,10 l-16,10 z" fill="#555"/>
   <rect x="560" y="56" width="280" height="360" rx="28" fill="#222" stroke="#111"/><rect x="572" y="82" width="256" height="300" rx="6" fill="#fff"/>
   <rect x="572" y="82" width="256" height="34" fill="#dfe3e8"/><rect x="582" y="89" width="236" height="20" rx="10" fill="#fff" stroke="#c4c7cc"/><text x="596" y="104" font-size="13" fill="#333">github.com/…/pull/12</text>
-  <text x="584" y="146" font-size="14" font-weight="bold" fill="#1f2328">演習①:</text><text x="584" y="168" font-size="14" font-weight="bold" fill="#1f2328">wishlist-ks.txt を追加</text><text x="584" y="190" font-size="14" fill="#59636e">#1</text>
-  <rect x="584" y="204" width="64" height="26" rx="13" fill="#1a7f37"/><text x="616" y="222" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">Open</text>
+  <text x="584" y="140" font-size="14" font-weight="bold" fill="#1f2328">体験①:</text><text x="584" y="160" font-size="14" font-weight="bold" fill="#1f2328">practice/wishlist-ks.txt</text><text x="584" y="180" font-size="14" font-weight="bold" fill="#1f2328">を追加</text><text x="630" y="180" font-size="14" fill="#59636e">#12</text>
+  <rect x="584" y="196" width="64" height="26" rx="13" fill="#1a7f37"/><text x="616" y="214" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">Open</text>
   <text x="584" y="254" font-size="13" fill="#59636e">ks wants to merge 1 commit</text><text x="584" y="280" font-size="13" fill="#59636e">into</text><rect x="618" y="262" width="47" height="26" rx="13" fill="#ddf4ff"/><text x="641.5" y="280" font-size="13" fill="#0969da" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">main</text><text x="584" y="316" font-size="13" fill="#59636e">from</text><rect x="628" y="298" width="80" height="26" rx="13" fill="#ddf4ff"/><text x="668" y="316" font-size="13" fill="#0969da" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">ks/banana</text>
   <rect x="88" y="130" width="352" height="64" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="88" cy="130" r="11" fill="#e53e3e"/><text x="88" y="135" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
-  <rect x="572" y="82" width="256" height="300" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="572" cy="82" r="11" fill="#e53e3e"/><text x="572" y="87" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
-  <rect x="0.5" y="440" width="899" height="74" fill="#fff5f5" stroke="#e5b5b5"/>
-  <text x="14" y="470" font-size="15" font-weight="bold" fill="#c53030">2. PC の URL を LINE に貼って、自分あてに送る</text>
-  <text x="14" y="496" font-size="15" font-weight="bold" fill="#c53030">2. スマホで送った URL を開いて、同じ PR のページが出ることを確かめる</text>
+  <rect x="0.5" y="440" width="899" height="48" fill="#fff5f5" stroke="#e5b5b5"/>
+  <text x="14" y="470" font-size="15" font-weight="bold" fill="#c53030">2. LINE やメールなどで、PR の URL(…/pull/12)を自分のスマホに送る</text>
 </svg>

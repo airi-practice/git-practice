@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="298" viewBox="0 0 520 298" font-family="Meiryo, 'Yu Gothic', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="298" viewBox="0 0 520 298" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
   <title>メモ帳で wishlist-ks.txt に5行書いた画面</title>
   <desc>メモ帳で wishlist-ks.txt を開き、「100万円あったら欲しいもの」を1行に1つずつ、5行書く。</desc>
   <defs>
@@ -21,5 +21,5 @@
   <rect x="14" y="68" width="492" height="124" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="498" cy="70" r="11" fill="#e53e3e"/><text x="498" y="75" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
   <rect x="0.5" y="234" width="519" height="64" fill="#fff5f5" stroke="#e5b5b5"/>
   <text x="14" y="260" font-size="15" font-weight="bold" fill="#c53030">4. ファイルを開いて、「100万円あったら欲しいもの」を5つ書く。</text>
-  <text x="14" y="284" font-size="15" font-weight="bold" fill="#c53030">   1行に1つずつ、改行で区切る</text>
+  <text x="14" y="284" font-size="15" font-weight="bold" fill="#c53030">   1行に1つずつ、改行で区切る</text>
 </svg>

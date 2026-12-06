@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="290" viewBox="0 0 620 290" font-family="'Segoe UI','Yu Gothic UI','Meiryo',sans-serif">
+  <title>プッシュの経過の画面（拒否された）</title>
+  <desc>プッシュの経過の画面に、赤い文字で rejected と出ている。Success とは出ず、プッシュは拒否されたことが分かる。</desc>
+  <defs>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e53e3e"/></marker>
+  </defs>
+  <rect width="620" height="290" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="619" height="249" fill="#f0f0f0" stroke="#707070"/>
+  <rect x="1" y="1" width="618" height="30" fill="#ffffff"/>
+  <circle cx="14" cy="16" r="6" fill="#7a8ca5"/>
+  <text x="310" y="21" font-size="13" fill="#1a1a1a" text-anchor="middle">プッシュ - TortoiseGit</text>
+  <path d="M593,11 L603,21 M603,11 L593,21" stroke="#222" stroke-width="1.2"/>
+  <rect x="10" y="44" width="600" height="146" fill="#fff" stroke="#8a8a8a"/>
+  <text x="20" y="68" font-size="13" fill="#1a1a1a" font-family="Consolas, 'Courier New', monospace">git.exe push --progress "origin" main:main</text>
+  <text x="20" y="100" font-size="13" font-weight="bold" fill="#b00020" font-family="Consolas, 'Courier New', monospace">! [rejected]        main -> main (fetch first)</text>
+  <text x="20" y="126" font-size="13" fill="#b00020" font-family="Consolas, 'Courier New', monospace">Git did not exit cleanly (exit code 1)</text>
+  <rect x="508" y="204" width="92" height="26" rx="3" fill="#fdfdfd" stroke="#0067c0" stroke-width="2"/><text x="554" y="222" font-size="13" fill="#1a1a1a" text-anchor="middle">閉じる(C)</text>
+  <rect x="14" y="84" width="400" height="24" rx="4" fill="none" stroke="#e53e3e" stroke-width="2"/><circle cx="14" cy="84" r="11" fill="#e53e3e"/><text x="14" y="89" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">7</text>
+  <rect x="0.5" y="250" width="619" height="40" fill="#fff5f5" stroke="#e5b5b5"/>
+  <text x="14" y="276" font-size="15" font-weight="bold" fill="#c53030">7. 経過の画面に rejected（拒否された）と出ているのを確かめる</text>
+</svg>
